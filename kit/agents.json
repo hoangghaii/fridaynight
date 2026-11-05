@@ -1,0 +1,89 @@
+[
+  {
+    "name": "code-reviewer",
+    "pack": "core",
+    "readOnly": true,
+    "decision": "revise",
+    "reason": "Focused role with explicit trigger and output format",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash"
+    ]
+  },
+  {
+    "name": "debugger",
+    "pack": "core",
+    "readOnly": true,
+    "decision": "revise",
+    "reason": "Focused role with explicit trigger and output format",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash"
+    ]
+  },
+  {
+    "name": "database-admin",
+    "pack": "backend-data",
+    "readOnly": false,
+    "decision": "revise",
+    "reason": "Focused role with explicit trigger and output format"
+  },
+  {
+    "name": "researcher",
+    "pack": "core",
+    "readOnly": true,
+    "decision": "revise",
+    "reason": "Focused role with explicit trigger and output format",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "WebSearch",
+      "WebFetch"
+    ]
+  },
+  {
+    "name": "tester",
+    "pack": "core",
+    "readOnly": false,
+    "decision": "revise",
+    "reason": "Focused role with explicit trigger and output format"
+  },
+  {
+    "name": "planner",
+    "pack": "core",
+    "readOnly": true,
+    "decision": "revise",
+    "reason": "Focused role with explicit trigger and output format",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "WebSearch",
+      "WebFetch"
+    ]
+  },
+  {
+    "name": "ui-ux-designer",
+    "pack": "web",
+    "readOnly": false,
+    "decision": "revise",
+    "reason": "Focused role with explicit trigger and output format"
+  },
+  {
+    "name": "scout",
+    "pack": "core",
+    "readOnly": true,
+    "decision": "revise",
+    "reason": "Focused role with explicit trigger and output format",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob"
+    ]
+  }
+]

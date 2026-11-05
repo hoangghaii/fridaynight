@@ -1,0 +1,32 @@
+# Changelog
+
+## Unreleased
+
+- Project instructions: edits outside the `agentkit` block in `CLAUDE.md`/`AGENTS.md`/`.codex/config.toml` never conflict and `doctor` ignores them; a customized block is kept with a warning and the latest block is written to `.agentkit/pending/`.
+- Installer removes directories emptied by removed packs or hosts.
+- Drop `/plan` and `/debug` aliases, which Claude Code built-ins shadow; use `/kit-plan` and `/kit-debug`. The validator rejects aliases and skill names that collide with Claude Code built-ins.
+- Merge `planning`, `code-review`, `debugging` and `mcp-management` into `kit-plan`, `kit-review`, `kit-debug` and `kit-mcp` (references preserved); `code-review` no longer replaces Claude Code's bundled `/code-review`.
+- Rewrite skill descriptions with when-to-use and when-not-to-use guidance; fix the `better-auth` description; move the shared resource-path note into project instructions.
+- Reduce roles to scout, planner, code-reviewer, tester, debugger, researcher (+ ui-ux-designer, database-admin with their packs), each with a trigger and an output format; optional per-host `models` in `kit/agents.json`.
+- Hooks: blocking guard for destructive git/rm commands and secret files (configurable in `.agentkit/config.json`), SessionStart active-plan context, large-file advice limited to source files once per session.
+- Claude Code plugin marketplace (`.claude-plugin/marketplace.json`, `plugins/`): one generated plugin per pack, namespaced commands, plugin-mode hooks that inject kit instructions; validated with `claude plugin validate`.
+- Routing evals: natural positives and near-miss negatives (with the expected skill) for every skill, generated as `claude plugin eval` cases with a seeded fixture project; `npm run eval:routing` summarizes per-skill hit rates.
+- Shorter, concrete project instructions with an explicit "before saying done" checklist.
+
+- Compare the authoritative local backup; restore command contracts, role handoffs and 45 argument hints.
+- Preserve optional portable statusline; isolate the ignored backup from traversal and distribution.
+- Record resource mappings, unchanged document schemas and behavioral fixture evidence.
+
+- Restore shared YAGNI/KISS/DRY guidance, persisted plan phases and evidence-based phase progress.
+- Preserve distinct brainstorm, journal, bootstrap, plan-execution, diagnostic, test and documentation alias behavior.
+- Repair conservative installer recovery, optional key lookup, browser server lifecycle and advertised utility paths.
+- Fix PostgreSQL backup/restore and monitoring helpers, Docker image-tag analysis and trailing RUN detection.
+- Add regression checks, synchronized command documentation and preserved-helper CI coverage.
+
+## 2.0.0 — 2026-10-27
+
+- Rebrand as AgentKit Engineer with shared Codex and Claude source.
+- Add project installer, optional packs, managed configuration and conservative uninstall.
+- Preserve existing document tools, assets and schemas.
+- Import six pinned skill snapshots and map all 53 aliases.
+- Replace placeholder checks with executable validation, installer and hook tests.

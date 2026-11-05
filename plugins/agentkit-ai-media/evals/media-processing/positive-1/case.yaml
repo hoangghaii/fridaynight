@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: media-processing-positive-1
+context:
+  scaffold_script: fixture.sh

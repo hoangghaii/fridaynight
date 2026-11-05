@@ -1,0 +1,68 @@
+{
+  "name": "agentkit-web",
+  "version": "2.0.0",
+  "description": "AgentKit frontend, design, accessibility, browser testing, Three.js and React/Next.js guidance.",
+  "author": {
+    "name": "AgentKit Engineer"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agentkit",
+    "web"
+  ],
+  "dependencies": [
+    "agentkit"
+  ],
+  "commands": {
+    "content-cro": {
+      "content": "Use the kit-content skill. Mode arguments: --cro.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-content --cro",
+      "argumentHint": "[issues]"
+    },
+    "content-enhance": {
+      "content": "Use the kit-content skill. Mode arguments: --enhance.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-content --enhance",
+      "argumentHint": "[issues]"
+    },
+    "content-fast": {
+      "content": "Use the kit-content skill. Mode arguments: --fast.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-content --fast",
+      "argumentHint": "[user-request]"
+    },
+    "content-good": {
+      "content": "Use the kit-content skill. Mode arguments: --good.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-content --good",
+      "argumentHint": "[user-request]"
+    },
+    "design-3d": {
+      "content": "Use the kit-design skill. Mode arguments: --3d.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-design --3d",
+      "argumentHint": "[tasks]"
+    },
+    "design-describe": {
+      "content": "Use the kit-design skill. Mode arguments: --describe.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-design --describe",
+      "argumentHint": "[screenshot]"
+    },
+    "design-fast": {
+      "content": "Use the kit-design skill. Mode arguments: --fast.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-design --fast",
+      "argumentHint": "[tasks]"
+    },
+    "design-good": {
+      "content": "Use the kit-design skill. Mode arguments: --good.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-design --good",
+      "argumentHint": "[tasks]"
+    },
+    "design-screenshot": {
+      "content": "Use the kit-design skill. Mode arguments: --screenshot.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-design --screenshot",
+      "argumentHint": "[screenshot]"
+    },
+    "design-video": {
+      "content": "Use the kit-design skill. Mode arguments: --video.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-design --video",
+      "argumentHint": "[video]"
+    }
+  }
+}

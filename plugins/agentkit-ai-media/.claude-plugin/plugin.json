@@ -1,0 +1,16 @@
+{
+  "name": "agentkit-ai-media",
+  "version": "2.0.0",
+  "description": "AgentKit Gemini/ADK, image, audio and video tools.",
+  "author": {
+    "name": "AgentKit Engineer"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agentkit",
+    "ai-media"
+  ],
+  "dependencies": [
+    "agentkit"
+  ]
+}

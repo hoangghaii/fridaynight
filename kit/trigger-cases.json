@@ -1,0 +1,834 @@
+{
+  "aesthetic": {
+    "positive": [
+      "Assess the visual hierarchy of this dashboard.",
+      "Improve spacing and typography on this product page."
+    ],
+    "negative": [
+      {
+        "prompt": "Test the checkout flow in a real browser.",
+        "expect": "webapp-testing"
+      },
+      {
+        "prompt": "Write the product description copy.",
+        "expect": "kit-content"
+      }
+    ]
+  },
+  "ai-multimodal": {
+    "positive": [
+      "Analyze this product photo with Gemini and describe defects.",
+      "Transcribe and summarize this audio clip with Gemini."
+    ],
+    "negative": [
+      {
+        "prompt": "Convert this MP4 to WebM with FFmpeg.",
+        "expect": "media-processing"
+      },
+      {
+        "prompt": "Resize these PNGs to 512px.",
+        "expect": "media-processing"
+      }
+    ]
+  },
+  "backend-development": {
+    "positive": [
+      "Implement a rate-limited REST endpoint for creating orders.",
+      "Design the boundary between the API and the background job workers."
+    ],
+    "negative": [
+      {
+        "prompt": "Optimize this slow Postgres query.",
+        "expect": "databases"
+      },
+      {
+        "prompt": "Add Better Auth login to the API.",
+        "expect": "better-auth"
+      }
+    ]
+  },
+  "better-auth": {
+    "positive": [
+      "Add Better Auth email verification to this project.",
+      "Configure session expiry in Better Auth."
+    ],
+    "negative": [
+      {
+        "prompt": "Add Auth0 login to this Express app.",
+        "expect": null
+      },
+      {
+        "prompt": "Integrate Polar subscriptions for paying users.",
+        "expect": "payment-integration"
+      }
+    ]
+  },
+  "chrome-devtools": {
+    "positive": [
+      "Capture a browser performance trace for this page.",
+      "Use Puppeteer to collect console errors from this rendering failure."
+    ],
+    "negative": [
+      {
+        "prompt": "Write Playwright tests for the checkout flow.",
+        "expect": "webapp-testing"
+      },
+      {
+        "prompt": "Profile this Node.js API for CPU hotspots.",
+        "expect": null
+      }
+    ]
+  },
+  "claude-code": {
+    "positive": [
+      "Why doesn't my Claude Code hook in .claude/settings.json run?",
+      "How do project settings and user settings interact in Claude Code?"
+    ],
+    "negative": [
+      {
+        "prompt": "Create a new skill for our release process.",
+        "expect": "kit-skill-authoring"
+      },
+      {
+        "prompt": "Configure the Codex sandbox mode for this project.",
+        "expect": null
+      }
+    ]
+  },
+  "databases": {
+    "positive": [
+      "Review the indexes this MongoDB aggregation uses.",
+      "Design a database migration that preserves existing rows."
+    ],
+    "negative": [
+      {
+        "prompt": "Review this Postgres RLS policy for tenant isolation.",
+        "expect": "supabase-postgres-best-practices"
+      },
+      {
+        "prompt": "Add an endpoint that lists orders.",
+        "expect": "backend-development"
+      }
+    ]
+  },
+  "devops": {
+    "positive": [
+      "Fix the failing container health check on our Cloudflare deployment.",
+      "Configure a CI pipeline that builds and deploys the service."
+    ],
+    "negative": [
+      {
+        "prompt": "Fix the failing unit test in CI.",
+        "expect": "kit-fix"
+      },
+      {
+        "prompt": "Optimize this Dockerfile's application code imports.",
+        "expect": null
+      }
+    ]
+  },
+  "docs-seeker": {
+    "positive": [
+      "Find the official Next.js docs on cache invalidation.",
+      "Look up the transaction API of the database driver version we have installed."
+    ],
+    "negative": [
+      {
+        "prompt": "Compare three caching strategies for our API and recommend one.",
+        "expect": "research"
+      },
+      {
+        "prompt": "Update our own README section on caching.",
+        "expect": "kit-docs"
+      }
+    ]
+  },
+  "docx": {
+    "positive": [
+      "Edit this Word document while preserving its formatting.",
+      "Add tracked changes to this DOCX proposal."
+    ],
+    "negative": [
+      {
+        "prompt": "Extract the tables from this PDF.",
+        "expect": "pdf"
+      },
+      {
+        "prompt": "Write a project status summary in chat.",
+        "expect": null
+      }
+    ]
+  },
+  "figma-designer": {
+    "positive": [
+      "Design this screen in a Figma file using variables and components.",
+      "Review the auto layout and tokens in this Figma design."
+    ],
+    "negative": [
+      {
+        "prompt": "Create this landing page directly in HTML without Figma.",
+        "expect": "landing-page-design"
+      },
+      {
+        "prompt": "Convert this screenshot into a React component.",
+        "expect": "kit-design"
+      }
+    ]
+  },
+  "frontend-design": {
+    "positive": [
+      "Design and build a distinctive, production-grade pricing page.",
+      "Give this bland dashboard a bold, cohesive visual direction."
+    ],
+    "negative": [
+      {
+        "prompt": "Fix the TypeScript errors in this React form.",
+        "expect": "kit-fix"
+      },
+      {
+        "prompt": "Audit this page for keyboard accessibility.",
+        "expect": "web-design-guidelines"
+      }
+    ]
+  },
+  "frontend-development": {
+    "positive": [
+      "Build a typed React form with validation for the existing app.",
+      "Refactor the data-loading boundary of this React page to use Suspense."
+    ],
+    "negative": [
+      {
+        "prompt": "Make this settings page look polished and distinctive.",
+        "expect": "frontend-design"
+      },
+      {
+        "prompt": "Add a Next.js route using the app router conventions.",
+        "expect": "web-frameworks"
+      }
+    ]
+  },
+  "google-adk-python": {
+    "positive": [
+      "Build a Python agent workflow with Google ADK.",
+      "Add a tool to this ADK agent and evaluate it."
+    ],
+    "negative": [
+      {
+        "prompt": "Build an MCP server for our inventory API.",
+        "expect": "mcp-builder"
+      },
+      {
+        "prompt": "Write a LangChain agent in TypeScript.",
+        "expect": null
+      }
+    ]
+  },
+  "kit-content": {
+    "positive": [
+      "Rewrite the landing page hero copy for clarity.",
+      "Improve these product descriptions using only verified facts."
+    ],
+    "negative": [
+      {
+        "prompt": "Update the API reference for the new endpoint.",
+        "expect": "kit-docs"
+      },
+      {
+        "prompt": "Build the landing page layout in React.",
+        "expect": "landing-page-design"
+      }
+    ]
+  },
+  "kit-debug": {
+    "positive": [
+      "Our test only fails when it runs after the auth suite. Find out why, but don't change anything yet.",
+      "Figure out why this API request returns 500 in staging."
+    ],
+    "negative": [
+      {
+        "prompt": "I already know POST /orders throws when items is missing; please fix it and rerun the tests.",
+        "expect": "kit-fix"
+      },
+      {
+        "prompt": "Run the whole test suite and tell me what fails.",
+        "expect": "kit-test"
+      }
+    ]
+  },
+  "kit-design": {
+    "positive": [
+      "Recreate this screenshot as a working UI in our app.",
+      "Build the settings screen from this design and check it in a browser."
+    ],
+    "negative": [
+      {
+        "prompt": "Plan a redesign of the settings screen without implementing it.",
+        "expect": "kit-plan"
+      },
+      {
+        "prompt": "Write the microcopy for the settings screen.",
+        "expect": "kit-content"
+      }
+    ]
+  },
+  "kit-docs": {
+    "positive": [
+      "Update the setup guide so it matches the new CLI flags.",
+      "Write an architecture overview of this codebase from the source."
+    ],
+    "negative": [
+      {
+        "prompt": "Rewrite the landing page hero so it converts better.",
+        "expect": "kit-content"
+      },
+      {
+        "prompt": "Record today's engineering decisions in the journal.",
+        "expect": "kit-status"
+      }
+    ]
+  },
+  "kit-fix": {
+    "positive": [
+      "withRetry in src/orders.js retries one time too many; fix it.",
+      "The checkout test is failing on CI; fix it and make sure it passes."
+    ],
+    "negative": [
+      {
+        "prompt": "Explain why the search endpoint misses products with uppercase names, without editing code.",
+        "expect": "kit-debug"
+      },
+      {
+        "prompt": "Review my fix for the checkout test before I merge it.",
+        "expect": "kit-review"
+      }
+    ]
+  },
+  "kit-git": {
+    "positive": [
+      "Commit the reviewed changes with a focused conventional commit message.",
+      "Open a pull request for this branch with a clear description."
+    ],
+    "negative": [
+      {
+        "prompt": "Review the diff on this branch for bugs.",
+        "expect": "kit-review"
+      },
+      {
+        "prompt": "Which files changed in the last week and why?",
+        "expect": "kit-status"
+      }
+    ]
+  },
+  "kit-implement": {
+    "positive": [
+      "Add a GET /orders/:id endpoint that returns one order for the current user.",
+      "Execute the next pending phase of our plan in plans/20261101-0900-search/."
+    ],
+    "negative": [
+      {
+        "prompt": "Write an implementation plan for a GET /orders/:id endpoint, but don't change any code.",
+        "expect": "kit-plan"
+      },
+      {
+        "prompt": "loginRedirect passes the next parameter through unescaped; fix it.",
+        "expect": "kit-fix"
+      }
+    ]
+  },
+  "kit-integrate": {
+    "positive": [
+      "Add SePay payments to our backend, including webhook verification and tests.",
+      "Wire up Polar checkout and subscription webhooks end to end."
+    ],
+    "negative": [
+      {
+        "prompt": "Explain how SePay webhooks are signed.",
+        "expect": "payment-integration"
+      },
+      {
+        "prompt": "Fix the 500 in the existing payment webhook.",
+        "expect": "kit-fix"
+      }
+    ]
+  },
+  "kit-mcp": {
+    "positive": [
+      "Which connected MCP tools can read our production database schema?",
+      "Use the configured Linear MCP server to list my open issues."
+    ],
+    "negative": [
+      {
+        "prompt": "Build a new MCP server that exposes our inventory API.",
+        "expect": "mcp-builder"
+      },
+      {
+        "prompt": "Fix the hook configuration in .claude/settings.json.",
+        "expect": "claude-code"
+      }
+    ]
+  },
+  "kit-plan": {
+    "positive": [
+      "Plan how we migrate this monolith into two services before anyone writes code.",
+      "Compare three ways to add full-text search here and recommend one; don't implement anything yet."
+    ],
+    "negative": [
+      {
+        "prompt": "Implement the search endpoint described in plans/20261101-0900-search/plan.md.",
+        "expect": "kit-implement"
+      },
+      {
+        "prompt": "Why does the search endpoint return an empty list for valid queries?",
+        "expect": "kit-debug"
+      }
+    ]
+  },
+  "kit-review": {
+    "positive": [
+      "Review this diff for regressions before I open the PR.",
+      "A reviewer said my retry logic is wrong. Check whether they're right."
+    ],
+    "negative": [
+      {
+        "prompt": "Run the unit tests for the orders module.",
+        "expect": "kit-test"
+      },
+      {
+        "prompt": "Write the pull request description for these changes.",
+        "expect": "kit-git"
+      }
+    ]
+  },
+  "kit-scout": {
+    "positive": [
+      "Which files implement the login redirect?",
+      "Trace how a request flows from this handler down to the database."
+    ],
+    "negative": [
+      {
+        "prompt": "Refactor the login redirect so it supports deep links.",
+        "expect": "kit-implement"
+      },
+      {
+        "prompt": "Find the official documentation for Next.js redirects.",
+        "expect": "docs-seeker"
+      }
+    ]
+  },
+  "kit-skill-authoring": {
+    "positive": [
+      "Create a reusable skill for our release checklist.",
+      "This project skill never triggers; fix its description and resource paths."
+    ],
+    "negative": [
+      {
+        "prompt": "Configure a PreToolUse hook that blocks npm publish.",
+        "expect": "claude-code"
+      },
+      {
+        "prompt": "Build an MCP server that wraps our deployment API.",
+        "expect": "mcp-builder"
+      }
+    ]
+  },
+  "kit-status": {
+    "positive": [
+      "Summarize what changed this week and what is still blocked.",
+      "Record the engineering decisions we made in this task as a journal entry."
+    ],
+    "negative": [
+      {
+        "prompt": "Commit these changes and push them.",
+        "expect": "kit-git"
+      },
+      {
+        "prompt": "Update the README to describe the new config flag.",
+        "expect": "kit-docs"
+      }
+    ]
+  },
+  "kit-tdd": {
+    "positive": [
+      "Use TDD to add this endpoint: start with a failing test.",
+      "Fix this bug with a red-green-refactor cycle."
+    ],
+    "negative": [
+      {
+        "prompt": "Run the existing tests and report results.",
+        "expect": "kit-test"
+      },
+      {
+        "prompt": "Review the tests in this PR for gaps.",
+        "expect": "kit-review"
+      }
+    ]
+  },
+  "kit-test": {
+    "positive": [
+      "Run the backend regression checks and tell me exactly what passes and fails.",
+      "Verify that my authentication change didn't break anything."
+    ],
+    "negative": [
+      {
+        "prompt": "Write a failing test first, then implement the endpoint to make it pass.",
+        "expect": "kit-tdd"
+      },
+      {
+        "prompt": "These two tests fail; fix them.",
+        "expect": "kit-fix"
+      }
+    ]
+  },
+  "landing-page-design": {
+    "positive": [
+      "Create a conversion-focused landing page for this product.",
+      "Restructure this marketing page's hero, proof and CTA sections."
+    ],
+    "negative": [
+      {
+        "prompt": "Build the account settings page of the app.",
+        "expect": "frontend-design"
+      },
+      {
+        "prompt": "Plan A/B experiments for the pricing page without changing it.",
+        "expect": "kit-plan"
+      }
+    ]
+  },
+  "mcp-builder": {
+    "positive": [
+      "Build an MCP server exposing our inventory API.",
+      "Add a schema-validated tool to this MCP server."
+    ],
+    "negative": [
+      {
+        "prompt": "Use the connected GitHub MCP tools to list open PRs.",
+        "expect": "kit-mcp"
+      },
+      {
+        "prompt": "Write a REST endpoint for inventory lookups.",
+        "expect": "backend-development"
+      }
+    ]
+  },
+  "media-processing": {
+    "positive": [
+      "Trim this MP4 and normalize its audio.",
+      "Resize these images while preserving their aspect ratio."
+    ],
+    "negative": [
+      {
+        "prompt": "Describe what happens in this video using Gemini.",
+        "expect": "ai-multimodal"
+      },
+      {
+        "prompt": "Add a video player component to the page.",
+        "expect": "frontend-development"
+      }
+    ]
+  },
+  "mobile-development": {
+    "positive": [
+      "Implement an accessible bottom navigation flow in our React Native app.",
+      "Debug this Flutter screen's state not updating."
+    ],
+    "negative": [
+      {
+        "prompt": "Make this website responsive on phones.",
+        "expect": "frontend-design"
+      },
+      {
+        "prompt": "Build a Shopify theme section.",
+        "expect": "shopify"
+      }
+    ]
+  },
+  "payment-integration": {
+    "positive": [
+      "Implement a verified SePay webhook with idempotency.",
+      "Integrate Polar subscriptions into the backend."
+    ],
+    "negative": [
+      {
+        "prompt": "Add Better Auth login before checkout.",
+        "expect": "better-auth"
+      },
+      {
+        "prompt": "Write the pricing page copy.",
+        "expect": "kit-content"
+      }
+    ]
+  },
+  "pdf": {
+    "positive": [
+      "Extract the tables from this PDF.",
+      "Fill the form fields in this PDF and verify the result."
+    ],
+    "negative": [
+      {
+        "prompt": "Edit tracked changes in a Word document.",
+        "expect": "docx"
+      },
+      {
+        "prompt": "Recalculate the totals in this spreadsheet.",
+        "expect": "xlsx"
+      }
+    ]
+  },
+  "pptx": {
+    "positive": [
+      "Create a PowerPoint deck from this outline.",
+      "Update these PPTX slide titles and check the layout."
+    ],
+    "negative": [
+      {
+        "prompt": "Turn this outline into a Word report.",
+        "expect": "docx"
+      },
+      {
+        "prompt": "Build a landing page from this outline.",
+        "expect": "landing-page-design"
+      }
+    ]
+  },
+  "problem-solving": {
+    "positive": [
+      "This design keeps growing special cases; help me simplify the model.",
+      "Challenge the assumption that every job needs its own service."
+    ],
+    "negative": [
+      {
+        "prompt": "Fix the off-by-one error in the pagination helper.",
+        "expect": "kit-fix"
+      },
+      {
+        "prompt": "Write a plan for splitting the job service.",
+        "expect": "kit-plan"
+      }
+    ]
+  },
+  "repomix": {
+    "positive": [
+      "Package this repository into a single context file for another model.",
+      "Create a filtered export of the src folder for a design review."
+    ],
+    "negative": [
+      {
+        "prompt": "Zip the build output for deployment.",
+        "expect": null
+      },
+      {
+        "prompt": "Summarize the architecture of this repository.",
+        "expect": "kit-docs"
+      }
+    ]
+  },
+  "research": {
+    "positive": [
+      "Compare SQLite and Postgres for an offline-first mobile app, with sources.",
+      "What are the official retry semantics of the Stripe API right now?"
+    ],
+    "negative": [
+      {
+        "prompt": "Where in this repo do we call the Stripe API?",
+        "expect": "kit-scout"
+      },
+      {
+        "prompt": "Add retries to our Stripe client.",
+        "expect": "kit-implement"
+      }
+    ]
+  },
+  "sequential-thinking": {
+    "positive": [
+      "Break down the dependencies of this multi-stage migration step by step, revising as we learn.",
+      "Our latency constraint changed; re-evaluate the earlier options one step at a time."
+    ],
+    "negative": [
+      {
+        "prompt": "Rename getUser to fetchUser across the codebase.",
+        "expect": "kit-implement"
+      },
+      {
+        "prompt": "Find the official docs for Postgres logical replication.",
+        "expect": "docs-seeker"
+      }
+    ]
+  },
+  "shopify": {
+    "positive": [
+      "Update this Shopify Liquid product template.",
+      "Build a Shopify app webhook handler for order creation."
+    ],
+    "negative": [
+      {
+        "prompt": "Integrate Polar subscriptions.",
+        "expect": "payment-integration"
+      },
+      {
+        "prompt": "Build a generic e-commerce cart in React.",
+        "expect": "frontend-development"
+      }
+    ]
+  },
+  "supabase-postgres-best-practices": {
+    "positive": [
+      "Review this Postgres RLS policy for tenant isolation.",
+      "Explain why this Postgres query does a sequential scan."
+    ],
+    "negative": [
+      {
+        "prompt": "Design a MongoDB schema for events.",
+        "expect": "databases"
+      },
+      {
+        "prompt": "Write a REST endpoint over this table.",
+        "expect": "backend-development"
+      }
+    ]
+  },
+  "threejs": {
+    "positive": [
+      "Add orbit controls to this Three.js scene.",
+      "Optimize rendering of these 3D meshes with instancing."
+    ],
+    "negative": [
+      {
+        "prompt": "Animate this CSS hero banner on scroll.",
+        "expect": null
+      },
+      {
+        "prompt": "Build a 2D chart of sales by month.",
+        "expect": null
+      }
+    ]
+  },
+  "ui-styling": {
+    "positive": [
+      "Style these controls with Tailwind using the existing tokens.",
+      "Add accessible dark mode styling with shadcn/ui components."
+    ],
+    "negative": [
+      {
+        "prompt": "Design a full landing page for this product.",
+        "expect": "landing-page-design"
+      },
+      {
+        "prompt": "Optimize the bundle size of this Next.js page.",
+        "expect": "vercel-react-best-practices"
+      }
+    ]
+  },
+  "ui-ux-pro-max": {
+    "positive": [
+      "Pick a coherent color palette, font pairing and style for a fintech mobile dashboard.",
+      "Recommend a UI style and component patterns for a meditation app."
+    ],
+    "negative": [
+      {
+        "prompt": "Implement the dashboard design we already approved.",
+        "expect": "kit-implement"
+      },
+      {
+        "prompt": "Design this screen directly in Figma with variables.",
+        "expect": "figma-designer"
+      }
+    ]
+  },
+  "vercel-composition-patterns": {
+    "positive": [
+      "Refactor this component that has many boolean props.",
+      "Design a compound menu component API using context."
+    ],
+    "negative": [
+      {
+        "prompt": "Fix the waterfall in this server component's data fetching.",
+        "expect": "vercel-react-best-practices"
+      },
+      {
+        "prompt": "Style this menu with Tailwind.",
+        "expect": "ui-styling"
+      }
+    ]
+  },
+  "vercel-react-best-practices": {
+    "positive": [
+      "Remove the data-fetching waterfalls from this React server component.",
+      "Reduce rerenders and client bundle size on this Next.js page."
+    ],
+    "negative": [
+      {
+        "prompt": "Refactor this component that has twelve boolean props.",
+        "expect": "vercel-composition-patterns"
+      },
+      {
+        "prompt": "Add a new Next.js route for /settings.",
+        "expect": "web-frameworks"
+      }
+    ]
+  },
+  "web-design-guidelines": {
+    "positive": [
+      "Audit this website for keyboard accessibility.",
+      "Review the usability and form labels on this page against interface guidelines."
+    ],
+    "negative": [
+      {
+        "prompt": "Build a new signup page.",
+        "expect": "frontend-design"
+      },
+      {
+        "prompt": "Run the Playwright suite against the signup page.",
+        "expect": "webapp-testing"
+      }
+    ]
+  },
+  "web-frameworks": {
+    "positive": [
+      "Add a Next.js route using the current app router conventions.",
+      "Set up a Turborepo package boundary for our web apps."
+    ],
+    "negative": [
+      {
+        "prompt": "Reduce rerenders in this React component.",
+        "expect": "vercel-react-best-practices"
+      },
+      {
+        "prompt": "Deploy this Next.js app to Cloudflare.",
+        "expect": "devops"
+      }
+    ]
+  },
+  "webapp-testing": {
+    "positive": [
+      "Test the local checkout UI with Playwright and report what breaks.",
+      "Reproduce this browser navigation bug locally and capture a screenshot."
+    ],
+    "negative": [
+      {
+        "prompt": "Write unit tests for the cart reducer.",
+        "expect": "kit-test"
+      },
+      {
+        "prompt": "Capture a performance trace of the homepage.",
+        "expect": "chrome-devtools"
+      }
+    ]
+  },
+  "xlsx": {
+    "positive": [
+      "Repair the broken formulas in this XLSX workbook.",
+      "Create a spreadsheet with recalculated totals per region."
+    ],
+    "negative": [
+      {
+        "prompt": "Make a slide showing the regional totals.",
+        "expect": "pptx"
+      },
+      {
+        "prompt": "Query the regional totals from Postgres.",
+        "expect": "databases"
+      }
+    ]
+  }
+}

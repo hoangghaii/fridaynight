@@ -1,0 +1,51 @@
+{
+  "name": "agentkit",
+  "owner": {
+    "name": "AgentKit Engineer"
+  },
+  "description": "AgentKit Engineer skills, subagents and hooks for Claude Code, one plugin per pack.",
+  "plugins": [
+    {
+      "name": "agentkit",
+      "source": "./plugins/agentkit",
+      "description": "AgentKit workflows (plan, implement, debug, fix, test, review), focused subagents and safety hooks.",
+      "category": "development"
+    },
+    {
+      "name": "agentkit-web",
+      "source": "./plugins/agentkit-web",
+      "description": "AgentKit frontend, design, accessibility, browser testing, Three.js and React/Next.js guidance.",
+      "category": "development"
+    },
+    {
+      "name": "agentkit-backend-data",
+      "source": "./plugins/agentkit-backend-data",
+      "description": "AgentKit backend, databases, Better Auth, payments and Postgres guidance.",
+      "category": "development"
+    },
+    {
+      "name": "agentkit-platform",
+      "source": "./plugins/agentkit-platform",
+      "description": "AgentKit DevOps, mobile and Shopify guidance.",
+      "category": "development"
+    },
+    {
+      "name": "agentkit-documents",
+      "source": "./plugins/agentkit-documents",
+      "description": "AgentKit DOCX, PDF, PPTX and XLSX tools.",
+      "category": "development"
+    },
+    {
+      "name": "agentkit-ai-media",
+      "source": "./plugins/agentkit-ai-media",
+      "description": "AgentKit Gemini/ADK, image, audio and video tools.",
+      "category": "development"
+    },
+    {
+      "name": "agentkit-quality",
+      "source": "./plugins/agentkit-quality",
+      "description": "AgentKit opt-in test-driven development.",
+      "category": "development"
+    }
+  ]
+}

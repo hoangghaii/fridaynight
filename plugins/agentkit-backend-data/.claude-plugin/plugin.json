@@ -1,0 +1,28 @@
+{
+  "name": "agentkit-backend-data",
+  "version": "2.0.0",
+  "description": "AgentKit backend, databases, Better Auth, payments and Postgres guidance.",
+  "author": {
+    "name": "AgentKit Engineer"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agentkit",
+    "backend-data"
+  ],
+  "dependencies": [
+    "agentkit"
+  ],
+  "commands": {
+    "integrate-polar": {
+      "content": "Use the kit-integrate skill. Mode arguments: --polar.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-integrate --polar",
+      "argumentHint": "[tasks]"
+    },
+    "integrate-sepay": {
+      "content": "Use the kit-integrate skill. Mode arguments: --sepay.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-integrate --sepay",
+      "argumentHint": "[tasks]"
+    }
+  }
+}

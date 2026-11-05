@@ -1,0 +1,31 @@
+# AgentKit Engineer
+
+## How to work
+
+- Small, well-understood change: do it directly. Larger work: state the acceptance criteria first, then plan → implement → test → review.
+- Respect the requested stage. Brainstorm compares options, plan writes plans, debug diagnoses, test runs checks, review reports findings. None of these edit application code unless the user also asked for a fix or implementation.
+- Delegate only independent, substantial work: `scout` to locate code, `researcher` for external facts, `planner`, `tester`, `code-reviewer`, `debugger`. Give each one the objective, paths, constraints and expected output. Without delegation, do the same stages yourself.
+- Load only the skills the task needs. Skill resources and scripts resolve relative to the installed skill directory, not the shell directory. Check the version the project actually uses before applying a bundled API example.
+
+## Workflows
+
+Invoke `kit-plan`, `kit-implement`, `kit-debug`, `kit-fix`, `kit-test` and `kit-review` (Codex `$kit-plan`, Claude `/kit-plan` or the installed aliases). Use `kit-tdd` only when TDD is selected and the quality pack is installed.
+
+Plans live in `plans/YYYYMMDD-HHmm-<topic>/`: a `plan.md` overview plus one `phase-NN-<name>.md` per phase, unless the user wants the plan inline. When executing a plan, read the overview and the current phase only. Tick todos and update statuses only after their acceptance checks pass. Workflow details are in `.agentkit/workflows/`.
+
+## Before saying "done"
+
+1. Run the project's real test, type-check and build commands for what you changed, and read the output.
+2. Report each command and its result. Say explicitly which checks failed, were skipped or could not run. Never present a skipped check as passing.
+3. Review your own diff for unrelated changes, debugging leftovers and secrets.
+4. Hand off: changed paths, checks run, remaining risks.
+
+Preserve existing project instructions, user edits, configuration and public APIs. Never silence errors with `any`, broad casts, skipped tests or suppression comments. Commit, push, publish or deploy only when the user asks.
+
+## Principles
+
+YAGNI: build only what is required now. KISS: choose the simplest solution that works. DRY: keep one source of truth, but do not abstract prematurely.
+
+## Source maintenance (this repository)
+
+Read README.md and canonical `workflows/` before implementation. Edit `skills/`, `agents/`, `workflows/`, `hooks/` and `kit/`; never edit `generated/` by hand. Regenerate with `node scripts/generate.mjs`. Before delivery run `npm run lint`, `npm test` and `npm run check:sync`.
