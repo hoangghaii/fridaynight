@@ -46,6 +46,12 @@
       "source": "./plugins/agentkit-quality",
       "description": "AgentKit opt-in test-driven development.",
       "category": "development"
+    },
+    {
+      "name": "agentkit-orchestration",
+      "source": "./plugins/agentkit-orchestration",
+      "description": "AgentKit plan autopilot: Codex implements each phase, Claude tests, fixes and gates it.",
+      "category": "development"
     }
   ]
 }

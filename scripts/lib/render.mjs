@@ -18,6 +18,14 @@ export function skillFiles(name) {
     return [path.relative(src,f).split(path.sep).join('/'),content];
   });
 }
+// Hosts a skill installs for: SKILL.md `metadata.hosts` (comma-separated), or every host when absent.
+export function skillHosts(name) {
+  const file=path.join(ROOT,'skills',name,'SKILL.md');
+  if(!fs.existsSync(file))return null;
+  const front=fs.readFileSync(file,'utf8').match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
+  const hosts=front&&yaml(front[1])?.metadata?.hosts;
+  return typeof hosts==='string'?hosts.split(',').map(h=>h.trim()).filter(Boolean):null;
+}
 export function claudeAgent(agent) {
   const source=fs.readFileSync(path.join(ROOT,`agents/${agent.name}.md`),'utf8');
   const readTools=(agent.tools||['Read','Grep','Glob']).join(', ');
@@ -31,11 +39,12 @@ export function render(packs=['core'], agents=['codex','claude'], target=ROOT) {
   const add=(name,data,type='file')=>out.set(name,{type, data:Buffer.isBuffer(data)?data:Buffer.from(data)});
   const instruction=fs.readFileSync(path.join(ROOT,'kit/project.md'),'utf8');
   const skillNames=[...new Set(chosen.packs.flatMap(p=>chosen.catalog[p]))];
+  const hostsBySkill=new Map([...skillNames,'common'].map(name=>[name,skillHosts(name)]));
   for (const host of chosen.agents) {
     const skillRoot=host==='codex'?'.agents/skills':'.claude/skills';
     add(host==='codex'?'AGENTS.md':'CLAUDE.md',block(blockHint+instruction),'block');
     add(`${skillRoot}/package.json`,fs.readFileSync(path.join(ROOT,'skills/package.json')));
-    for (const name of [...skillNames,'common']) for(const [rel,data] of skillFiles(name)) add(`${skillRoot}/${name}/${rel}`,data);
+    for (const [name,hosts] of hostsBySkill) if(!hosts||hosts.includes(host)) for(const [rel,data] of skillFiles(name)) add(`${skillRoot}/${name}/${rel}`,data);
     for (const agent of readJSON(path.join(ROOT,'kit/agents.json')).filter(a=>chosen.packs.includes(a.pack))) {
       if (host==='claude') add(`.claude/agents/${agent.name}.md`,claudeAgent(agent));
       else {

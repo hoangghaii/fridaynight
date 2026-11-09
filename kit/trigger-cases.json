@@ -830,5 +830,21 @@
         "expect": "databases"
       }
     ]
+  },
+  "kit-autopilot": {
+    "positive": [
+      "Run the whole search plan for me: have Codex build each phase, verify it, and commit after I approve.",
+      "Execute every phase of the search plan automatically, with tests and a commit per phase."
+    ],
+    "negative": [
+      {
+        "prompt": "Implement phase 2 of the search plan.",
+        "expect": "kit-implement"
+      },
+      {
+        "prompt": "Break the search feature into a phased plan before we code.",
+        "expect": "kit-plan"
+      }
+    ]
   }
 }

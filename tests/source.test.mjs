@@ -8,7 +8,7 @@ import {validate} from '../scripts/validate.mjs';
 import {ROOT,readJSON} from '../scripts/lib/source.mjs';
 import {render} from '../scripts/lib/render.mjs';
 test('all canonical metadata, cleanup policy and local links validate',()=>{
-  const result=validate();assert.equal(result.ok,true,JSON.stringify(result.errors));assert.equal(result.commands,51);assert.equal(result.skills,52);
+  const result=validate();assert.equal(result.ok,true,JSON.stringify(result.errors));assert.equal(result.commands,51);assert.equal(result.skills,53);
 });
 test('every selected skill and all roles render into both native formats',()=>{
   const {files}=render(Object.keys(readJSON(path.join(ROOT,'kit/packs.json'))));
@@ -72,4 +72,11 @@ test('legacy command input hints are installed as valid string metadata',()=>{
   const metadata=alias=>yaml(files.get(`.claude/commands/${alias}.md`).data.toString().match(/^---\n([\s\S]*?)\n---\n/)[1]);
   assert.equal(metadata('skill/add')['argument-hint'],'[skill-name] [reference-or-script-prompt]');
   assert.equal(metadata('git/pr')['argument-hint'],'[branch] [from-branch]');
+});
+test('metadata.hosts limits a skill to the listed hosts',()=>{
+  const {files}=render(['orchestration'],['codex','claude']);
+  assert.ok(files.has('.claude/skills/kit-autopilot/SKILL.md'));
+  assert.ok(![...files.keys()].some(rel=>rel.startsWith('.agents/skills/kit-autopilot/')));
+  // Unscoped skills still install for both hosts.
+  assert.ok(files.has('.agents/skills/kit-plan/SKILL.md')&&files.has('.claude/skills/kit-plan/SKILL.md'));
 });
