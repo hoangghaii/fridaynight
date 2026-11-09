@@ -6,7 +6,7 @@
  * Codex-style layout, built from the JSON Claude Code passes on stdin:
  *   Model effort · session name · 5h N% left · weekly N% left · N used · Context N% used · dir · branch
  * Fields that Claude Code omits (rate_limits, effort, session_name, ...) are skipped.
- * When a local Codex CLI has session logs, a second "Codex 5h · weekly · tokens" row follows.
+ * When a local Codex CLI has session logs, a second "Codex 5h · weekly · tokens · Context" row follows.
  */
 
 const { stdin, env } = require('process');
@@ -71,23 +71,27 @@ function ccusageCost() {
     }
 }
 
-// Newest Codex rollout file, found by walking sessions/YYYY/MM/DD from the latest day.
-function latestCodexRollout(sessionsDir) {
+// Recent Codex rollout files, newest first, from the latest days of sessions/YYYY/MM/DD.
+function recentCodexRollouts(sessionsDir, maxDays = 7, maxFiles = 40) {
     const sortedDirs = (dir) => fs.readdirSync(dir, { withFileTypes: true })
         .filter((e) => e.isDirectory()).map((e) => e.name).sort().reverse();
+    const dayDirs = [];
     for (const y of sortedDirs(sessionsDir)) {
         for (const m of sortedDirs(path.join(sessionsDir, y))) {
             for (const d of sortedDirs(path.join(sessionsDir, y, m))) {
-                const dayDir = path.join(sessionsDir, y, m, d);
-                const files = fs.readdirSync(dayDir).filter((f) => f.endsWith('.jsonl'))
-                    .map((f) => path.join(dayDir, f))
-                    .map((f) => ({ f, t: fs.statSync(f).mtimeMs }))
-                    .sort((a, b) => b.t - a.t);
-                if (files.length) return files[0].f;
+                dayDirs.push(path.join(sessionsDir, y, m, d));
+                if (dayDirs.length >= maxDays) break;
             }
+            if (dayDirs.length >= maxDays) break;
         }
+        if (dayDirs.length >= maxDays) break;
     }
-    return '';
+    return dayDirs
+        .flatMap((dir) => fs.readdirSync(dir).filter((f) => f.endsWith('.jsonl')).map((f) => path.join(dir, f)))
+        .map((f) => ({ f, t: fs.statSync(f).mtimeMs }))
+        .sort((a, b) => b.t - a.t)
+        .slice(0, maxFiles)
+        .map((e) => e.f);
 }
 
 function readSlice(file, fromEnd, bytes) {
@@ -103,32 +107,51 @@ function readSlice(file, fromEnd, bytes) {
     }
 }
 
-// Codex usage from its newest local session log: limits always, tokens only for a
-// session that ran inside the current project (e.g. a kit-autopilot handoff).
+function lastTokenCount(file) {
+    return readSlice(file, true, 256 * 1024).split('\n').reverse()
+        .filter((l) => l.includes('"token_count"'))
+        .map((l) => { try { return JSON.parse(l).payload; } catch (err) { return null; } })
+        .find((p) => p && p.type === 'token_count');
+}
+
+function sessionCwd(file) {
+    try {
+        return JSON.parse(readSlice(file, false, 64 * 1024).split('\n')[0]).payload?.cwd || '';
+    } catch (err) {
+        return '';
+    }
+}
+
+// Codex usage from local session logs: limits from the newest log of any project; tokens and
+// context from the newest session that ran inside the current project (e.g. a kit-autopilot handoff).
 function codexUsage(projectDir) {
     try {
         const home = env.CODEX_HOME || path.join(os.homedir(), '.codex');
-        const file = latestCodexRollout(path.join(home, 'sessions'));
-        if (!file) return '';
-        const event = readSlice(file, true, 256 * 1024).split('\n').reverse()
-            .filter((l) => l.includes('"token_count"'))
-            .map((l) => { try { return JSON.parse(l).payload; } catch (err) { return null; } })
-            .find((p) => p && p.type === 'token_count');
-        if (!event) return '';
+        const files = recentCodexRollouts(path.join(home, 'sessions'));
+        const parts = [];
 
-        const now = Date.now() / 1000;
-        // The log is a snapshot: a window whose reset time has passed is fully available again.
-        const live = (w) => (w ? { used_percentage: isNum(w.resets_at) && w.resets_at < now ? 0 : w.used_percent } : null);
-        const parts = [
-            rateLimit('5h', live(event.rate_limits?.primary)),
-            rateLimit('weekly', live(event.rate_limits?.secondary))
-        ];
+        const latest = files.map(lastTokenCount).find(Boolean);
+        if (latest) {
+            const now = Date.now() / 1000;
+            // The log is a snapshot: a window whose reset time has passed is fully available again.
+            const live = (w) => (w ? { used_percentage: isNum(w.resets_at) && w.resets_at < now ? 0 : w.used_percent } : null);
+            parts.push(rateLimit('5h', live(latest.rate_limits?.primary)));
+            parts.push(rateLimit('weekly', live(latest.rate_limits?.secondary)));
+        }
 
-        const meta = JSON.parse(readSlice(file, false, 64 * 1024).split('\n')[0]).payload || {};
-        const inProject = meta.cwd && projectDir
-            && (meta.cwd === projectDir || meta.cwd.startsWith(projectDir + path.sep));
-        const tokens = event.info?.total_token_usage?.total_tokens;
-        if (inProject && isNum(tokens) && tokens > 0) parts.push(paint('33', `${formatTokens(tokens)} used`));
+        const inProject = (cwd) => cwd && projectDir && (cwd === projectDir || cwd.startsWith(projectDir + path.sep));
+        const projectFile = files.find((f) => inProject(sessionCwd(f)));
+        const info = projectFile && lastTokenCount(projectFile)?.info;
+        if (info) {
+            const tokens = info.total_token_usage?.total_tokens;
+            if (isNum(tokens) && tokens > 0) parts.push(paint('33', `${formatTokens(tokens)} used`));
+            const inContext = info.last_token_usage?.total_tokens;
+            const windowSize = info.model_context_window;
+            if (isNum(inContext) && isNum(windowSize) && windowSize > 0) {
+                const used = Math.min(100, Math.round(inContext * 100 / windowSize));
+                parts.push(paint(leftColor(100 - used), `Context ${used}% used`));
+            }
+        }
 
         const shown = parts.filter(Boolean);
         return shown.length ? `${paint('37', 'Codex')} ${shown.join(SEP)}` : '';
