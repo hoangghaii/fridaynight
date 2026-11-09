@@ -74,7 +74,7 @@ test('plugin hook injects instructions and reads project config only in plugin m
   fs.mkdirSync(project,{recursive:true});
   const run=(mode,input,env={})=>spawnSync(process.execPath,[path.join(plugin,'hooks/adapter.cjs'),'claude',mode],{input:JSON.stringify(input),encoding:'utf8',cwd:project,env:{...process.env,CLAUDE_PLUGIN_ROOT:plugin,CLAUDE_PROJECT_DIR:project,...env}});
   const context=JSON.parse(run('session',{}).stdout).hookSpecificOutput.additionalContext;
-  assert.match(context,/# AgentKit Engineer/);assert.ok(context.includes(path.join(plugin,'workflows')+'/'));
+  assert.match(context,/# AgentKit Engineer/);assert.ok(context.includes(plugin.split(path.sep).join('/')+'/workflows/'));
   write(path.join(project,'plans/20261105-1000-x/plan.md'),'- [ ] todo\n');
   assert.match(JSON.parse(run('session',{}).stdout).hookSpecificOutput.additionalContext,/AgentKit Engineer[\s\S]*Active AgentKit plan/);
   write(path.join(project,'.agentkit/manifest.json'),'{}');
