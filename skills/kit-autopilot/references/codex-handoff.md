@@ -74,7 +74,7 @@ Return the final answer as JSON matching the provided schema.
 
 ## Failure classification
 
-When `codex exec` exits non-zero, or the result file is missing or empty, check stderr and the `error` or failed-turn events in the JSONL:
+When `codex exec` exits non-zero, or the result file is missing or empty, classify from the last `{"type":"turn.failed","error":{"message":...}}` event in the JSONL (`grep '"turn.failed"'`), then stderr. Codex retries a failing connection about ten times first and logs each attempt as an `error` event starting with `Reconnecting...`; those alone do not mean failure. Observed with 0.167.0 when logged out: exit 1, no result file, `turn.failed` with `unexpected status 401 Unauthorized`.
 
 | Evidence | Class | Action |
 |---|---|---|

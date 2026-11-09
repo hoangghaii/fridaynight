@@ -22,8 +22,9 @@ All state lives in `plan.md` ([git and state](references/git-and-state.md#state-
 
 1. **Plan.** Use the supplied or clearly active `plans/<dir>/plan.md`. With only an idea, run `kit-plan --brainstorm` for open questions, then `kit-plan` to write the plan. Every phase row needs an `Executor` of `codex` or `claude` ([routing](references/fix-routing.md#choosing-the-executor)).
 2. **Codex preflight** once per session ([Codex handoff](references/codex-handoff.md#preflight)). If Codex is unavailable, say why in one line and switch every `codex` phase to `claude`.
-3. **Gate 1.** Skip it when `plan.md` already records `Approved`. Otherwise show the phase table (phase, executor, status), the mode and the Codex state, and wait for approval or edits. On approval record `Approved: <date>` and `Mode`, then [reset context](#context-reset).
-4. **Resume.** Follow [resume](references/git-and-state.md#resume): switch to the recorded branch and continue from the first phase that is not `done`.
+3. **Baseline.** Only when `plan.md` has no `Approved` yet: before Gate 1, run the project's test, type-check and build commands once on the current tree. Record any check that already fails as `Baseline:` in `plan.md`, so a pre-existing failure is not found halfway through the run.
+4. **Gate 1.** Skip it when `plan.md` already records `Approved`. Otherwise show the phase table (phase, executor, status), the mode, the Codex state and the baseline failures, ask whether those failures block phases, and wait for approval or edits. On approval record `Approved: <date>` and `Mode`, then [reset context](#context-reset).
+5. **Resume.** Follow [resume](references/git-and-state.md#resume): switch to the recorded branch and continue from the first phase that is not `done`.
 
 ## Per phase
 
@@ -35,7 +36,7 @@ Run phases in dependency order. Load only the current phase file.
    - `claude`: follow `kit-implement --from-plan` for this phase only (in `--auto`, an `implement` phase worker).
    - Codex unavailable mid-run (auth, quota, subscription, rate limit): mark Codex unavailable for the rest of the run, tell the user in one line, and let Claude continue from the current working tree. Do not revert partial work ([classification](references/codex-handoff.md#failure-classification)).
 3. **Scope check.** Compare `git status --porcelain`, ignoring the plan directory, with the phase's file list and Codex's `out_of_scope` list. Unexpected paths: ask the user (gated) or stop (`--auto`).
-4. **Test.** Set status `testing`. Run `kit-test` against the phase acceptance checks and the project's real test, type-check and build commands (in `--auto`, a `verify` phase worker).
+4. **Test.** Set status `testing`. Run `kit-test` against the phase acceptance checks and the project's real test, type-check and build commands (in `--auto`, a `verify` phase worker). A failure listed in `Baseline` blocks only if the user said so at Gate 1; report it either way.
 5. **Fix loop.** On failure set status `fixing`, pick Claude (`kit-fix`) or Codex (`resume`) per [fix routing](references/fix-routing.md), then test again. At most 3 fix rounds per phase, Claude and Codex combined. After the third failed round set status `blocked` and stop with the real failing output.
 6. **Gate 2** (skipped by `--auto`). Set status `awaiting-review` and report:
    - changed files (names only, no diff);

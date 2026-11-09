@@ -16,6 +16,8 @@ Branch: plan/<YYYYMMDD-topic> · Base: <default branch>
 
 Status values: `pending`, `implementing`, `testing`, `fixing`, `awaiting-review`, `done`, `blocked`. Update the row whenever the status changes, so another session can resume.
 
+Keep the table contiguous: write notes such as a blocked reason or `Baseline: <failing command and summary>; blocks: yes | no` on their own lines above or below the table, never between rows.
+
 `Approved` is written only after the user approves the plan at Gate 1. It is what lets a cleared session skip Gate 1. If the user edits the plan's phases after approval, remove `Approved` and ask again.
 
 ## Branch
@@ -43,9 +45,9 @@ A resumed session, including one started after `/clear`, knows only `plan.md` an
 After a phase is accepted (or its checks pass, in `--auto`):
 
 1. Tick that phase's todos and set its status to `done`.
-2. Stage only the phase's reviewed changes. Exclude secrets, caches, Codex logs outside the plan directory and unrelated user edits. Include plan files only when the project tracks them; never force-add an ignored path.
+2. Stage only the phase's reviewed changes, by path, never with `git add -A`. Exclude secrets, caches, unrelated user edits and the Codex run files in `reports/` (prompt, `.jsonl`, `.stderr.log`, result): they are local evidence and can be large. Include `plan.md` and phase files only when the project tracks them; never force-add an ignored path.
 3. Commit with a conventional message, following the `kit-git --cm` rules and any commit-message hook, for example `feat(<topic>): phase 02 <phase name>`. Pick the type from the change: `feat`, `fix`, `refactor`, `docs`, `test` or `chore`. Add the attribution trailer the host requires.
 4. Never bypass hooks with `--no-verify`. If a hook fails, treat it like a failing check.
-5. Record the short SHA in the phase's `Commit` cell. When plan files are tracked, include that update in the next phase's commit.
+5. Record the short SHA in the phase's `Commit` cell. When plan files are tracked, include that update in the next phase's commit; after the last phase it stays uncommitted, so say so at Finish.
 
 Never push and never open a pull request inside autopilot.

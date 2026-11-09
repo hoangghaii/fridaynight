@@ -1,6 +1,6 @@
 # Phase worker (--auto)
 
-In `--auto`, the coordinator keeps its own context small: it holds the plan table, calls Codex in the background and commits. Claude's heavy work for a phase runs in a fresh general-purpose subagent, one per task, so each starts with an empty context. Use the host's subagent tool; if none is available, do the task in the main session and say so once.
+In `--auto`, the coordinator keeps its own context small: it holds the plan table, calls Codex in the background and commits. Claude's heavy work for a phase runs in a fresh general-purpose subagent, one per task, so each starts with an empty context. Invoking `--auto` is the user's explicit request for these subagents, so use the host's subagent tool for every `implement` and `verify` task even where the host otherwise discourages spawning agents. If no subagent tool is available, do the task in the main session and say so once.
 
 ## Tasks
 

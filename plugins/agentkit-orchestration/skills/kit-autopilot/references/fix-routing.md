@@ -19,7 +19,7 @@ Before each round, classify the failures from `kit-test`:
 
 | Pick Claude (`kit-fix`) when all of these hold | Pick Codex (`codex exec resume`) when any of these holds |
 |---|---|
-| About 3 or fewer failing checks or tests | Many failures, or failures spread across several modules |
+| About 3 or fewer distinct root causes (count causes, not failing tests: one bug can fail many tests) | Many independent root causes, or failures spread across several modules |
 | The cause is clear and local: typo, import, edge case, type or lint error, wrong constant | The implementation misread the requirement or misses a feature |
 | The fix touches a few lines in files you already know | The fix means rewriting or restructuring a large part of the phase |
 | Codex has already failed this exact issue once | Most of the phase has to be reimplemented |
