@@ -8,3 +8,5 @@
 *.pptx binary
 *.xlsx binary
 *.zip binary
+# Upstream snapshot hashed with CRLF line endings (kit/upstreams.json); keep its bytes as published.
+**/ui-ux-pro-max/data/google-fonts.csv -text
