@@ -38,7 +38,7 @@ class APIKeyHelperTests(unittest.TestCase):
     def test_missing_key_exits_once_with_actionable_paths(self):
         with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {}, clear=True):
             for prefix in ['skills', '.agents/skills', '.claude/skills']:
-                skill = Path(directory) / prefix / 'example'
+                skill = Path(directory).resolve() / prefix / 'example'
                 skill.mkdir(parents=True)
                 with contextlib.redirect_stderr(io.StringIO()) as error:
                     with self.assertRaises(SystemExit) as raised:
