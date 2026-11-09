@@ -47,6 +47,15 @@ After a phase is accepted (or its checks pass, in `--auto`):
 2. Stage only the phase's reviewed changes, by path, never with `git add -A`. Exclude secrets, caches, unrelated user edits and the Codex run files in `reports/` (prompt, `.jsonl`, `.stderr.log`, result): they are local evidence and can be large. Include `plan.md` and phase files only when the project tracks them; never force-add an ignored path.
 3. Commit with a conventional message, following the `kit-git --cm` rules and any commit-message hook, for example `feat(<topic>): phase 02 <phase name>`. Pick the type from the change: `feat`, `fix`, `refactor`, `docs`, `test` or `chore`. Add the attribution trailer the host requires.
 4. Never bypass hooks with `--no-verify`. If a hook fails, treat it like a failing check.
-5. Record the short SHA in the phase's `Commit` cell. When plan files are tracked, include that update in the next phase's commit; after the last phase it stays uncommitted, so say so at Finish.
+5. Record the short SHA in the phase's `Commit` cell. When plan files are tracked, include that update in the next phase's commit; after the last phase it goes into the archive commit.
 
 Never push and never open a pull request inside autopilot.
+
+## Archive
+
+At Finish, once every phase row is `done` and none is `blocked`:
+
+1. Add `Archived: <YYYY-MM-DD>` under the `Approved` line of `plan.md`.
+2. Move the whole plan directory, including `reports/`, to `plans/archived/<dir>/`, keeping the directory name. If that path already exists, stop and ask. Never overwrite or merge into it.
+3. When the plan files are tracked, use `git mv plans/<dir> plans/archived/<dir>` and commit only that move on the plan branch, for example `chore(plan): archive <dir>`, following the commit rules above. When they are untracked or ignored, move them with the file system and commit nothing.
+4. Report the new path. An archived plan is not resumed: a later `/autopilot` on it reports its final state and stops.

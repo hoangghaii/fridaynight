@@ -19,7 +19,7 @@ All state lives in `plan.md` ([git and state](references/git-and-state.md#state-
 
 ## Start
 
-1. **Plan.** Use the supplied or clearly active `plans/<dir>/plan.md`. With only an idea, run `kit-plan --brainstorm` for open questions, then `kit-plan` to write the plan. Every phase row needs an `Executor` of `codex` or `claude` ([routing](references/fix-routing.md#choosing-the-executor)).
+1. **Plan.** Use the supplied or clearly active `plans/<dir>/plan.md`; plans under `plans/archived/` are finished and never active. When the supplied plan is already archived, or its path is gone because it was archived, report its final state and stop. With only an idea, run `kit-plan --brainstorm` for open questions, then `kit-plan` to write the plan. Every phase row needs an `Executor` of `codex` or `claude` ([routing](references/fix-routing.md#choosing-the-executor)).
 2. **Codex preflight** once per session ([Codex handoff](references/codex-handoff.md#preflight)). If Codex is unavailable, say why in one line and switch every `codex` phase to `claude`.
 3. **Baseline.** Only when `plan.md` has no `Approved` yet: before Gate 1, run the project's test, type-check and build commands once on the current tree. Record any check that already fails as `Baseline:` in `plan.md`, so a pre-existing failure is not found halfway through the run.
 4. **Gate 1.** Skip it when `plan.md` already records `Approved`. Otherwise show the phase table (phase, executor, status), the mode, the Codex state and the baseline failures, ask whether those failures block phases, and wait for approval or edits. On approval record `Approved: <date>` and `Mode`, then [reset context](#context-reset).
@@ -75,4 +75,7 @@ Never commit while a check fails. Never skip, disable or weaken a test to pass t
 
 ## Finish
 
-When every phase is `done`, report the branch, its base, one commit per phase, and the checks run. Suggest `kit-git --pr <base> <branch>` and leave the decision to the user.
+When every phase is `done`:
+
+1. [Archive the plan](references/git-and-state.md#archive): move `plans/<dir>/` to `plans/archived/<dir>/`. Do not archive a plan with any phase that is not `done`.
+2. Report the branch, its base, one commit per phase, the checks run and the archived plan path. Suggest `kit-git --pr <base> <branch>` and leave the decision to the user.

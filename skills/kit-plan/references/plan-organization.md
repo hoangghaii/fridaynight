@@ -2,7 +2,7 @@
 
 ## Location and ownership
 
-Save requested implementation plans under `plans/YYYYMMDD-HHmm-<topic>/` in the target project. Obtain the timestamp from the local runtime. Follow an existing project convention or reuse the supplied plan directory when revising a plan. Do not overwrite an unrelated plan with a colliding name; choose a distinct suffix.
+Save requested implementation plans under `plans/YYYYMMDD-HHmm-<topic>/` in the target project. Obtain the timestamp from the local runtime. Follow an existing project convention or reuse the supplied plan directory when revising a plan. Do not overwrite an unrelated plan with a colliding name; choose a distinct suffix. Plans under `plans/archived/` are finished: never reuse or revise them as the active plan.
 
 A coordinating agent with write access persists the plan. A read-only planner returns proposed file paths and complete contents to that agent. If no writer is available, disclose the limitation rather than claiming files were saved. Respect an explicit user request for inline-only output.
 
