@@ -23,6 +23,10 @@ export function validate(root=ROOT) {
       if(meta.name!==name||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)||name.length>64)throw new Error('Skill name mismatch or invalid name');
       if(typeof meta.description!=='string'||!meta.description.trim()||meta.description.length>1024)throw new Error('Invalid description');
       for(const key of Object.keys(meta))if(!['name','description','license','compatibility','metadata','allowed-tools'].includes(key))throw new Error(`Unsupported metadata ${key}`);
+      if(meta.metadata?.hosts!==undefined) {
+        const hosts=typeof meta.metadata.hosts==='string'?meta.metadata.hosts.split(',').map(h=>h.trim()):[];
+        if(!hosts.length||hosts.some(h=>!['codex','claude'].includes(h)))throw new Error('metadata.hosts must list codex and/or claude');
+      }
       if(!declared.has(name))throw new Error('Not assigned to a pack');
       if(claudeReserved.has(name))throw new Error('Skill name collides with a Claude Code built-in command');
     } catch(e) {errors.push(`${path.relative(root,f)}: ${e.message}`);}

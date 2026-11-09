@@ -6,7 +6,7 @@ Cần Node.js 20 trở lên. Trong thư mục source đã giải nén, chạy `n
 node bin/agentkit.mjs install --target "/đường dẫn/dự án" --agents codex,claude --packs core,web
 ```
 
-Mặc định cài `core` và cả hai nền tảng. Các nhóm khác: `backend-data`, `platform`, `documents`, `ai-media`, `quality`. Bộ nền không cần API key; chỉ cấu hình dịch vụ ngoài khi dùng skill tương ứng. Chạy `doctor --target "..."` để xem dependency tùy chọn còn thiếu.
+Mặc định cài `core` và cả hai nền tảng. Các nhóm khác: `backend-data`, `platform`, `documents`, `ai-media`, `quality`, `orchestration`. Bộ nền không cần API key; chỉ cấu hình dịch vụ ngoài khi dùng skill tương ứng. Chạy `doctor --target "..."` để xem dependency tùy chọn còn thiếu.
 
 Trong Codex dùng `$kit-plan`, `$kit-implement`, `$kit-debug`, `$kit-fix`, `$kit-test`, `$kit-review`. Trong Claude gọi skill trực tiếp (`/kit-plan`, `/kit-debug`) hoặc dùng alias như `/cook`, `/plan:fast`, `/fix:ci`. `/plan` và `/debug` trần là lệnh có sẵn của Claude Code nên kit không cài alias trùng tên. Biến thể `fast`, `hard`, `auto` là tham số của workflow. Việc nhỏ làm trực tiếp; việc phức tạp dùng vai trò phù hợp nếu host hỗ trợ, hoặc xử lý tuần tự. TDD chỉ dùng khi được chọn và đã cài `quality`.
 
@@ -36,6 +36,9 @@ Các alias giữ nhiệm vụ riêng:
 | `/test` | `$kit-test` | Chạy kiểm tra và báo cáo, không tự sửa để làm test qua |
 | `/journal` | `$kit-status --journal` | Ghi nhật ký kỹ thuật dựa trên công việc thực tế |
 | `/watzup` | `$kit-status` | Xem trạng thái, branch, thay đổi và tiến độ |
+| `/autopilot` | (chỉ Claude) | Chạy plan đã duyệt theo từng phase: Codex hoặc Claude implement, Claude test và fix, bạn duyệt, rồi commit |
+
+Nhóm `orchestration` cài `/autopilot` cho Claude, không cài cho Codex. Với mỗi phase, Codex CLI (`codex exec`) hoặc Claude implement, Claude chạy `kit-test` và sửa tối đa 3 vòng (lỗi nhẹ thì Claude sửa, lỗi nặng thì Codex sửa tiếp trong cùng session), sau đó dừng để bạn duyệt. Phase được duyệt sẽ được commit trên branch `plan/<ngày-chủ-đề>`, tạo từ branch mặc định lúc bắt đầu phase 1. Autopilot không push và không tạo PR. Để mỗi phase bắt đầu với context trống, autopilot dừng sau khi plan được duyệt và sau mỗi phase đã commit, nhắn bạn chạy `/clear` rồi gọi lại `/autopilot`; phiên mới làm tiếp từ trạng thái trong `plan.md`. `/autopilot:auto` bỏ bước duyệt từng phase, chỉ dừng để `/clear` một lần sau khi duyệt plan, chạy phần việc của Claude ở mỗi phase trong subagent mới, và vẫn dừng khi có lỗi. Nếu máy không có Codex, Codex chưa đăng nhập hoặc hết quota, Claude làm thay và báo lý do.
 
 Khi triển khai theo plan, agent chính cập nhật checkbox và trạng thái phase sau khi đạt tiêu chí kiểm chứng; phần chưa xong vẫn để pending. Nếu uninstall chỉ gỡ được một phần vì file đã sửa, manifest giữ nhóm/nền tảng đã chọn để có thể khôi phục. Sửa xung đột rồi dùng `update`; không xóa manifest khi vẫn muốn quản lý các file đó.
 

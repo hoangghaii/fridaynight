@@ -14,6 +14,7 @@ const descriptions={
   documents:'AgentKit DOCX, PDF, PPTX and XLSX tools.',
   'ai-media':'AgentKit Gemini/ADK, image, audio and video tools.',
   quality:'AgentKit opt-in test-driven development.',
+  orchestration:'AgentKit plan autopilot: Codex implements each phase, Claude tests, fixes and gates it.',
 };
 const posix=p=>p.split(path.sep).join('/');
 // skills/common holds the Gemini key helper (ai-media) and the Office renderer (documents).
