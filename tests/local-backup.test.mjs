@@ -42,3 +42,24 @@ test('optional installed statusline works from nested directories without an ext
   assert.ok(result.stdout.includes(path.basename(root)));
   assert.ok(fs.readFileSync(path.join(ROOT,'.gitignore'),'utf8').includes('/'+LOCAL_BACKUP_DIR+'/'));
 });
+
+test('statusline appends Codex limits and project tokens from the newest local Codex session log',t=>{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit-statusline-codex-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const project=path.join(root,'project'),other=path.join(root,'other');fs.mkdirSync(project);fs.mkdirSync(other);
+  const day=path.join(root,'codex','sessions','2026','11','09');fs.mkdirSync(day,{recursive:true});
+  const future=Math.floor(Date.now()/1000)+3600,past=Math.floor(Date.now()/1000)-60;
+  fs.writeFileSync(path.join(day,'rollout-a.jsonl'),[
+    {type:'session_meta',payload:{cwd:project}},
+    {type:'event_msg',payload:{type:'token_count',info:{total_token_usage:{total_tokens:251380}},
+      rate_limits:{primary:{used_percent:40,resets_at:past},secondary:{used_percent:12,resets_at:future}}}}
+  ].map(l=>JSON.stringify(l)).join('\n')+'\n');
+  const run=cwd=>spawnSync(process.execPath,[path.join(ROOT,'templates/statusline/claude-statusline.cjs')],{cwd,encoding:'utf8',
+    env:{...process.env,NO_COLOR:'1',CODEX_HOME:path.join(root,'codex')},
+    input:JSON.stringify({workspace:{current_dir:cwd},model:{display_name:'Fixture'}}),timeout:5000});
+  const inside=run(project);
+  assert.equal(inside.status,0,inside.stderr);
+  assert.ok(inside.stdout.includes('\nCodex 5h 100% left · weekly 88% left · 251K used'),inside.stdout);
+  const outside=run(other);
+  assert.ok(outside.stdout.includes('\nCodex 5h 100% left · weekly 88% left\n'),outside.stdout);
+});
