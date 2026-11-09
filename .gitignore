@@ -64,6 +64,8 @@ docs/research/*
 logs.txt
 __pycache__
 prompt.md
+# Generated routing-eval prompts are checked by npm run check:sync, so they must be tracked.
+!plugins/*/evals/**/prompt.md
 
 # Gemini CLI settings (symlink to .mcp.json)
 .gemini/settings.json
