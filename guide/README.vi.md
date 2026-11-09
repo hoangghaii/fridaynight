@@ -6,7 +6,7 @@ Cần Node.js 20 trở lên. Trong thư mục source đã giải nén, chạy `n
 node bin/agentkit.mjs install --target "/đường dẫn/dự án" --agents codex,claude --packs core,web
 ```
 
-Mặc định cài `core` và cả hai nền tảng. Các nhóm khác: `backend-data`, `platform`, `documents`, `ai-media`, `quality`, `orchestration`. Bộ nền không cần API key; chỉ cấu hình dịch vụ ngoài khi dùng skill tương ứng. Chạy `doctor --target "..."` để xem dependency tùy chọn còn thiếu.
+Không có `--packs` thì mặc định cài tất cả các nhóm (`core`, `web`, `backend-data`, `platform`, `documents`, `ai-media`, `quality`, `orchestration`) cho cả hai nền tảng; truyền `--packs` để chỉ chọn một số nhóm (`core` luôn được cài). Bộ nền không cần API key; chỉ cấu hình dịch vụ ngoài khi dùng skill tương ứng. Chạy `doctor --target "..."` để xem dependency tùy chọn còn thiếu.
 
 Trong Codex dùng `$kit-plan`, `$kit-implement`, `$kit-debug`, `$kit-fix`, `$kit-test`, `$kit-review`. Trong Claude gọi skill trực tiếp (`/kit-plan`, `/kit-debug`) hoặc dùng alias như `/cook`, `/plan:fast`, `/fix:ci`. `/plan` và `/debug` trần là lệnh có sẵn của Claude Code nên kit không cài alias trùng tên. Biến thể `fast`, `hard`, `auto` là tham số của workflow. Việc nhỏ làm trực tiếp; việc phức tạp dùng vai trò phù hợp nếu host hỗ trợ, hoặc xử lý tuần tự. TDD chỉ dùng khi được chọn và đã cài `quality`.
 

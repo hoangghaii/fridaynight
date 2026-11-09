@@ -4,14 +4,14 @@ Shared engineering skills, agents and workflows for Codex and Claude, with a con
 
 ```sh
 npm ci
-node bin/agentkit.mjs install --target "/path/to/project" --agents codex,claude --packs core
+node bin/agentkit.mjs install --target "/path/to/project" --agents codex,claude
 node bin/agentkit.mjs install --target "/path/to/project" --packs core,web --dry-run
 node bin/agentkit.mjs update --target "/path/to/project" --check
 node bin/agentkit.mjs doctor --target "/path/to/project"
 node bin/agentkit.mjs uninstall --target "/path/to/project"
 ```
 
-Installation copies real files. Reinstall is idempotent. A manifest in `.agentkit/manifest.json` records owned files, hashes and configuration fragments. Edited managed files cause a preflight conflict before installation writes anything. `update --check` previews file diffs and compares upstream commits; add `--offline` to use only pinned source. Uninstall removes unchanged owned files and preserves edits with a conflict report. Re-run install with the full desired pack list to change packs; core is always included. No Git checkout is required.
+Installation copies real files. Reinstall is idempotent. A manifest in `.agentkit/manifest.json` records owned files, hashes and configuration fragments. Edited managed files cause a preflight conflict before installation writes anything. `update --check` previews file diffs and compares upstream commits; add `--offline` to use only pinned source. Uninstall removes unchanged owned files and preserves edits with a conflict report. Without `--packs`, install selects every pack. Re-run install with the full desired pack list to change packs; core is always included. No Git checkout is required.
 
 | Pack | Contents |
 | --- | --- |

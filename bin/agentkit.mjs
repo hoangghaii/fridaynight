@@ -25,7 +25,7 @@ try {
   const list=(value,fallback)=>value?value.split(',').map(x=>x.trim()).filter(Boolean):fallback;
   let result;
   switch(command) {
-    case 'install': result=install(target,list(opts.packs,['core']),list(opts.agents,['codex','claude']),{dryRun:opts['dry-run']});break;
+    case 'install': result=install(target,list(opts.packs,Object.keys(readJSON(path.join(ROOT,'kit/packs.json')))),list(opts.agents,['codex','claude']),{dryRun:opts['dry-run']});break;
     case 'uninstall': result=install(target,[],[],{dryRun:opts['dry-run'],uninstall:true});break;
     case 'validate': result=validate();break;
     case 'doctor': result=doctor(target);break;
