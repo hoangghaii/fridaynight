@@ -11,28 +11,30 @@ You are the coordinator. You own the plan files, every status update, the branch
 
 ## Modes
 
-- Default: stop for user review after every phase (Gate 2).
-- `--auto`: skip Gate 2. Stop conditions still apply.
+- Default (gated): stop for user review after every phase (Gate 2), then hand off to a cleared context.
+- `--auto`: skip Gate 2. Claude's heavy work for each phase runs in fresh subagents ([phase worker](references/phase-worker.md)). Stop conditions still apply.
 - `--claude-only`: never call Codex; Claude executes every phase.
+
+All state lives in `plan.md` ([git and state](references/git-and-state.md#state-in-planmd)), so any session can resume a run from the plan alone.
 
 ## Start
 
 1. **Plan.** Use the supplied or clearly active `plans/<dir>/plan.md`. With only an idea, run `kit-plan --brainstorm` for open questions, then `kit-plan` to write the plan. Every phase row needs an `Executor` of `codex` or `claude` ([routing](references/fix-routing.md#choosing-the-executor)).
-2. **Codex preflight** once per run ([Codex handoff](references/codex-handoff.md#preflight)). If Codex is unavailable, say why in one line and switch every `codex` phase to `claude`.
-3. **Gate 1.** Show the phase table (phase, executor, status), the mode and the Codex state. Wait for approval or edits. Skip it only when the user approved this exact plan earlier in the conversation.
-4. **Resume.** Phases marked `done` are skipped. If `plan.md` records a branch, switch to it ([git and state](references/git-and-state.md#resume)).
+2. **Codex preflight** once per session ([Codex handoff](references/codex-handoff.md#preflight)). If Codex is unavailable, say why in one line and switch every `codex` phase to `claude`.
+3. **Gate 1.** Skip it when `plan.md` already records `Approved`. Otherwise show the phase table (phase, executor, status), the mode and the Codex state, and wait for approval or edits. On approval record `Approved: <date>` and `Mode`, then [reset context](#context-reset).
+4. **Resume.** Follow [resume](references/git-and-state.md#resume): switch to the recorded branch and continue from the first phase that is not `done`.
 
 ## Per phase
 
 Run phases in dependency order. Load only the current phase file.
 
-1. **Prepare.** For the first phase, create the plan branch ([git and state](references/git-and-state.md#branch)). Require a clean working tree apart from plan files; otherwise stop and ask. Record `HEAD` as the phase base. Set status `implementing`.
+1. **Prepare.** For the first phase, create the plan branch ([git and state](references/git-and-state.md#branch)). Require a clean working tree apart from plan files; otherwise stop and ask. Set status `implementing`.
 2. **Implement.**
    - `codex`: write the handoff prompt and run Codex in the background ([Codex handoff](references/codex-handoff.md#run)). Do not edit project files while it runs. Read only its result JSON and `git diff --stat`.
-   - `claude`: follow `kit-implement --from-plan` for this phase only.
+   - `claude`: follow `kit-implement --from-plan` for this phase only (in `--auto`, an `implement` phase worker).
    - Codex unavailable mid-run (auth, quota, subscription, rate limit): mark Codex unavailable for the rest of the run, tell the user in one line, and let Claude continue from the current working tree. Do not revert partial work ([classification](references/codex-handoff.md#failure-classification)).
-3. **Scope check.** Compare `git status --porcelain`, ignoring the plan directory, with the phase's file list and Codex's `out_of_scope` list. Unexpected paths: ask the user (default mode) or stop (`--auto`).
-4. **Test.** Set status `testing`. Run `kit-test` against the phase acceptance checks and the project's real test, type-check and build commands.
+3. **Scope check.** Compare `git status --porcelain`, ignoring the plan directory, with the phase's file list and Codex's `out_of_scope` list. Unexpected paths: ask the user (gated) or stop (`--auto`).
+4. **Test.** Set status `testing`. Run `kit-test` against the phase acceptance checks and the project's real test, type-check and build commands (in `--auto`, a `verify` phase worker).
 5. **Fix loop.** On failure set status `fixing`, pick Claude (`kit-fix`) or Codex (`resume`) per [fix routing](references/fix-routing.md), then test again. At most 3 fix rounds per phase, Claude and Codex combined. After the third failed round set status `blocked` and stop with the real failing output.
 6. **Gate 2** (skipped by `--auto`). Set status `awaiting-review` and report:
    - changed files (names only, no diff);
@@ -40,8 +42,23 @@ Run phases in dependency order. Load only the current phase file.
    - executor, fix rounds used, any Codex fallback and why;
    - remaining risks.
 
-   Ask: accept, reject with feedback, or stop. A reject starts a new cycle with a fresh 3-round budget, routed per [fix routing](references/fix-routing.md#user-rejection).
-7. **Done.** Tick the phase todos, set status `done`, then commit the phase ([git and state](references/git-and-state.md#commit)) and record the commit. Never push and never open a pull request. Continue with the next phase.
+   Ask: accept, reject with feedback, or stop. A reject starts a new cycle with a fresh 3-round budget, routed per [fix routing](references/fix-routing.md#user-rejection), in the same context.
+7. **Done.** Tick the phase todos, set status `done`, then commit the phase ([git and state](references/git-and-state.md#commit)) and record the commit. Never push and never open a pull request.
+8. **Next.** Gated: [reset context](#context-reset) before the next phase. `--auto`: continue with the next phase and new phase workers.
+
+## Context reset
+
+You cannot clear the conversation yourself, so hand off through `plan.md`:
+
+1. Make sure `plan.md` is saved with the current statuses, `Approved`, `Mode`, `Branch` and the last commit.
+2. Stop and tell the user exactly what to run, using the same autopilot command they used (plugin installs are namespaced):
+
+   > Phase NN committed (`<sha>`). Run `/clear`, then `/autopilot <path to plan.md>` to start phase MM.
+
+   After Gate 1, name phase 01 instead. In `--auto`, reset only once, after Gate 1, and give the `--auto` command.
+3. End the turn. Do not start the next phase in this context.
+
+On the last phase, skip the reset and go to Finish.
 
 ## Stop conditions
 

@@ -6,7 +6,8 @@
 The coordinator alone writes these. Add them to the overview when missing:
 
 ```markdown
-Branch: plan/<YYYYMMDD-topic> · Base: <default branch> · Mode: gated | auto | claude-only
+Approved: <YYYY-MM-DD> · Mode: gated | auto | claude-only
+Branch: plan/<YYYYMMDD-topic> · Base: <default branch>
 
 | # | Phase | Executor | Status | Fix rounds | Codex session | Commit |
 |---|---|---|---|---|---|---|
@@ -14,6 +15,8 @@ Branch: plan/<YYYYMMDD-topic> · Base: <default branch> · Mode: gated | auto | 
 ```
 
 Status values: `pending`, `implementing`, `testing`, `fixing`, `awaiting-review`, `done`, `blocked`. Update the row whenever the status changes, so another session can resume.
+
+`Approved` is written only after the user approves the plan at Gate 1. It is what lets a cleared session skip Gate 1. If the user edits the plan's phases after approval, remove `Approved` and ask again.
 
 ## Branch
 
@@ -28,7 +31,12 @@ Do not fetch, pull, push or rebase. The base for a later pull request is the rec
 
 ## Resume
 
-When `plan.md` records a branch, `git switch <branch>` before any work. If the working tree holds changes from an interrupted phase, show `git status --short` and ask whether to keep them and continue testing that phase, or to set them aside. Never discard them without approval.
+A resumed session, including one started after `/clear`, knows only `plan.md` and the files on disk. Read the overview, then:
+
+1. When `plan.md` records a branch, `git switch <branch>` before any work.
+2. Pick the first phase that is not `done`.
+3. A clean working tree with that phase `pending` is the normal hand-off after a commit: start the phase.
+4. If the working tree holds changes from an interrupted phase, show `git status --short` and ask whether to keep them and continue testing that phase, or to set them aside. Never discard them without approval. A phase left in `awaiting-review` with changes in place goes straight to Gate 2.
 
 ## Commit
 
