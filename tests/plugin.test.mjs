@@ -76,7 +76,10 @@ test('plugin hook injects instructions and reads project config only in plugin m
   const context=JSON.parse(run('session',{}).stdout).hookSpecificOutput.additionalContext;
   assert.match(context,/# AgentKit Engineer/);assert.ok(context.includes(plugin.split(path.sep).join('/')+'/workflows/'));
   write(path.join(project,'plans/20261105-1000-x/plan.md'),'- [ ] todo\n');
-  assert.match(JSON.parse(run('session',{}).stdout).hookSpecificOutput.additionalContext,/AgentKit Engineer[\s\S]*Active AgentKit plan/);
+  // A finished plan archived by autopilot is never reported as the active plan.
+  write(path.join(project,'plans/archived/20261106-1000-done/plan.md'),'- [ ] todo\n');
+  write(path.join(project,'plans/archived/20261106-1000-done/phase-01-x.md'),'- [ ] todo\n');
+  assert.match(JSON.parse(run('session',{}).stdout).hookSpecificOutput.additionalContext,/AgentKit Engineer[\s\S]*Active AgentKit plan: plans\/20261105-1000-x\/plan\.md/);
   write(path.join(project,'.agentkit/manifest.json'),'{}');
   assert.doesNotMatch(JSON.parse(run('session',{}).stdout).hookSpecificOutput.additionalContext,/# AgentKit Engineer/);
   assert.equal(run('pre',{tool_input:{command:'git reset --hard'}}).status,2);
