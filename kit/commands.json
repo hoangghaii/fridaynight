@@ -9,6 +9,24 @@
     "argumentHint": "[technical-question]"
   },
   {
+    "alias": "autopilot",
+    "workflow": "kit-autopilot",
+    "arguments": "",
+    "pack": "orchestration",
+    "decision": "new",
+    "reason": "Claude coordinator runs an approved plan with Codex implementation and per-phase gates",
+    "argumentHint": "[plan]"
+  },
+  {
+    "alias": "autopilot/auto",
+    "workflow": "kit-autopilot",
+    "arguments": "--auto",
+    "pack": "orchestration",
+    "decision": "new",
+    "reason": "Claude coordinator runs an approved plan with Codex implementation and per-phase gates",
+    "argumentHint": "[plan]"
+  },
+  {
     "alias": "bootstrap/auto/fast",
     "workflow": "kit-implement",
     "arguments": "--bootstrap --auto --fast",

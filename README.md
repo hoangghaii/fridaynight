@@ -22,6 +22,7 @@ Installation copies real files. Reinstall is idempotent. A manifest in `.agentki
 | `documents` | Existing DOCX, PDF, PPTX and XLSX tools, templates and schemas |
 | `ai-media` | Gemini/ADK, image, audio and video tools |
 | `quality` | Opt-in TDD |
+| `orchestration` | Claude-only plan autopilot (`/autopilot`): Codex CLI implements each phase, Claude tests, fixes and gates it |
 
 The `web` pack includes local Python 3 search data for UI UX Pro Max and the two skills currently published by AI Design Skills. `figma-designer` applies when Figma MCP is available; its companion Figma skills are separate dependencies.
 
@@ -29,7 +30,7 @@ Codex loads skills from `.agents/skills/`, roles from `.codex/agents/` and hooks
 
 ### Claude Code plugin
 
-Claude users can install the kit as plugins instead of copying files into each project. The repository is a marketplace with one plugin per pack: `agentkit` (core) and `agentkit-web`, `agentkit-backend-data`, `agentkit-platform`, `agentkit-documents`, `agentkit-ai-media`, `agentkit-quality`, which depend on core.
+Claude users can install the kit as plugins instead of copying files into each project. The repository is a marketplace with one plugin per pack: `agentkit` (core) and `agentkit-web`, `agentkit-backend-data`, `agentkit-platform`, `agentkit-documents`, `agentkit-ai-media`, `agentkit-quality`, `agentkit-orchestration`, which depend on core.
 
 ```sh
 claude plugin marketplace add /path/to/agentkit   # or owner/repo once published on GitHub
@@ -57,6 +58,8 @@ When writing cases, refer only to code that exists in the fixture (for example `
 Use `$kit-plan`, `$kit-implement`, `$kit-debug`, `$kit-fix`, `$kit-test` and `$kit-review` in Codex. In Claude, invoke skills directly (`/kit-plan`, `/kit-debug`) or use the mapped aliases such as `/cook`, `/plan:fast` and `/fix:ci`. Bare `/plan` and `/debug` are Claude Code built-ins, so the kit does not install aliases with those names. Small tasks run directly; substantial work can use planner, tester and reviewer roles. Roles inherit the session model; unavailable delegation falls back to sequential work.
 
 Public aliases preserve distinct modes: `/brainstorm` compares options without creating implementation phases; `/kit-plan` writes a multi-file plan; `/code` follows a supplied plan; `/cook` implements a feature; `/bootstrap` initializes a new project. `/kit-debug` and `/test` investigate/run checks without automatic repairs. `/journal` writes an engineering journal, while `/watzup` reports status. See [all alias modes](guide/COMMANDS.md).
+
+With the `orchestration` pack, `/autopilot [plan]` runs an approved plan phase by phase. For each phase, Codex CLI (`codex exec`) or Claude implements it, Claude runs `kit-test` and up to three fix rounds (routed to Claude or Codex by severity), then you review it; each accepted phase is committed on a `plan/<date-topic>` branch created from the default branch when phase 1 starts. Nothing is pushed and no pull request is opened. `/autopilot:auto` skips the per-phase review and still stops on failures. When Codex is not installed, not logged in or out of quota, Claude takes over and says so. The skill installs for Claude only (`metadata.hosts: claude` in its `SKILL.md`), so Codex never coordinates.
 
 When following a plan, the coordinator updates phase TODOs and the overview only after acceptance checks pass. Read-only roles provide evidence and proposed edits; they do not claim to have written plan or application files.
 

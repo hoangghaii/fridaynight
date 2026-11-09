@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Opt-in `orchestration` pack with `kit-autopilot` (`/autopilot`, `/autopilot:auto`): runs an approved plan phase by phase with Codex CLI or Claude implementing, Claude testing and fixing (three rounds, routed by severity), a review gate, and one commit per phase on a plan branch. Falls back to Claude when Codex is missing, logged out or out of quota.
+- Skills can limit their install hosts with `metadata.hosts` in `SKILL.md`; the validator rejects unknown hosts.
 - Project instructions: edits outside the `agentkit` block in `CLAUDE.md`/`AGENTS.md`/`.codex/config.toml` never conflict and `doctor` ignores them; a customized block is kept with a warning and the latest block is written to `.agentkit/pending/`.
 - Installer removes directories emptied by removed packs or hosts.
 - Drop `/plan` and `/debug` aliases, which Claude Code built-ins shadow; use `/kit-plan` and `/kit-debug`. The validator rejects aliases and skill names that collide with Claude Code built-ins.

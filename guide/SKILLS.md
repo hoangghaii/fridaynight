@@ -28,3 +28,7 @@
 
 `kit-tdd`
 
+
+## orchestration
+
+`kit-autopilot` (Claude only)

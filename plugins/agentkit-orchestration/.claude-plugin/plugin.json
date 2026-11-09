@@ -12,5 +12,17 @@
   ],
   "dependencies": [
     "agentkit"
-  ]
+  ],
+  "commands": {
+    "autopilot": {
+      "content": "Use the kit-autopilot skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-autopilot",
+      "argumentHint": "[plan]"
+    },
+    "autopilot-auto": {
+      "content": "Use the kit-autopilot skill. Mode arguments: --auto.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit kit-autopilot --auto",
+      "argumentHint": "[plan]"
+    }
+  }
 }

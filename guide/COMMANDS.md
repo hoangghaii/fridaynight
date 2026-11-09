@@ -5,6 +5,8 @@ Generated from [kit/commands.json](../kit/commands.json). Mode arguments preserv
 | Claude alias | Shared skill | Mode arguments | Input hint | Pack |
 | --- | --- | --- | --- | --- |
 | /ask | $research | default | [technical-question] | core |
+| /autopilot | $kit-autopilot | default | [plan] | orchestration |
+| /autopilot:auto | $kit-autopilot | --auto | [plan] | orchestration |
 | /bootstrap:auto:fast | $kit-implement | --bootstrap --auto --fast | [user-requirements] | core |
 | /bootstrap:auto | $kit-implement | --bootstrap --auto | [user-requirements] | core |
 | /bootstrap | $kit-implement | --bootstrap | [user-requirements] | core |
