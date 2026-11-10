@@ -6,7 +6,7 @@
 The coordinator alone writes these. Add them to the overview when missing:
 
 ```markdown
-Approved: <YYYY-MM-DD> · Mode: gated | auto | claude-only
+Approved: <YYYY-MM-DD> · Mode: gated | claude-only
 Branch: plan/<YYYYMMDD-topic> · Base: <default branch>
 
 | # | Phase | Executor | Status | Fix rounds | Codex session | Commit |
@@ -16,9 +16,9 @@ Branch: plan/<YYYYMMDD-topic> · Base: <default branch>
 
 Status values: `pending`, `implementing`, `testing`, `fixing`, `awaiting-review`, `done`, `blocked`. Update the row whenever the status changes, so another session can resume.
 
-Keep the table contiguous: write notes such as a blocked reason or `Baseline: <failing command and summary>; blocks: yes | no` on their own lines above or below the table, never between rows.
+Keep the table contiguous: write notes such as a blocked reason, `Baseline: <failing command and summary>; blocks: yes | no` or `Workers: main session` ([phase worker](phase-worker.md)) on their own lines above or below the table, never between rows.
 
-`Approved` is written only after the user approves the plan at Gate 1. It is what lets a cleared session skip Gate 1. If the user edits the plan's phases after approval, remove `Approved` and ask again.
+`Approved` is written only after the user approves the plan at Gate 1. It is what lets a resumed session skip Gate 1. If the user edits the plan's phases after approval, remove `Approved` and ask again.
 
 ## Branch
 
@@ -33,16 +33,16 @@ Do not fetch, pull, push or rebase. The base for a later pull request is the rec
 
 ## Resume
 
-A resumed session, including one started after `/clear`, knows only `plan.md` and the files on disk. Read the overview, then:
+A resumed session, such as a new one or one the user chose to `/clear`, knows only `plan.md` and the files on disk. Read the overview, then:
 
 1. When `plan.md` records a branch, `git switch <branch>` before any work.
 2. Pick the first phase that is not `done`.
-3. A clean working tree with that phase `pending` is the normal hand-off after a commit: start the phase.
-4. If the working tree holds changes from an interrupted phase, show `git status --short` and ask whether to keep them and continue testing that phase, or to set them aside. Never discard them without approval. A phase left in `awaiting-review` with changes in place goes straight to Gate 2.
+3. A clean working tree with that phase `pending` is the normal state after a commit: start the phase.
+4. If the working tree holds changes from an interrupted phase, show `git status --short` and ask whether to keep them and continue testing that phase, or to set them aside. Never discard them without approval. A phase left in `awaiting-review` with changes in place needs no question: the earlier session's worker report is gone, so start a new `verify` [phase worker](phase-worker.md) to rebuild it, then go to Gate 2. Do not run the checks yourself.
 
 ## Commit
 
-After a phase is accepted (or its checks pass, in `--auto`):
+Only after the user accepts the phase at Gate 2:
 
 1. Tick that phase's todos and set its status to `done`.
 2. Stage only the phase's reviewed changes, by path, never with `git add -A`. Exclude secrets, caches, unrelated user edits and the Codex run files in `reports/` (prompt, `.jsonl`, `.stderr.log`, result): they are local evidence and can be large. Include `plan.md` and phase files only when the project tracks them; never force-add an ignored path.
