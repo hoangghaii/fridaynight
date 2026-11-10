@@ -50,7 +50,7 @@ The fix prompt holds only the trimmed failure evidence (failing commands, the re
 
 ## Implement prompt
 
-The prompt must stand alone, because the project may not have AgentKit installed for Codex.
+The prompt must stand alone, because the project may not have AgentKit installed for Codex. Fill in its fields and nothing else, in the implement prompt and in a fix prompt alike: add no notes, lessons or feedback from another phase ([prompt rule](phase-worker.md#prompt)).
 
 ```text
 Implement exactly one phase of an approved plan, then stop.
@@ -86,7 +86,7 @@ When `codex exec` exits non-zero, or the result file is missing or empty, classi
 
 On fallback:
 
-- Keep the working tree as it is. Claude reads `git status` and the phase file, then continues the phase with `kit-implement --from-plan`.
+- Keep the working tree as it is. An `implement` [phase worker](phase-worker.md) continues the phase from it.
 - Tell the user in one line, with the class and the matching evidence line.
 - Record the executor as `codex→claude (<class>)` in `plan.md`.
 - Do not call Codex again in this run.

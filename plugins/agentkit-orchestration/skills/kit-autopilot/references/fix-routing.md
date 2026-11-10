@@ -36,4 +36,4 @@ A phase Claude implemented is fixed by Claude. Hand it to Codex only for a large
 
 ## User rejection
 
-A rejection at Gate 2 starts a new cycle with a fresh 3-round budget. Route the user's feedback with the same table as test failures. Feedback that changes requirements goes to Codex (resume) when Codex implemented the phase; small corrections go to Claude.
+A rejection at Gate 2 starts a new cycle with a fresh 3-round budget (0 of 3 used). Route the user's feedback with the same table as test failures. Feedback that changes requirements goes to Codex (`codex exec resume`, feedback verbatim) when Codex implemented the phase. Everything else goes to Claude: a new `revise` [phase worker](phase-worker.md) receives the feedback verbatim. The coordinator never applies the feedback itself.
