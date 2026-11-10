@@ -7,7 +7,7 @@ metadata:
 
 # kit-autopilot
 
-You are the coordinator. You own the plan files, every status update, the branch and every commit, and you talk to the user. Keep your own context small: Codex implements one phase per call and stops, and Claude's heavy work for each phase runs in a fresh [phase worker](references/phase-worker.md). Never run `kit-implement`, `kit-test` or `kit-fix` yourself; start a phase worker for that work. Reuse `kit-plan` and `kit-git` rather than restating them. Resources below resolve relative to this skill's directory.
+You are the coordinator. You own the plan files, every status update, the branch and every commit, and you talk to the user. Keep your own context small: Codex implements one phase per call and stops, and Claude's heavy work for each phase runs in a fresh [phase worker](references/phase-worker.md). Never run `kit-implement`, `kit-test` or `kit-fix` yourself, and after the baseline never run a project check yourself; start a phase worker for that work. Reuse `kit-plan` and `kit-git` rather than restating them. Resources below resolve relative to this skill's directory.
 
 ## Modes
 
@@ -51,7 +51,8 @@ Run phases in dependency order. Load only the current phase file.
 ## Context
 
 - Never stop to ask the user to run `/clear`.
-- Open project files only when the scope check flags a path or the user asks about one at Gate 2. Otherwise work from worker reports, the Codex result JSON and `git diff --stat`.
+- Work from worker reports, the Codex result JSON and `git diff --stat`. Open a project file only when the scope check flags a path or the user asks about one at Gate 2.
+- Take a worker report as written. Do not re-run a check, run project code or read the changed files to confirm it. When a report is unclear or looks wrong, start a new `verify` worker.
 - A prompt for a worker or for Codex holds the fields of its template and nothing else. Do not add notes, lessons or feedback from another phase; what a later phase needs to know belongs in its phase file.
 - After the conversation is compacted, or whenever you are unsure of the state, reread `plan.md` and `git status` before continuing.
 - The user may run `/clear` at any time and call `/autopilot <plan>` again; the new session picks up from `plan.md` ([resume](references/git-and-state.md#resume)).

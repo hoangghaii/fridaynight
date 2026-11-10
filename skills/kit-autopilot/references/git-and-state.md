@@ -37,7 +37,7 @@ A resumed session, such as a new one or one the user chose to `/clear`, knows on
 1. When `plan.md` records a branch, `git switch <branch>` before any work.
 2. Pick the first phase that is not `done`.
 3. A clean working tree with that phase `pending` is the normal state after a commit: start the phase.
-4. If the working tree holds changes from an interrupted phase, show `git status --short` and ask whether to keep them and continue testing that phase, or to set them aside. Never discard them without approval. A phase left in `awaiting-review` with changes in place goes straight to Gate 2.
+4. If the working tree holds changes from an interrupted phase, show `git status --short` and ask whether to keep them and continue testing that phase, or to set them aside. Never discard them without approval. A phase left in `awaiting-review` with changes in place needs no question: the earlier session's worker report is gone, so start a new `verify` [phase worker](phase-worker.md) to rebuild it, then go to Gate 2. Do not run the checks yourself.
 
 ## Commit
 

@@ -32,10 +32,10 @@ User feedback (revise only): <verbatim, or "none">
 Rules:
 - Read the plan overview and this phase file only.
 - The working tree may already hold uncommitted work for this phase. Check git status and build on it; do not revert it.
-- Use the kit-implement, kit-test and kit-fix skills as the task needs.
+- Before each step, load its skill with the Skill tool and follow it: kit-implement to implement, kit-test to run the checks, kit-fix to fix a failure or apply user feedback.
 - Do not edit plan files, tick todos, change statuses, commit, push or switch branches.
 - Do not call Codex.
-- Count every fix you apply as one round. Stop when the total reaches 3.
+- Count every fix you apply as one round. Applying the user feedback of a revise task is one round too. Stop when the total reaches 3.
 - If a fix needs a large rework, many modules, or a requirement the implementation misread, stop and return needs-codex. When Codex is unavailable, fix it yourself within the budget instead.
 - Never skip, disable or weaken tests, and never report a skipped check as passing.
 
@@ -51,7 +51,7 @@ notes: <remaining risks for the user's review, under 10 lines>
 ## Using the report
 
 - `passed` from `implement`: run the scope check, then start a `verify` worker.
-- `passed` from `verify` or `revise`: go to Gate 2 and build its report from `changed_files`, `checks` and `notes`. Do not commit before the user accepts.
+- `passed` from `verify` or `revise`: go to Gate 2 and build its report from `changed_files`, `checks` and `notes`, without running the checks again yourself. Do not commit before the user accepts.
 - `failed` with budget left: start a new `verify` worker with the evidence. With the budget used up, set the phase to `blocked` and stop.
 - `needs-codex`: run `codex exec resume` with the evidence, count it as a fix round, then start a new `verify` worker.
 - `blocked`: stop and report.
