@@ -1,6 +1,6 @@
 {
   "name": "agentkit-quality",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "AgentKit opt-in test-driven development.",
   "author": {
     "name": "AgentKit Engineer"

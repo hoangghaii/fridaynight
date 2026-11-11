@@ -1,8 +1,13 @@
 # Changelog
 
-## Unreleased
+## 2.1.0 — 2026-11-11
 
+- Model routing: Claude agents run on haiku (`scout`), sonnet (`researcher`, `tester`) or opus (`planner`, `code-reviewer`, `debugger`); Codex agents and `kit-autopilot` `codex exec` runs use `gpt-6.1-sol` at medium reasoning effort. Set in `kit/agents.json` (`models`, `effort.codex`); the Codex renderer now writes `model_reasoning_effort`. Agents without a model inherit the session; the orchestration protocol retries a failed check on the same model at higher effort before moving to a stronger one.
 - Opt-in `orchestration` pack with `kit-autopilot` (`/autopilot`): runs an approved plan phase by phase in one session with Codex CLI or Claude implementing, Claude testing and fixing (three rounds, routed by severity), a review gate after every phase, and one commit per accepted phase on a plan branch. Claude's per-phase work runs in fresh subagents, so each phase starts with an empty context. Falls back to Claude when Codex is missing, logged out or out of quota. State in `plan.md` lets any later session resume the run.
+- Finished plans are archived: when every phase is done, `kit-autopilot` moves `plans/<dir>/` to `plans/archived/<dir>/`, records the date and commits the move; archived plans are never resumed or treated as active.
+- Installer installs every pack in `kit/packs.json` when `--packs` is omitted; `--packs` still narrows the selection and `update` keeps the manifest's packs.
+- Statusline template: Codex-style Claude row (model/effort, session, 5h and weekly limits left, tokens, context, directory, branch) plus a Codex row with limits from the newest Codex session log and tokens/context from the newest Codex session in this project; colors work through pipes and `refreshInterval` keeps it updating.
+- Plugin hooks use forward slashes for the plugin root on Windows.
 - Skills can limit their install hosts with `metadata.hosts` in `SKILL.md`; the validator rejects unknown hosts.
 - Project instructions: edits outside the `agentkit` block in `CLAUDE.md`/`AGENTS.md`/`.codex/config.toml` never conflict and `doctor` ignores them; a customized block is kept with a warning and the latest block is written to `.agentkit/pending/`.
 - Installer removes directories emptied by removed packs or hosts.
@@ -14,11 +19,9 @@
 - Claude Code plugin marketplace (`.claude-plugin/marketplace.json`, `plugins/`): one generated plugin per pack, namespaced commands, plugin-mode hooks that inject kit instructions; validated with `claude plugin validate`.
 - Routing evals: natural positives and near-miss negatives (with the expected skill) for every skill, generated as `claude plugin eval` cases with a seeded fixture project; `npm run eval:routing` summarizes per-skill hit rates.
 - Shorter, concrete project instructions with an explicit "before saying done" checklist.
-
 - Compare the authoritative local backup; restore command contracts, role handoffs and 45 argument hints.
 - Preserve optional portable statusline; isolate the ignored backup from traversal and distribution.
 - Record resource mappings, unchanged document schemas and behavioral fixture evidence.
-
 - Restore shared YAGNI/KISS/DRY guidance, persisted plan phases and evidence-based phase progress.
 - Preserve distinct brainstorm, journal, bootstrap, plan-execution, diagnostic, test and documentation alias behavior.
 - Repair conservative installer recovery, optional key lookup, browser server lifecycle and advertised utility paths.
