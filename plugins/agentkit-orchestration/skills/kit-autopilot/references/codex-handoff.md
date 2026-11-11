@@ -24,7 +24,7 @@ Files go under `plans/<plan>/reports/` with a local timestamp `<ts>` (`YYYYMMDD-
 From the project root, run this with the shell tool's background option, so a long phase does not hit the foreground timeout:
 
 ```sh
-codex exec -C "<project root>" -s workspace-write --json \
+codex exec -C "<project root>" -s workspace-write -m gpt-6.1-sol -c 'model_reasoning_effort="medium"' --json \
   --output-schema "<this skill>/references/codex-result.schema.json" \
   -o "<reports>/<ts>-codex-phase-NN-result.json" \
   - < "<reports>/<ts>-codex-phase-NN-prompt.md" \
@@ -33,14 +33,14 @@ codex exec -C "<project root>" -s workspace-write --json \
 
 - The first JSONL line is `{"type":"thread.started","thread_id":"<id>"}`. Save `<id>` in the phase's `Codex session` cell in `plan.md`.
 - A finished turn ends with `{"type":"turn.completed","usage":{...}}`. Read the result file, not the whole stream.
-- Uses the user's default Codex model and profile. Do not pass `-m` or `-p` unless the user asks.
+- Pins `gpt-6.1-sol` at `medium` reasoning effort, matching `kit/agents.json`. Do not pass `-p` unless the user asks. Change the pinned model or effort in both places.
 
 ## Resume for a fix round
 
 `codex exec resume` has no `-C` or `-s` flags. Run it from the project root and set the sandbox through config:
 
 ```sh
-codex exec resume "<thread id>" -c 'sandbox_mode="workspace-write"' --json \
+codex exec resume "<thread id>" -m gpt-6.1-sol -c 'sandbox_mode="workspace-write"' -c 'model_reasoning_effort="medium"' --json \
   --output-schema "<this skill>/references/codex-result.schema.json" \
   -o "<reports>/<ts>-codex-phase-NN-fix-R-result.json" \
   - < "<reports>/<ts>-codex-phase-NN-fix-R-prompt.md" \

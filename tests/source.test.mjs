@@ -21,8 +21,9 @@ test('every selected skill and all roles render into both native formats',()=>{
     }
   }
   for(const role of readJSON(path.join(ROOT,'kit/agents.json'))) {
-    const codex=toml(files.get(`.codex/agents/${role.name}.toml`).data.toString());assert.equal(codex.model,undefined);
-    const claude=files.get(`.claude/agents/${role.name}.md`).data.toString();assert.doesNotMatch(claude,/^model:/m);
+    const codex=toml(files.get(`.codex/agents/${role.name}.toml`).data.toString());assert.equal(codex.model,role.models?.codex);assert.equal(codex.model_reasoning_effort,role.effort?.codex);
+    const claude=files.get(`.claude/agents/${role.name}.md`).data.toString();
+    if(role.models?.claude)assert.match(claude,new RegExp(`^model: ${role.models.claude}$`,'m'));else assert.doesNotMatch(claude,/^model:/m);
     if(role.readOnly) {
       const metadata=yaml(claude.match(/^---\n([\s\S]*?)\n---\n/)[1]);
       const tools=metadata.tools.split(', ');

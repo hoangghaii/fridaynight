@@ -53,6 +53,20 @@ The script prints three rates per skill: how often it loads on its positives, ho
 
 When writing cases, refer only to code that exists in the fixture (for example `withRetry`, `POST /orders`, `loginRedirect`, the search plan). Otherwise Claude searches, finds nothing and stops before loading any skill, which reads as a routing failure.
 
+### Model routing
+
+Agent models come from `kit/agents.json` (`models.<host>`, plus `effort.codex`); an agent with no entry inherits the session model. These are starting defaults from published cost guidance, not measurements on this repository.
+
+| Host | Agent | Model |
+|---|---|---|
+| Claude | `scout` | `haiku` |
+| Claude | `researcher`, `tester` | `sonnet` |
+| Claude | `planner`, `code-reviewer`, `debugger` | `opus` |
+| Claude | `database-admin`, `ui-ux-designer` | session model |
+| Codex | every agent and every `kit-autopilot` `codex exec` | `gpt-6.1-sol`, `medium` effort |
+
+Skills have no model setting; they run on the session or the agent that loads them. Suggested model when you start a session for a skill: `haiku` for `kit-scout` and `kit-status`; `sonnet` for `kit-test`, `kit-git`, `kit-docs`, `kit-content`, `research`, `docs-seeker` and the document skills (`pdf`, `docx`, `xlsx`, `pptx`); `opus` for `kit-plan`, `kit-implement`, `kit-fix`, `kit-debug`, `kit-review`, `kit-design` and the framework, backend and design skills. After a failed check, retry on the same model at higher effort before moving up; use Fable only on request.
+
 ### Workflows
 
 Use `$kit-plan`, `$kit-implement`, `$kit-debug`, `$kit-fix`, `$kit-test` and `$kit-review` in Codex. In Claude, invoke skills directly (`/kit-plan`, `/kit-debug`) or use the mapped aliases such as `/cook`, `/plan:fast` and `/fix:ci`. Bare `/plan` and `/debug` are Claude Code built-ins, so the kit does not install aliases with those names. Small tasks run directly; substantial work can use planner, tester and reviewer roles. Roles inherit the session model; unavailable delegation falls back to sequential work.
