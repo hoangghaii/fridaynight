@@ -1,6 +1,6 @@
 {
   "name": "agentkit-web",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "AgentKit frontend, design, accessibility, browser testing, Three.js and React/Next.js guidance.",
   "author": {
     "name": "AgentKit Engineer"

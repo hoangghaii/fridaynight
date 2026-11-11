@@ -1,6 +1,6 @@
 {
   "name": "agentkit-engineer",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Shared engineering skills, agents and project installer for Codex and Claude.",
   "type": "module",
   "bin": {

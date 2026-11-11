@@ -1,6 +1,6 @@
 {
   "name": "agentkit",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "AgentKit workflows (plan, implement, debug, fix, test, review), focused subagents and safety hooks.",
   "author": {
     "name": "AgentKit Engineer"
