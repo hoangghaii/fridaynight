@@ -10,7 +10,14 @@
       "Grep",
       "Glob",
       "Bash"
-    ]
+    ],
+    "models": {
+      "claude": "opus",
+      "codex": "gpt-6.1-sol"
+    },
+    "effort": {
+      "codex": "medium"
+    }
   },
   {
     "name": "debugger",
@@ -23,14 +30,27 @@
       "Grep",
       "Glob",
       "Bash"
-    ]
+    ],
+    "models": {
+      "claude": "opus",
+      "codex": "gpt-6.1-sol"
+    },
+    "effort": {
+      "codex": "medium"
+    }
   },
   {
     "name": "database-admin",
     "pack": "backend-data",
     "readOnly": false,
     "decision": "revise",
-    "reason": "Focused role with explicit trigger and output format"
+    "reason": "Focused role with explicit trigger and output format",
+    "models": {
+      "codex": "gpt-6.1-sol"
+    },
+    "effort": {
+      "codex": "medium"
+    }
   },
   {
     "name": "researcher",
@@ -44,14 +64,28 @@
       "Glob",
       "WebSearch",
       "WebFetch"
-    ]
+    ],
+    "models": {
+      "claude": "sonnet",
+      "codex": "gpt-6.1-sol"
+    },
+    "effort": {
+      "codex": "medium"
+    }
   },
   {
     "name": "tester",
     "pack": "core",
     "readOnly": false,
     "decision": "revise",
-    "reason": "Focused role with explicit trigger and output format"
+    "reason": "Focused role with explicit trigger and output format",
+    "models": {
+      "claude": "sonnet",
+      "codex": "gpt-6.1-sol"
+    },
+    "effort": {
+      "codex": "medium"
+    }
   },
   {
     "name": "planner",
@@ -65,14 +99,27 @@
       "Glob",
       "WebSearch",
       "WebFetch"
-    ]
+    ],
+    "models": {
+      "claude": "opus",
+      "codex": "gpt-6.1-sol"
+    },
+    "effort": {
+      "codex": "medium"
+    }
   },
   {
     "name": "ui-ux-designer",
     "pack": "web",
     "readOnly": false,
     "decision": "revise",
-    "reason": "Focused role with explicit trigger and output format"
+    "reason": "Focused role with explicit trigger and output format",
+    "models": {
+      "codex": "gpt-6.1-sol"
+    },
+    "effort": {
+      "codex": "medium"
+    }
   },
   {
     "name": "scout",
@@ -84,6 +131,13 @@
       "Read",
       "Grep",
       "Glob"
-    ]
+    ],
+    "models": {
+      "claude": "haiku",
+      "codex": "gpt-6.1-sol"
+    },
+    "effort": {
+      "codex": "medium"
+    }
   }
 ]

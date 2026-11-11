@@ -11,7 +11,7 @@ test('new project, spaces, no Git, both host discovery trees and idempotency',t=
   const p=temp(t);assert.equal(install(p,['core'],['codex','claude']).ok,true);
   assert.ok(fs.existsSync(path.join(p,'.agents/skills/kit-plan/SKILL.md')));
   assert.ok(fs.existsSync(path.join(p,'.claude/skills/kit-plan/SKILL.md')));
-  assert.equal(toml(fs.readFileSync(path.join(p,'.codex/agents/planner.toml'),'utf8')).model,undefined);
+  assert.equal(toml(fs.readFileSync(path.join(p,'.codex/agents/planner.toml'),'utf8')).model,'gpt-6.1-sol');
   assert.deepEqual(install(p,['core'],['codex','claude']).actions,[]);
   assert.equal(status(p).changed.length,0);
 });
