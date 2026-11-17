@@ -29,9 +29,23 @@ Installation copies real files. Reinstall is idempotent. A manifest in `.agentki
 
 The `web` pack includes local Python 3 search data for UI UX Pro Max and the two skills currently published by AI Design Skills. `figma-designer` applies when Figma MCP is available; its companion Figma skills are separate dependencies.
 
-The `motion` pack renders video from code. Remotion skills need Node and download a headless Chromium on first render; `manim` needs Python with Manim Community Edition (and LaTeX for formulas); the bundled `probe-mp4.sh` and `contact-sheet.sh` need `ffmpeg`/`ffprobe`. Its skills are pinned snapshots from iart-ai (MIT). Remotion has its own license: larger companies need a company license, so check https://www.remotion.dev/license before commercial use.
-
 Codex loads skills from `.agents/skills/`, roles from `.codex/agents/` and hooks from `.codex/hooks.json`. Claude loads `.claude/skills/`, `.claude/agents/`, aliases in `.claude/commands/` and hooks in `.claude/settings.json`. That file also sets `attribution` to empty strings so Claude Code adds no `Co-Authored-By` trailer or PR footer; a value you already set there is kept. Project instructions merge into `AGENTS.md` and `CLAUDE.md` inside an `agentkit:begin`/`agentkit:end` block. Edit anything outside that block freely; updates never touch it and `doctor` does not report it. If you edit inside the block, install and update keep your version without a conflict, write the latest AgentKit block to `.agentkit/pending/<file>` and print a warning. Empty or delete the block to receive updates again. The same rule applies to the `.codex/config.toml` block. Review and trust the project and hooks in your host before execution. MCP examples are optional templates; no server is enabled by default.
+
+### Motion pack
+
+The `motion` pack renders video from code.
+
+| Skill | Use it for |
+| --- | --- |
+| `remotion-video` | React compositions rendered to MP4/GIF with Remotion: `useCurrentFrame`, `interpolate`, `spring`, audio sync, batch renders per record |
+| `manim` | Math, physics and CS animations with Manim Community Edition: equations, graphs, geometric proofs |
+| `explainer-video` | 30–90 s explainers: script, storyboard, scene build, narration and caption sync, polish |
+| `chart-animation` | Data videos from CSV or JSON: bar chart races, animated charts, counters, rankings over time |
+| `animation-principles` | Making motion feel natural: easing, timing, overshoot, stagger, beat sync |
+
+Ask in plain words, for example "make a 60-second explainer of our install flow" or "turn sales.csv into a bar chart race". The skills chain: `explainer-video` plans the scenes, `remotion-video` or `manim` builds and renders them, and `animation-principles` tunes the motion. The intro video above was made this way; its Remotion source, storyboard and render commands are in [assets/intro-video](assets/intro-video/README.md).
+
+Requirements: Remotion skills need Node and download a headless Chromium on first render; `manim` needs Python with Manim Community Edition (and LaTeX for formulas); the bundled `probe-mp4.sh` (checks codec, size and frame rate) and `contact-sheet.sh` (frame grid for visual review) need `ffmpeg`/`ffprobe`. `doctor` reports whether `ffmpeg` and `manim` are installed. The skills are pinned snapshots from iart-ai (MIT). Remotion has its own license: larger companies need a company license, so check https://www.remotion.dev/license before commercial use.
 
 ### Claude Code plugin
 
