@@ -47,7 +47,8 @@ export function removeFragment(current, fragment, trail='') {
     }
     return result;
   }
-  if(!equal(current,fragment)) throw new Error(`Edited managed value: ${trail}`);
+  // A value the user changed is theirs now: keep it rather than conflict.
+  if(!equal(current,fragment)) return current;
 }
 export function addFragment(current, fragment, trail='') {
   if(Array.isArray(fragment)) {
@@ -62,6 +63,6 @@ export function addFragment(current, fragment, trail='') {
     for(const [key,value] of Object.entries(fragment)) result[key]=addFragment(result[key],value,`${trail}/${key}`);
     return result;
   }
-  if(current!==undefined && !equal(current,fragment)) throw new Error(`Config collision: ${trail}`);
-  return fragment;
+  // An existing user value wins over an AgentKit default and is not recorded as managed.
+  return current!==undefined?current:fragment;
 }

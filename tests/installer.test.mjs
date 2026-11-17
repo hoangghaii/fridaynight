@@ -220,3 +220,16 @@ test('a customized .gitignore block is kept and the latest block goes to pending
   assert.ok(result.warnings.some(w=>w.startsWith('.gitignore: AgentKit block was customized')));
   assert.match(fs.readFileSync(path.join(p,'.agentkit/pending/.gitignore'),'utf8'),/^\/plans\/$/m);
 });
+test('Claude settings drop the attribution trailer but keep a user choice',t=>{
+  const p=temp(t),config=path.join(p,'.claude/settings.json');
+  assert.equal(install(p,['core'],['claude']).ok,true);
+  assert.deepEqual(readJSON(config).attribution,{commit:'',pr:''});
+  assert.equal(install(p,[],[],{uninstall:true}).ok,true);
+  assert.equal(fs.existsSync(config),false);
+  const mine=path.join(p,'mine');write(path.join(mine,'.claude/settings.json'),JSON.stringify({attribution:{commit:'Co-Authored-By: Me'}}));
+  assert.equal(install(mine,['core'],['claude']).ok,true);
+  assert.deepEqual(readJSON(path.join(mine,'.claude/settings.json')).attribution,{commit:'Co-Authored-By: Me',pr:''});
+  assert.deepEqual(install(mine,['core'],['claude']).actions,[]);
+  assert.equal(install(mine,[],[],{uninstall:true}).ok,true);
+  assert.deepEqual(readJSON(path.join(mine,'.claude/settings.json')),{attribution:{commit:'Co-Authored-By: Me'}});
+});
