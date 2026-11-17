@@ -39,7 +39,7 @@ def main():
             return json.loads(result.stdout)
         assert cli('validate')['ok']
         target = folder / 'new project with spaces'
-        packs = 'core,web,backend-data,platform,documents,ai-media,quality'
+        packs = 'core,web,backend-data,platform,documents,ai-media,motion,quality'
         assert cli('install', '--target', str(target), '--packs', packs)['ok']
         assert cli('install', '--target', str(target), '--packs', packs)['actions'] == []
         assert cli('update', '--target', str(target), '--check', '--offline')['actions'] == []

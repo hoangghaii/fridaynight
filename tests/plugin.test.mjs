@@ -31,6 +31,8 @@ test('every pack skill and role is in its plugin, with read-only tools preserved
   assert.ok(files.has('plugins/agentkit-ai-media/skills/common/api_key_helper.py'));
   assert.ok(files.has('plugins/agentkit-documents/skills/common/render_office.py'));
   assert.equal(files.has('plugins/agentkit-web/skills/common/api_key_helper.py'),false);
+  assert.ok(files.has('plugins/agentkit-motion/skills/remotion-video/scripts/probe-mp4.sh'));
+  assert.ok(files.has('plugins/agentkit-motion/skills/manim/scripts/contact-sheet.sh'));
 });
 test('core plugin hooks use the plugin root and instructions are rewritten for plugin names',()=>{
   const hooks=JSON.parse(text('plugins/agentkit/hooks/hooks.json')).hooks;

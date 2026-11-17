@@ -846,5 +846,85 @@
         "expect": "kit-plan"
       }
     ]
+  },
+  "remotion-video": {
+    "positive": [
+      "Render a 15-second promo MP4 from a React composition with Remotion.",
+      "Build a templated video that renders one clip per row of our orders data."
+    ],
+    "negative": [
+      {
+        "prompt": "Compress this MP4 to under 10 MB.",
+        "expect": "media-processing"
+      },
+      {
+        "prompt": "Add a rotating 3D globe to the landing page.",
+        "expect": "threejs"
+      }
+    ]
+  },
+  "manim": {
+    "positive": [
+      "Animate the quadratic formula being derived step by step, 3Blue1Brown style.",
+      "Make a short math video that plots sin(x) and shades the area under the curve."
+    ],
+    "negative": [
+      {
+        "prompt": "Transcribe the audio in this lecture recording.",
+        "expect": "ai-multimodal"
+      },
+      {
+        "prompt": "Make a slide deck explaining the Pythagorean theorem.",
+        "expect": "pptx"
+      }
+    ]
+  },
+  "explainer-video": {
+    "positive": [
+      "Write a script and storyboard for a 60-second explainer video about how our checkout works.",
+      "Produce a narrated onboarding video with burned-in captions for new users."
+    ],
+    "negative": [
+      {
+        "prompt": "Write the landing page hero copy for our checkout feature.",
+        "expect": "kit-content"
+      },
+      {
+        "prompt": "Cut the first 5 seconds off intro.mp4.",
+        "expect": "media-processing"
+      }
+    ]
+  },
+  "chart-animation": {
+    "positive": [
+      "Turn this CSV of monthly sales into a bar chart race video.",
+      "Render an animated counter video showing yearly order totals."
+    ],
+    "negative": [
+      {
+        "prompt": "Build an interactive sales dashboard page in our React app.",
+        "expect": "frontend-development"
+      },
+      {
+        "prompt": "Summarize what happens in this screen recording.",
+        "expect": "ai-multimodal"
+      }
+    ]
+  },
+  "animation-principles": {
+    "positive": [
+      "This logo animation feels stiff and robotic; pick better easing and timing.",
+      "Choose durations and stagger offsets so these scene transitions feel natural."
+    ],
+    "negative": [
+      {
+        "prompt": "Convert this GIF to WebM.",
+        "expect": "media-processing"
+      },
+      {
+        "prompt": "Recreate this mockup as a working settings screen.",
+        "expect": "kit-design"
+      }
+    ]
   }
 }

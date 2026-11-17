@@ -324,5 +324,109 @@
       "SKILL.md": "bbe715525fcd0978f4034f535506ac0ebd1dafea99ca97900b19b78852e22f8e",
       "UPSTREAM-LICENSE.txt": "5f9af6ce7083838497676a8dfa651ad8e2559fdabd4586afc73587beec476b0e"
     }
+  },
+  {
+    "name": "remotion-video",
+    "repository": "https://github.com/iart-ai/motion-design-skills",
+    "path": "skills/remotion-video",
+    "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+    "archiveSha256": "f9d88589c345ad7eb10295f04da4052a081e121e234038a2c327ca0d6146abf0",
+    "changes": [
+      "Normalize discovery metadata",
+      "Remove promotional footers",
+      "Rewrite references to skills and scripts not bundled",
+      "Bundle verification scripts from the repository root scripts/"
+    ],
+    "files": {
+      "SKILL.md": "9cdf00b236514b6125d5443bb31b411d4682bdf35495df74787556cc0e105e12",
+      "UPSTREAM-LICENSE.txt": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+      "UPSTREAM-NOTICE.md": "0f6941967d220ef302826cca7d97ace39011dffa305c878e59841c0f88ed5ea6",
+      "references/api-and-patterns.md": "3b6d4463e2c3e9bccecafbe24b644b9e953ba177ef944ddce2dbafe866f4a039",
+      "scripts/README.md": "7cb761c598cb92357c1b25feac17829e4d6ee9f644da65b5197fbffb2170566d",
+      "scripts/contact-sheet.sh": "a3873536da80dbb6724c2a3d462bd60a2ddc03e22dabce73bb0d0f70d4d1a361",
+      "scripts/probe-mp4.sh": "3a1bb8c5d017599e52f4bb49822259257266899ee46028663ba416acccc19e6a"
+    }
+  },
+  {
+    "name": "animation-principles",
+    "repository": "https://github.com/iart-ai/motion-design-skills",
+    "path": "skills/animation-principles",
+    "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+    "archiveSha256": "f9d88589c345ad7eb10295f04da4052a081e121e234038a2c327ca0d6146abf0",
+    "changes": [
+      "Normalize discovery metadata",
+      "Remove promotional footers",
+      "Rewrite references to skills and scripts not bundled"
+    ],
+    "files": {
+      "SKILL.md": "5888c6b4d26d2cb7cd9ca83dabfd30a23ece932766649573d0eb5bd5d9e32106",
+      "UPSTREAM-LICENSE.txt": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+      "UPSTREAM-NOTICE.md": "23a5188975f9dc7564435aa9d4251dd9961d74a7e293a5a1e0da53d32a0fe247",
+      "references/easing-curves.md": "0eb670fbd2b456f0bc90d52a2ba7365452b3061857cd52dc6ab579422d21b11b",
+      "references/easing-graph-editor.md": "97f8cb0a5488a449850dda02bc6aff9327a97273ac39ca46d7e275673405184d",
+      "references/twelve-principles.md": "1f55fae030c74909aa65c770b5c173fd3a34c8e2c3914aa1a49e398efe5f5020"
+    }
+  },
+  {
+    "name": "manim",
+    "repository": "https://github.com/iart-ai/manim-skills",
+    "path": "skills/manim",
+    "commit": "3e989cb044f6a6fed8c07b06dddade6e3463d7ac",
+    "archiveSha256": "6ad68228cc8c7a1a6f0839b63c2a580e26df0d0efd73df1666c389ecfbabc6a4",
+    "changes": [
+      "Normalize discovery metadata",
+      "Remove promotional footers",
+      "Rewrite references to skills and scripts not bundled",
+      "Bundle verification scripts from the repository root scripts/"
+    ],
+    "files": {
+      "SKILL.md": "9e76448dff4824c5be0360c8d189780294df6212a686352aab4eed1a5b345416",
+      "UPSTREAM-LICENSE.txt": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+      "UPSTREAM-NOTICE.md": "b2dc5c85247595e328833d5740db93ee72ed62cb1f7c67eedb5ac1bb8e69e319",
+      "references/3d-and-camera.md": "4ee2e275a381da274e70faff3125a3da05c07a890113a9ab6f3c5fdb92f10c3d",
+      "references/graphs-and-updaters.md": "83e445bdcc9dd4c27f6247b0d749b8497ebac0c2e54695434f7129a8b45a3072",
+      "references/math-and-text.md": "1a341d33f41057f30b88238c2a996348e17baaaf620fc8abd6986abf6a0d55df",
+      "scripts/README.md": "f8e329cd0ffb2403916606f385691d524f9a0a44d8a490c38a331e0a4692d407",
+      "scripts/contact-sheet.sh": "a3873536da80dbb6724c2a3d462bd60a2ddc03e22dabce73bb0d0f70d4d1a361",
+      "scripts/probe-mp4.sh": "3a1bb8c5d017599e52f4bb49822259257266899ee46028663ba416acccc19e6a"
+    }
+  },
+  {
+    "name": "explainer-video",
+    "repository": "https://github.com/iart-ai/explainer-video-skills",
+    "path": "skills/explainer-video",
+    "commit": "3c13a1bc360c08503f24f9c9a99fda6d3d35de56",
+    "archiveSha256": "148dca1232b0c57a7d2ce6002f260a9e67fd1e5d73fc15a8f15cd961e2c423bf",
+    "changes": [
+      "Normalize discovery metadata",
+      "Remove promotional footers",
+      "Rewrite references to skills and scripts not bundled",
+      "Note that browser-timer snippets must be rewritten as frame-driven code"
+    ],
+    "files": {
+      "SKILL.md": "29a04d5badc365cdacdc0735176dc5ca1548e44b9b5ddb93a92d193708f096e7",
+      "UPSTREAM-LICENSE.txt": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+      "UPSTREAM-NOTICE.md": "3839ec5d3e377d4088c678acfdd4c9eea90957323778f87067c659695d0534fc",
+      "references/script-to-screen-workflow.md": "359d8c712e1ab1ef1976dd066571fab990314bf4b89c25389513a2a93f631ec2"
+    }
+  },
+  {
+    "name": "chart-animation",
+    "repository": "https://github.com/iart-ai/data-animation-skills",
+    "path": "skills/chart-animation",
+    "commit": "6570c0c4fbc9daa8d7ac1f1163a890352344206b",
+    "archiveSha256": "f065877a4a5faf9d7688237c7bb4de4d13459589bedf0eeaecd56672a02a76df",
+    "changes": [
+      "Normalize discovery metadata",
+      "Remove promotional footers",
+      "Rewrite references to skills and scripts not bundled"
+    ],
+    "files": {
+      "SKILL.md": "aa86a14e818535f782aba921f9ffe11ad5af90155120edf81517c30c0335bf64",
+      "UPSTREAM-LICENSE.txt": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+      "UPSTREAM-NOTICE.md": "7d9daa5d54ec0a30a2ca43296c60aa2ebd9cc279059adb9ad31e5281daa8f010",
+      "references/bar-chart-race.md": "a69e491a0117a4be7017001865b33cd201a2d411d1ad2f9920f62a7e844113b2",
+      "references/data-pipeline.md": "fdf9800434d21fe2d44d8678964163937aecfcb6add37fd66658636f92606fb7"
+    }
   }
 ]

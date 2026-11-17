@@ -1,6 +1,6 @@
 # Component inventory
 
-Baseline: 34 skill entrypoints, 16 roles, 53 commands and 4 workflows. The template is no longer activatable. Six imported snapshots and fourteen shared command workflows produce 53 active skill entrypoints.
+Baseline: 34 skill entrypoints, 16 roles, 53 commands and 4 workflows. The template is no longer activatable. Six imported snapshots and fourteen shared command workflows produce 53 active skill entrypoints. The `motion` pack later added five pinned snapshots (`remotion-video`, `manim`, `explainer-video`, `chart-animation`, `animation-principles`), for 58 active skill entrypoints.
 
 | Old skill | New location | Decision | Reason |
 | --- | --- | --- | --- |
