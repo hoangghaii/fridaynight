@@ -6,8 +6,10 @@ import {renderPlugins} from './lib/plugin.mjs';
 const check=process.argv.includes('--check'),base=path.join(ROOT,'generated/core');
 const {files}=render();
 const expected=new Set();let failures=[];
+// generated/core previews the install; a real .gitignore there would hide tracked previews from Git.
+const previewName=rel=>rel==='.gitignore'?'gitignore.preview':rel;
 for(const [rel,entry] of files) {
-  const p=path.join(base,rel);expected.add(p);
+  const p=path.join(base,previewName(rel));expected.add(p);
   if(check) {if(!fs.existsSync(p)||!fs.readFileSync(p).equals(entry.data))failures.push(rel);}
   else write(p,entry.data);
 }

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {isDeepStrictEqual as equal} from 'node:util';
 import {parse as parseTOML} from 'smol-toml';
 import {hash,readJSON,writeAtomic as write} from './source.mjs';
@@ -69,7 +70,7 @@ function prepare(current, old, next) {
   } else {
     if(type==='toml-block'&&raw) parseTOML(raw);
     fragment=next?.data.toString()||'';
-    const merged=textMerge(raw,old?.fragment,fragment,type==='toml-block');
+    const merged=textMerge(raw,old?.fragment,fragment,type!=='block');
     result=merged.text;customized=merged.customized;missing=merged.missing;
     if(!next && original!==null && result===original+'\n')result=original;
     if(type==='toml-block' && result) parseTOML(result);
@@ -78,6 +79,17 @@ function prepare(current, old, next) {
   return {data:Buffer.from(result),entry:next?{type,fragment,original,hash:hash(result)}:null,customized,missing};
 }
 const pendingPath=rel=>`.agentkit/pending/${rel}`;
+// .gitignore cannot hide files Git already tracks, so name them and the command that untracks them.
+function trackedWarning(target, gitignore) {
+  if(!gitignore)return;
+  const specs=gitignore.toString('utf8').split('\n').filter(l=>l.startsWith('/')).map(l=>l.slice(1).replace(/\/$/,''));
+  const run=spawnSync('git',['ls-files','-z','--',...specs],{cwd:target,encoding:'utf8',windowsHide:true});
+  if(run.error||run.status!==0)return;
+  const tracked=run.stdout.split('\0').filter(Boolean);
+  if(!tracked.length)return;
+  const hit=specs.filter(s=>tracked.some(f=>f===s||f.startsWith(s+'/')));
+  return `.gitignore: ${tracked.length} AgentKit or plan files are already tracked by Git and stay tracked despite .gitignore. To stop tracking them (files stay on disk): git rm -r --cached -- ${hit.join(' ')}`;
+}
 function blockWarning(rel,{customized,missing},installing) {
   if(customized) return installing
     ? `${rel}: AgentKit block was customized and is kept as-is. The latest AgentKit block is in ${pendingPath(rel)}; merge it manually or delete your block to receive updates.`
@@ -126,6 +138,8 @@ export function install(target, packs, agents, {dryRun=false, uninstall=false}={
       }
     } catch(error) {conflicts.push({file:rel,reason:error.message});if(old)entries[rel]=old;}
   }
+  const tracked=uninstall?null:trackedWarning(target,plan.files.get('.gitignore')?.data);
+  if(tracked)warnings.push(tracked);
   // Preflight all paths and conflicts before a single write.
   if(conflicts.length&&!uninstall) return {ok:false,dryRun,conflicts,warnings,actions:actions.map(a=>a.rel),...(dryRun?{changes:actions.map(preview)}:{})};
   if(!dryRun) {
@@ -159,9 +173,9 @@ export function status(target) {
     const p=safe(path.resolve(target),rel);
     if(!fs.existsSync(p)){changed.push(rel);continue;}
     const data=fs.readFileSync(p);
-    if(entry.type==='block'||entry.type==='toml-block') {
+    if(['block','toml-block','hash-block'].includes(entry.type)) {
       // Only the managed block belongs to AgentKit; project edits around it are expected.
-      let found=null;try{found=findBlock(data.toString('utf8'),entry.type==='toml-block');}catch{/* malformed counts as changed */}
+      let found=null;try{found=findBlock(data.toString('utf8'),entry.type!=='block');}catch{/* malformed counts as changed */}
       if(!found||!sameBlock(found.body,entry.fragment))changed.push(rel);
     } else if(hash(data)!==entry.hash)changed.push(rel);
   }

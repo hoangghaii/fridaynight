@@ -2,8 +2,9 @@ import {isDeepStrictEqual as equal} from 'node:util';
 import {markerStart,markerEnd} from './source.mjs';
 const normalize=text=>text.replace(/\r\n/g,'\n').replace(/[ \t]+$/gm,'').trim();
 // Locate the managed block by its markers so edits elsewhere in the file never matter.
-export function findBlock(text, toml=false) {
-  const start=toml?'# agentkit:begin':markerStart,end=toml?'# agentkit:end':markerEnd;
+// hashMarkers selects '#' comment markers (TOML config, .gitignore) instead of HTML comments.
+export function findBlock(text, hashMarkers=false) {
+  const start=hashMarkers?'# agentkit:begin':markerStart,end=hashMarkers?'# agentkit:end':markerEnd;
   const a=text.indexOf(start),b=text.indexOf(end);
   if(a<0&&b<0) return null;
   if(a<0||b<a||text.indexOf(start,a+1)>=0||text.indexOf(end,b+1)>=0) throw new Error('Malformed managed block markers');
@@ -14,8 +15,8 @@ export function findBlock(text, toml=false) {
 }
 export const sameBlock=(a,b)=>normalize(a)===normalize(b);
 // Returns the merged text. A block the user customized is kept as-is (customized: true).
-export function textMerge(current, previous, next, toml=false) {
-  const found=findBlock(current,toml);
+export function textMerge(current, previous, next, hashMarkers=false) {
+  const found=findBlock(current,hashMarkers);
   if(!found) {
     if(!next) return {text:current,customized:false,missing:Boolean(previous)};
     return {text:current+(current && !current.endsWith('\n')?'\n':'')+next,customized:false,missing:Boolean(previous)};
