@@ -43,7 +43,7 @@ The `motion` pack renders video from code.
 | `chart-animation` | Data videos from CSV or JSON: bar chart races, animated charts, counters, rankings over time |
 | `animation-principles` | Making motion feel natural: easing, timing, overshoot, stagger, beat sync |
 
-Ask in plain words, for example "make a 60-second explainer of our install flow" or "turn sales.csv into a bar chart race". The skills chain: `explainer-video` plans the scenes, `remotion-video` or `manim` builds and renders them, and `animation-principles` tunes the motion. The intro video above was made this way; its Remotion source, storyboard and render commands are in [assets/intro-video](assets/intro-video/README.md).
+Ask in plain words, for example "make a 60-second explainer of our install flow" or "turn sales.csv into a bar chart race". The skills chain: `explainer-video` plans the scenes, `remotion-video` or `manim` builds and renders them, and `animation-principles` tunes the motion. The intro video above was made this way; its Remotion source, storyboard and render commands are in [assets/intro-video](https://github.com/hoangghaii/agentkit/tree/main/assets/intro-video).
 
 Requirements: Remotion skills need Node and download a headless Chromium on first render; `manim` needs Python with Manim Community Edition (and LaTeX for formulas); the bundled `probe-mp4.sh` (checks codec, size and frame rate) and `contact-sheet.sh` (frame grid for visual review) need `ffmpeg`/`ffprobe`. `doctor` reports whether `ffmpeg` and `manim` are installed. The skills are pinned snapshots from iart-ai (MIT). Remotion has its own license: larger companies need a company license, so check https://www.remotion.dev/license before commercial use.
 
