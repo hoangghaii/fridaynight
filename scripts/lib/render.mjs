@@ -33,6 +33,16 @@ export function claudeAgent(agent) {
   const model=agent.models?.claude;
   return source.replace(/\n---\n/,`\n${agent.readOnly?'tools: '+readTools+'\n':''}${model?'model: '+model+'\n':''}---\n${generated}`);
 }
+// Keep the installed kit and plans out of Git, e.g. in a public repository. Files shared with the
+// project (CLAUDE.md, AGENTS.md, settings and MCP config) are not listed: they may hold the user's own content.
+export function gitignoreBlock(owned) {
+  const patterns=new Set(['/plans/']);
+  for(const rel of owned) {
+    const skill=rel.match(/^(\.agents\/skills|\.claude\/skills)\/([^/]+)\//);
+    patterns.add(rel.startsWith('.agentkit/')?'/.agentkit/':skill?`/${skill[1]}/${skill[2]}/`:`/${rel}`);
+  }
+  return `# agentkit:begin\n# AgentKit Engineer: the installed kit and plans stay out of Git. Delete this block to commit them.\n${[...patterns].sort().join('\n')}\n# agentkit:end\n`;
+}
 export const commandBody=c=>`Use the ${c.workflow} skill. Mode arguments: ${c.arguments || '(default)'}.\nUser request: $ARGUMENTS\n`;
 export function render(packs=['core'], agents=['codex','claude'], target=ROOT) {
   const chosen=select(packs,agents), out=new Map();
@@ -72,5 +82,6 @@ export function render(packs=['core'], agents=['codex','claude'], target=ROOT) {
     }
   }
   for(const f of walk(path.join(ROOT,'templates'))) add(`.agentkit/templates/${path.relative(path.join(ROOT,'templates'),f).split(path.sep).join('/')}`,fs.readFileSync(f));
+  add('.gitignore',gitignoreBlock([...out].filter(([,entry])=>entry.type==='file').map(([rel])=>rel)),'hash-block');
   return {files:out, packs:chosen.packs,agents:chosen.agents};
 }
