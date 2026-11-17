@@ -2,6 +2,8 @@
 
 Shared engineering skills, agents and workflows for Codex and Claude, with a conservative project installer. Requires Node.js 20+. Core works without API keys. Optional packs keep service and domain dependencies out of the default install.
 
+[![AgentKit Engineer intro video: installation, workflow, packs and subagents (Vietnamese, 1:27)](assets/agentkit-intro-poster.jpg)](assets/agentkit-intro.mp4)
+
 ```sh
 npm ci
 node bin/agentkit.mjs install --target "/path/to/project" --agents codex,claude
