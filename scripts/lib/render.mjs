@@ -72,7 +72,9 @@ export function render(packs=['core'], agents=['codex','claude'], target=ROOT) {
     const preMatcher=host==='codex'?'Bash|Edit|Write':'Bash|Read|Write|Edit|MultiEdit|NotebookEdit';
     const postMatcher=host==='codex'?'Edit|Write':'Write|Edit|MultiEdit';
     const hooks={hooks:{SessionStart:[{hooks:[{type:'command',command:command('session')}]}],PreToolUse:[{matcher:preMatcher,hooks:[{type:'command',command:command('pre')}]}],PostToolUse:[{matcher:postMatcher,hooks:[{type:'command',command:command('post')}]}]}};
-    add(host==='codex'?'.codex/hooks.json':'.claude/settings.json',JSON.stringify(hooks,null,2)+'\n','json');
+    // Claude Code: empty attribution drops its Co-Authored-By commit trailer and PR footer.
+    const settings=host==='codex'?hooks:{attribution:{commit:'',pr:''},...hooks};
+    add(host==='codex'?'.codex/hooks.json':'.claude/settings.json',JSON.stringify(settings,null,2)+'\n','json');
     if(host==='codex') add('.codex/config.toml','# agentkit:begin\n# AgentKit Engineer agents load from .codex/agents; model inherits the session.\n# Optional MCP: see .agentkit/templates/codex-mcp.toml.example\n# agentkit:end\n','toml-block');
     else {
       add('.mcp.json',JSON.stringify({mcpServers:{}},null,2)+'\n','json');
