@@ -21,16 +21,19 @@ Installation copies real files. Reinstall is idempotent. A manifest in `.agentki
 | `platform` | DevOps, mobile and Shopify |
 | `documents` | Existing DOCX, PDF, PPTX and XLSX tools, templates and schemas |
 | `ai-media` | Gemini/ADK, image, audio and video tools |
+| `motion` | Programmatic video: Remotion and Manim rendering, explainer and data videos, motion principles |
 | `quality` | Opt-in TDD |
 | `orchestration` | Claude-only plan autopilot (`/autopilot`): Codex CLI implements each phase, Claude tests, fixes and gates it |
 
 The `web` pack includes local Python 3 search data for UI UX Pro Max and the two skills currently published by AI Design Skills. `figma-designer` applies when Figma MCP is available; its companion Figma skills are separate dependencies.
 
+The `motion` pack renders video from code. Remotion skills need Node and download a headless Chromium on first render; `manim` needs Python with Manim Community Edition (and LaTeX for formulas); the bundled `probe-mp4.sh` and `contact-sheet.sh` need `ffmpeg`/`ffprobe`. Its skills are pinned snapshots from iart-ai (MIT). Remotion has its own license: larger companies need a company license, so check https://www.remotion.dev/license before commercial use.
+
 Codex loads skills from `.agents/skills/`, roles from `.codex/agents/` and hooks from `.codex/hooks.json`. Claude loads `.claude/skills/`, `.claude/agents/`, aliases in `.claude/commands/` and hooks in `.claude/settings.json`. That file also sets `attribution` to empty strings so Claude Code adds no `Co-Authored-By` trailer or PR footer; a value you already set there is kept. Project instructions merge into `AGENTS.md` and `CLAUDE.md` inside an `agentkit:begin`/`agentkit:end` block. Edit anything outside that block freely; updates never touch it and `doctor` does not report it. If you edit inside the block, install and update keep your version without a conflict, write the latest AgentKit block to `.agentkit/pending/<file>` and print a warning. Empty or delete the block to receive updates again. The same rule applies to the `.codex/config.toml` block. Review and trust the project and hooks in your host before execution. MCP examples are optional templates; no server is enabled by default.
 
 ### Claude Code plugin
 
-Claude users can install the kit as plugins instead of copying files into each project. The repository is a marketplace with one plugin per pack: `agentkit` (core) and `agentkit-web`, `agentkit-backend-data`, `agentkit-platform`, `agentkit-documents`, `agentkit-ai-media`, `agentkit-quality`, `agentkit-orchestration`, which depend on core.
+Claude users can install the kit as plugins instead of copying files into each project. The repository is a marketplace with one plugin per pack: `agentkit` (core) and `agentkit-web`, `agentkit-backend-data`, `agentkit-platform`, `agentkit-documents`, `agentkit-ai-media`, `agentkit-motion`, `agentkit-quality`, `agentkit-orchestration`, which depend on core.
 
 ```sh
 claude plugin marketplace add /path/to/agentkit   # or owner/repo once published on GitHub
@@ -65,7 +68,7 @@ Agent models come from `kit/agents.json` (`models.<host>`, plus `effort.codex`);
 | Claude | `database-admin`, `ui-ux-designer` | session model |
 | Codex | every agent and every `kit-autopilot` `codex exec` | `gpt-6.1-sol`, `medium` effort |
 
-Skills have no model setting; they run on the session or the agent that loads them. Suggested model when you start a session for a skill: `haiku` for `kit-scout` and `kit-status`; `sonnet` for `kit-test`, `kit-git`, `kit-docs`, `kit-content`, `research`, `docs-seeker` and the document skills (`pdf`, `docx`, `xlsx`, `pptx`); `opus` for `kit-plan`, `kit-implement`, `kit-fix`, `kit-debug`, `kit-review`, `kit-design` and the framework, backend and design skills. After a failed check, retry on the same model at higher effort before moving up; use Fable only on request.
+Skills have no model setting; they run on the session or the agent that loads them. Suggested model when you start a session for a skill: `haiku` for `kit-scout` and `kit-status`; `sonnet` for `kit-test`, `kit-git`, `kit-docs`, `kit-content`, `research`, `docs-seeker` and the document skills (`pdf`, `docx`, `xlsx`, `pptx`); `opus` for `kit-plan`, `kit-implement`, `kit-fix`, `kit-debug`, `kit-review`, `kit-design`, the framework, backend and design skills and the video skills (`remotion-video`, `manim`, `explainer-video`, `chart-animation`); `sonnet` also suits `animation-principles`. After a failed check, retry on the same model at higher effort before moving up; use Fable only on request.
 
 ### Workflows
 

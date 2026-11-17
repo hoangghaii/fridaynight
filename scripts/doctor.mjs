@@ -2,7 +2,7 @@ import {spawnSync} from 'node:child_process';
 import {status} from './lib/install.mjs';
 export function doctor(target) {
   const dependencies={};
-  for(const [name,args] of Object.entries({node:['--version'],python3:['--version'],libreoffice:['--version'],pdftoppm:['-v'],pandoc:['--version'],ffmpeg:['-version'],gemini:['--version']})) {
+  for(const [name,args] of Object.entries({node:['--version'],python3:['--version'],libreoffice:['--version'],pdftoppm:['-v'],pandoc:['--version'],ffmpeg:['-version'],manim:['--version'],gemini:['--version']})) {
     const check=spawnSync(name,args,{encoding:'utf8',timeout:3000,windowsHide:true});
     dependencies[name]={available:!check.error&&check.status===0,required:name==='node'};
   }

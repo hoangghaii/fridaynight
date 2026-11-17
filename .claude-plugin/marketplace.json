@@ -42,6 +42,12 @@
       "category": "development"
     },
     {
+      "name": "agentkit-motion",
+      "source": "./plugins/agentkit-motion",
+      "description": "AgentKit programmatic video: Remotion, Manim, explainer and data videos, motion principles.",
+      "category": "development"
+    },
+    {
       "name": "agentkit-quality",
       "source": "./plugins/agentkit-quality",
       "description": "AgentKit opt-in test-driven development.",

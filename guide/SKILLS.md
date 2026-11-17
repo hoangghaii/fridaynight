@@ -24,6 +24,10 @@
 
 `ai-multimodal`, `media-processing`, `google-adk-python`
 
+## motion
+
+`remotion-video`, `manim`, `explainer-video`, `chart-animation`, `animation-principles`
+
 ## quality
 
 `kit-tdd`

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: animation-principles-negative-1
+context:
+  scaffold_script: fixture.sh

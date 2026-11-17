@@ -13,6 +13,7 @@ const descriptions={
   platform:'AgentKit DevOps, mobile and Shopify guidance.',
   documents:'AgentKit DOCX, PDF, PPTX and XLSX tools.',
   'ai-media':'AgentKit Gemini/ADK, image, audio and video tools.',
+  motion:'AgentKit programmatic video: Remotion, Manim, explainer and data videos, motion principles.',
   quality:'AgentKit opt-in test-driven development.',
   orchestration:'AgentKit plan autopilot: Codex implements each phase, Claude tests, fixes and gates it.',
 };
