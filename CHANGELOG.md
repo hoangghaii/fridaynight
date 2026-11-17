@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Plan HTML view: `kit-plan` renders `plan.md` and its phases into `plans/<dir>/plan.html` (progress from the Status column, a Mermaid phase diagram coloured by status, todo counts per phase) and opens it in the default browser. `kit-autopilot` re-renders it after every status change and opens it at Gate 1; `kit-status` offers it. The Markdown stays the source of truth; a per-plan `.gitignore` keeps `plan.html` out of Git. The page loads `marked`, `DOMPurify` and `mermaid` from a pinned CDN with Subresource Integrity, so it needs a network connection.
+- Brainstorm view: `kit-plan --brainstorm` offers to save the summary as `plans/<dir>/brainstorm.md` and render it to `brainstorm.html` with the same script (single-file mode: no phases or progress, Mermaid blocks drawn); the later plan reuses that directory and builds on it.
+- Plan overviews open with an **Understanding** section (the idea restated, what will and will not be built, what the user will observe when done) so a misread idea surfaces before implementation.
+
 ## 2.1.0 — 2026-11-11
 
 - Model routing: Claude agents run on haiku (`scout`), sonnet (`researcher`, `tester`) or opus (`planner`, `code-reviewer`, `debugger`); Codex agents and `kit-autopilot` `codex exec` runs use `gpt-6.1-sol` at medium reasoning effort. Set in `kit/agents.json` (`models`, `effort.codex`); the Codex renderer now writes `model_reasoning_effort`. Agents without a model inherit the session; the orchestration protocol retries a failed check on the same model at higher effort before moving to a stronger one.
