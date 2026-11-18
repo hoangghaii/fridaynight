@@ -123,7 +123,7 @@ The build produces `dist/agentkit-engineer.zip` and a SHA-256 checksum. Extract 
 
 Read [the Vietnamese guide](guide/README.vi.md), [migration notes](docs/migration.md), [hook behavior](hooks/README.md) and [verification report](docs/verification.md). Host documentation checked for the adapters: [skills](https://learn.chatgpt.com/docs/build-skills), [agents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [hooks](https://learn.chatgpt.com/docs/hooks). New OpenAI integrations should use [OpenAI Plugins](https://github.com/openai/plugins).
 
-The source repository’s `.husky/commit-msg` validates source and conventional commit headers when enabled via `core.hooksPath`. It is not installed into target projects by the kit installer. Contributors can load the shared commit template with:
+The source repository’s `.husky/commit-msg` validates source and conventional commit headers when enabled via `core.hooksPath`. It is not installed into target projects by the kit installer. Pull requests are squash-merged, so the `PR title` workflow checks each pull request title with the same Conventional Commits rules. Contributors can load the shared commit template with:
 
 ```sh
 git config commit.template templates/git/gitmessage
