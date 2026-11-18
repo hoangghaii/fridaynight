@@ -8,7 +8,7 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
-export const STATUSES = ['pending', 'implementing', 'testing', 'fixing', 'awaiting-review', 'done', 'blocked'];
+export const STATUSES = ['pending', 'implementing', 'testing', 'fixing', 'reviewing', 'awaiting-review', 'done', 'blocked'];
 // Pinned CDN builds with Subresource Integrity; bump version and hash together.
 export const CDN = [
   {src: 'https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js', integrity: 'sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+'},
@@ -65,7 +65,7 @@ export function buildMermaid(phases) {
     const node = `p${i + 1}["${mermaidLabel(`${p.number} · ${p.name}`)}${p.status ? `<br/><small>${mermaidLabel(p.status)}</small>` : ''}"]:::${statusClass(p.status)}`;
     lines.push(i === 0 ? `  ${node}` : `  p${i} --> ${node}`);
   });
-  const colors = {pending: '#94a3b8', implementing: '#3b82f6', testing: '#8b5cf6', fixing: '#f59e0b', 'awaiting-review': '#06b6d4', done: '#22c55e', blocked: '#ef4444', other: '#94a3b8'};
+  const colors = {pending: '#94a3b8', implementing: '#3b82f6', testing: '#8b5cf6', fixing: '#f59e0b', reviewing: '#ec4899', 'awaiting-review': '#06b6d4', done: '#22c55e', blocked: '#ef4444', other: '#94a3b8'};
   for (const [name, color] of Object.entries(colors)) lines.push(`  classDef ${name} fill:${color}33,stroke:${color},stroke-width:2px`);
   return lines.join('\n');
 }
@@ -109,9 +109,9 @@ export function renderHtml(plan, now = new Date()) {
 <title>${escapeHtml(plan.title)}</title>
 <style>
 :root{--bg:#f8fafc;--panel:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--accent:#2563eb;--code:#f1f5f9;
---pending:#64748b;--implementing:#2563eb;--testing:#7c3aed;--fixing:#d97706;--awaiting-review:#0891b2;--done:#16a34a;--blocked:#dc2626;--other:#64748b}
+--pending:#64748b;--implementing:#2563eb;--testing:#7c3aed;--fixing:#d97706;--reviewing:#db2777;--awaiting-review:#0891b2;--done:#16a34a;--blocked:#dc2626;--other:#64748b}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1120;--panel:#111827;--text:#e5e7eb;--muted:#94a3b8;--border:#1f2937;--accent:#60a5fa;--code:#1e293b;
---pending:#94a3b8;--implementing:#60a5fa;--testing:#a78bfa;--fixing:#fbbf24;--awaiting-review:#22d3ee;--done:#4ade80;--blocked:#f87171;--other:#94a3b8}}
+--pending:#94a3b8;--implementing:#60a5fa;--testing:#a78bfa;--fixing:#fbbf24;--reviewing:#f472b6;--awaiting-review:#22d3ee;--done:#4ade80;--blocked:#f87171;--other:#94a3b8}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
@@ -194,7 +194,7 @@ ${scripts}
   for (const p of data.phases) {
     const d = document.createElement('details');
     if (p.file) d.id = anchor(p.file);
-    if (p.status && p.status !== 'done') d.open = ['implementing','testing','fixing','awaiting-review','blocked'].includes(p.status);
+    if (p.status && p.status !== 'done') d.open = ['implementing','testing','fixing','reviewing','awaiting-review','blocked'].includes(p.status);
     const todos = p.todos.total ? p.todos.done + '/' + p.todos.total + ' todos' : '';
     d.innerHTML = '<summary><span class="name">' + esc(p.number + '. ' + p.name) + '</span>' +
       (p.executor ? '<span class="todos">' + esc(p.executor) + '</span>' : '') +

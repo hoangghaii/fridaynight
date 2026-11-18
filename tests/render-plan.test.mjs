@@ -44,6 +44,13 @@ test('ignores tables inside fenced code and tables without a Phase column',()=>{
   assert.deepEqual(parsePhaseTable(md),{hasStatus:false,rows:[]});
 });
 
+test('reviewing is a known status with its own colour and class',()=>{
+  const {rows}=parsePhaseTable('| # | Phase | Status |\n|---|---|---|\n| 1 | [A](a.md) | reviewing |\n');
+  assert.equal(rows[0].status,'reviewing');
+  const graph=buildMermaid(rows);
+  assert.match(graph,/:::reviewing/);assert.match(graph,/classDef reviewing fill:#ec489933/);
+});
+
 test('counts task-list items outside code fences',()=>{
   assert.deepEqual(countTodos('- [x] a\n- [ ] b\n  * [X] c\n```\n- [ ] fenced\n```\n- not a todo\n'),{done:2,total:3});
 });
