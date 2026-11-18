@@ -4,7 +4,7 @@
 
 - Small, well-understood change: do it directly. Larger work: state the acceptance criteria first, then plan → implement → test → review.
 - Respect the requested stage. Brainstorm compares options, plan writes plans, debug diagnoses, test runs checks, review reports findings. None of these edit application code unless the user also asked for a fix or implementation.
-- Delegate only independent, substantial work: `scout` to locate code, `researcher` for external facts, `planner`, `tester`, `code-reviewer`, `debugger`. Give each one the objective, paths, constraints and expected output. Without delegation, do the same stages yourself.
+- Delegate only independent, substantial work: `scout` to locate code, `researcher` for external facts, `planner`, `tester`, `code-reviewer`, `security-reviewer` for auth, input, secrets or payment changes, `debugger`. Give each one the objective, paths, constraints and expected output. Without delegation, do the same stages yourself.
 - Load only the skills the task needs. Skill resources and scripts resolve relative to the installed skill directory, not the shell directory. Check the version the project actually uses before applying a bundled API example.
 
 ## Workflows

@@ -96,7 +96,7 @@ Agent models come from `kit/agents.json` (`models.<host>`, plus `effort.codex`);
 |---|---|---|
 | Claude | `scout` | `haiku` |
 | Claude | `researcher`, `tester` | `sonnet` |
-| Claude | `planner`, `code-reviewer`, `debugger` | `opus` |
+| Claude | `planner`, `code-reviewer`, `security-reviewer`, `debugger` | `opus` |
 | Claude | `database-admin`, `ui-ux-designer` | session model |
 | Codex | every agent and every `kit-autopilot` `codex exec` | `gpt-6.1-sol`, `medium` effort |
 
