@@ -926,5 +926,21 @@
         "expect": "kit-design"
       }
     ]
+  },
+  "kit-prismantis": {
+    "positive": [
+      "Install the colorful reply theme plugin that the startup tip suggested.",
+      "Stop showing me the tip about the reply theme plugin every time Claude starts."
+    ],
+    "negative": [
+      {
+        "prompt": "Switch my terminal color scheme to a dark theme.",
+        "expect": null
+      },
+      {
+        "prompt": "Add a dark mode toggle to the web app.",
+        "expect": "kit-design"
+      }
+    ]
   }
 }

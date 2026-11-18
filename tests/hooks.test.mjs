@@ -84,3 +84,40 @@ test('session start surfaces the newest plan with open todos',t=>{
   write(path.join(p,'plans/20261105-1000-auth/phase-02-api.md'),'- [x] route\n');
   assert.match(JSON.parse(call().stdout).hookSpecificOutput.additionalContext,/20261101-0900-old/);
 });
+test('session start hints prismantis on Claude startup until installed or declined',t=>{
+  const home=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit state '));t.after(()=>fs.rmSync(home,{recursive:true,force:true}));
+  const env={...process.env,AGENTKIT_STATE_DIR:path.join(home,'agentkit'),CLAUDE_CONFIG_DIR:path.join(home,'claude')};
+  const stateFile=path.join(home,'agentkit','state.json');
+  const call=(payload,host='claude')=>spawnSync(process.execPath,[adapter,host,'session'],{input:JSON.stringify(payload),encoding:'utf8',env});
+  const flag=(...args)=>spawnSync(process.execPath,[adapter,'claude','flag',...args],{encoding:'utf8',env});
+  const hint=r=>{assert.equal(r.status,0,r.stderr);return r.stdout?JSON.parse(r.stdout).systemMessage:undefined;};
+  assert.match(hint(call({source:'startup'})),/prismantis.*\/kit-prismantis/);
+  for(const source of ['resume','clear','compact',undefined])assert.equal(hint(call({source})),undefined,String(source));
+  assert.equal(hint(call({source:'startup'},'codex')),undefined);
+  const plugin=spawnSync(process.execPath,[adapter,'claude','session'],{input:'{"source":"startup"}',encoding:'utf8',env:{...env,CLAUDE_PLUGIN_ROOT:ROOT,CLAUDE_PROJECT_DIR:home}});
+  assert.match(hint(plugin),/\/agentkit:kit-prismantis/);
+  // A corrupt state file still yields the default (remind) without failing the session.
+  write(stateFile,'{broken');assert.match(hint(call({source:'startup'})),/prismantis/);
+  write(stateFile,JSON.stringify({other:1}));
+  const off=flag('prismantis','remind-off');assert.equal(off.status,0,off.stderr);
+  assert.deepEqual(JSON.parse(fs.readFileSync(stateFile,'utf8')),{other:1,prismantis:{installed:false,remind:false}});
+  assert.equal(hint(call({source:'startup'})),undefined);
+  flag('prismantis','remind-on');assert.match(hint(call({source:'startup'})),/prismantis/);
+  // Installing prismantis by any route is detected and recorded.
+  write(path.join(home,'claude','plugins','installed_plugins.json'),JSON.stringify({version:2,plugins:{'prismantis@prismantis':[{scope:'user'}]}}));
+  assert.equal(hint(call({source:'startup'})),undefined);
+  assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).prismantis.installed,true);
+  fs.rmSync(path.join(home,'claude'),{recursive:true});assert.equal(hint(call({source:'startup'})),undefined);
+  flag('prismantis','installed');assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).prismantis.installed,true);
+  for(const args of [['prismantis','bogus'],['other','installed'],[]])assert.equal(flag(...args).status,1);
+});
+test('session start combines the plan context and the prismantis hint in one JSON object',t=>{
+  const p=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit session hint '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
+  install(p,['core'],['claude']);
+  write(path.join(p,'plans/20261105-1000-auth/plan.md'),'# Auth\n- [ ] todo\n');
+  const env={...process.env,AGENTKIT_STATE_DIR:path.join(p,'state'),CLAUDE_CONFIG_DIR:path.join(p,'claude')};
+  const r=spawnSync(process.execPath,[path.join(p,'.agentkit/hooks/adapter.cjs'),'claude','session'],{input:'{"source":"startup"}',encoding:'utf8',env});
+  const out=JSON.parse(r.stdout);
+  assert.match(out.hookSpecificOutput.additionalContext,/20261105-1000-auth/);
+  assert.match(out.systemMessage,/\/kit-prismantis/);
+});

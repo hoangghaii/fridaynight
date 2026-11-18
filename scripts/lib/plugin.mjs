@@ -57,7 +57,8 @@ function evalCases(skills,trigger) {
 }
 // A CLI install puts kit files in <project>/.agentkit/; the core plugin ships them at its own root.
 // Claude substitutes ${CLAUDE_PLUGIN_ROOT} in skill Markdown, so rewrite those paths for the plugin copy.
-const pluginPaths=data=>Buffer.from(data.toString().replace(/`\.agentkit\/(templates|workflows)\//g,'`${CLAUDE_PLUGIN_ROOT}/$1/'));
+// A quoted adapter path (kit-prismantis runs the flag command) points at the plugin's own hook adapter.
+const pluginPaths=data=>Buffer.from(data.toString().replace(/`\.agentkit\/(templates|workflows)\//g,'`${CLAUDE_PLUGIN_ROOT}/$1/').replaceAll('".agentkit/hooks/adapter.cjs"','"${CLAUDE_PLUGIN_ROOT}/hooks/adapter.cjs"'));
 export function renderPlugins() {
   const out=new Map(),add=(rel,data)=>out.set(rel,Buffer.isBuffer(data)?data:Buffer.from(data));
   const packs=readJSON(path.join(ROOT,'kit/packs.json')),agents=readJSON(path.join(ROOT,'kit/agents.json'));
