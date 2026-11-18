@@ -225,13 +225,14 @@
     "changes": [
       "Normalize discovery metadata and host tools",
       "Remove out-of-scope examples",
-      "Use deterministic UI readiness where applicable"
+      "Use deterministic UI readiness where applicable",
+      "Point the skill-testing reference at kit-skill-authoring"
     ],
     "files": {
       "SKILL.md": "27fab1366094d41932d7b9213e3c100e9d3c4aace8b104e64552718bc53370d7",
       "UPSTREAM-LICENSE.txt": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
       "references/guide.md": "5ff1e520baddaca14516fdbb011aca5fef69bae45e7bfd040d7b7ea863f56bd4",
-      "writing-good-tests.md": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1"
+      "writing-good-tests.md": "95a4ec28e36c7cbdb9cf7bb64a4cc45fc91cc3bf4fd9e6ac7fe6f743a7121fcf"
     }
   },
   {
