@@ -49,6 +49,12 @@ test('plugin skills point at shipped plugin files, not CLI install paths',()=>{
   // The CLI install keeps the project-relative path, where render() places the templates.
   assert.match(fs.readFileSync(path.join(ROOT,'skills/kit-mcp/SKILL.md'),'utf8'),/`\.agentkit\/templates\/`/);
 });
+test('core plugin ships shared Git templates with their directory preserved',()=>{
+  for(const name of ['pull_request_template.md','gitmessage']) {
+    assert.equal(text(`plugins/agentkit/templates/git/${name}`),fs.readFileSync(path.join(ROOT,'templates/git',name),'utf8'));
+    assert.equal(files.has(`plugins/agentkit/templates/${name}`),false);
+  }
+});
 test('routing evals cover every skill with positive and near-miss negative cases',()=>{
   const trigger=readJSON(path.join(ROOT,'kit/trigger-cases.json'));
   const packs=readJSON(path.join(ROOT,'kit/packs.json'));
