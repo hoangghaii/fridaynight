@@ -43,6 +43,10 @@ test('core plugin hooks use the plugin root and instructions are rewritten for p
 });
 test('plugin skills point at shipped plugin files, not CLI install paths',()=>{
   for(const [rel,data] of files)if(rel.startsWith('plugins/')&&rel.endsWith('.md'))assert.doesNotMatch(data.toString(),/`\.agentkit\/(templates|workflows)\//,rel);
+  const prismantis=text('plugins/agentkit/skills/kit-prismantis/SKILL.md');
+  assert.match(prismantis,/"\$\{CLAUDE_PLUGIN_ROOT\}\/hooks\/adapter\.cjs" claude flag prismantis/);
+  assert.doesNotMatch(prismantis,/\.agentkit\/hooks/);
+  assert.ok(files.has('plugins/agentkit/hooks/adapter.cjs'));
   const mcp=text('plugins/agentkit/skills/kit-mcp/SKILL.md');
   assert.match(mcp,/`\$\{CLAUDE_PLUGIN_ROOT\}\/templates\/`/);
   assert.ok(files.has('plugins/agentkit/templates/claude-mcp.json.example'));

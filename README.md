@@ -41,6 +41,12 @@ git config commit.template .agentkit/templates/git/gitmessage
 
 For GitHub to prefill PR bodies, copy the PR template to `.github/pull_request_template.md`.
 
+### prismantis tip
+
+In Claude, each fresh start (not resume, clear or compact) shows a one-line tip suggesting [prismantis](https://github.com/NahumLitvin/prismantis), a third-party plugin (MIT) that renders Claude's replies in color: tables, code, mermaid diagrams, charts and themes. The tip goes to you only, not to the model. Run `/kit-prismantis` (`/agentkit:kit-prismantis` with the plugin) to install it or turn the tip off. Installing follows the upstream README, so you always get the latest release: `claude plugin marketplace add NahumLitvin/prismantis`, then `claude plugin install prismantis@prismantis`, then `/reload` and `/prismantis setup`. AgentKit does not pin or maintain prismantis. It needs Claude Code 2.1.287 or later, and its default `diagramHints` option adds about 630 tokens to each prompt.
+
+The tip state is per user, in `~/.agentkit/state.json`: `installed` (set by `/kit-prismantis`, or when Claude lists `prismantis@…` as installed) and `remind` (set to false when you decline further tips). Delete the file, or run `node .agentkit/hooks/adapter.cjs claude flag prismantis remind-on`, to see the tip again. Codex never shows it.
+
 ### Motion pack
 
 The `motion` pack renders video from code.

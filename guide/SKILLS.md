@@ -2,7 +2,7 @@
 
 ## core
 
-`research`, `problem-solving`, `docs-seeker`, `kit-skill-authoring`, `sequential-thinking`, `repomix`, `mcp-builder`, `claude-code`, `kit-plan`, `kit-implement`, `kit-debug`, `kit-fix`, `kit-test`, `kit-review`, `kit-docs`, `kit-git`, `kit-status`, `kit-scout`, `kit-mcp`
+`research`, `problem-solving`, `docs-seeker`, `kit-skill-authoring`, `sequential-thinking`, `repomix`, `mcp-builder`, `claude-code`, `kit-plan`, `kit-implement`, `kit-debug`, `kit-fix`, `kit-test`, `kit-review`, `kit-docs`, `kit-git`, `kit-status`, `kit-scout`, `kit-mcp`, `kit-prismantis` (Claude only)
 
 ## web
 

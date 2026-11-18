@@ -18,7 +18,8 @@
     "kit-git",
     "kit-status",
     "kit-scout",
-    "kit-mcp"
+    "kit-mcp",
+    "kit-prismantis"
   ],
   "web": [
     "frontend-development",
