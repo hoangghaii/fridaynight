@@ -20,6 +20,26 @@
     }
   },
   {
+    "name": "security-reviewer",
+    "pack": "core",
+    "readOnly": true,
+    "decision": "add",
+    "reason": "Focused security review of changes with explicit trigger and output format",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash"
+    ],
+    "models": {
+      "claude": "opus",
+      "codex": "gpt-6.1-sol"
+    },
+    "effort": {
+      "codex": "medium"
+    }
+  },
+  {
     "name": "debugger",
     "pack": "core",
     "readOnly": true,

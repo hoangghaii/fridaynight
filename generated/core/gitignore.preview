@@ -27,6 +27,7 @@
 /.claude/agents/planner.md
 /.claude/agents/researcher.md
 /.claude/agents/scout.md
+/.claude/agents/security-reviewer.md
 /.claude/agents/tester.md
 /.claude/commands/ask.md
 /.claude/commands/bootstrap.md
@@ -94,6 +95,7 @@
 /.codex/agents/planner.toml
 /.codex/agents/researcher.toml
 /.codex/agents/scout.toml
+/.codex/agents/security-reviewer.toml
 /.codex/agents/tester.toml
 /plans/
 # agentkit:end

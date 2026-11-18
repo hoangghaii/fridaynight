@@ -28,7 +28,7 @@ test('every selected skill and all roles render into both native formats',()=>{
       const metadata=yaml(claude.match(/^---\n([\s\S]*?)\n---\n/)[1]);
       const tools=metadata.tools.split(', ');
       assert.ok(!tools.includes('Write')&&!tools.includes('Edit'));
-      if(['code-reviewer','debugger'].includes(role.name))assert.ok(tools.includes('Bash'));
+      if(['code-reviewer','security-reviewer','debugger'].includes(role.name))assert.ok(tools.includes('Bash'));
       if(['researcher','planner'].includes(role.name))assert.ok(tools.includes('WebSearch')&&tools.includes('WebFetch'));
     }
   }
