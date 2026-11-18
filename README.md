@@ -31,6 +31,16 @@ The `web` pack includes local Python 3 search data for UI UX Pro Max and the two
 
 Codex loads skills from `.agents/skills/`, roles from `.codex/agents/` and hooks from `.codex/hooks.json`. Claude loads `.claude/skills/`, `.claude/agents/`, aliases in `.claude/commands/` and hooks in `.claude/settings.json`. That file also sets `attribution` to empty strings so Claude Code adds no `Co-Authored-By` trailer or PR footer; a value you already set there is kept. Project instructions merge into `AGENTS.md` and `CLAUDE.md` inside an `agentkit:begin`/`agentkit:end` block. Edit anything outside that block freely; updates never touch it and `doctor` does not report it. If you edit inside the block, install and update keep your version without a conflict, write the latest AgentKit block to `.agentkit/pending/<file>` and print a warning. Empty or delete the block to receive updates again. The same rule applies to the `.codex/config.toml` block. Review and trust the project and hooks in your host before execution. MCP examples are optional templates; no server is enabled by default.
 
+### Git templates
+
+The kit installs a Conventional Commits message template at `.agentkit/templates/git/gitmessage` and a pull request template at `.agentkit/templates/git/pull_request_template.md`; the plugin ships them in its `templates/git/` directory. `kit-git` uses your project's own PR template and commit rules first and falls back to these. Enable the commit template with:
+
+```sh
+git config commit.template .agentkit/templates/git/gitmessage
+```
+
+For GitHub to prefill PR bodies, copy the PR template to `.github/pull_request_template.md`.
+
 ### Motion pack
 
 The `motion` pack renders video from code.
@@ -113,7 +123,11 @@ The build produces `dist/agentkit-engineer.zip` and a SHA-256 checksum. Extract 
 
 Read [the Vietnamese guide](guide/README.vi.md), [migration notes](docs/migration.md), [hook behavior](hooks/README.md) and [verification report](docs/verification.md). Host documentation checked for the adapters: [skills](https://learn.chatgpt.com/docs/build-skills), [agents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [hooks](https://learn.chatgpt.com/docs/hooks). New OpenAI integrations should use [OpenAI Plugins](https://github.com/openai/plugins).
 
-The source repository’s `.husky/commit-msg` validates source and conventional commit headers when enabled via `core.hooksPath`. It is not installed into target projects by the kit installer.
+The source repository’s `.husky/commit-msg` validates source and conventional commit headers when enabled via `core.hooksPath`. It is not installed into target projects by the kit installer. Contributors can load the shared commit template with:
+
+```sh
+git config commit.template templates/git/gitmessage
+```
 
 See the [restoration audit](docs/reverification-2026-10-28.md) for recovered behavior, expanded checks and historical comparison limits.
 
