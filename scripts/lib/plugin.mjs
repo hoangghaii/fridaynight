@@ -78,9 +78,10 @@ export function renderPlugins() {
       add(`${base}/hooks/hooks.json`,JSON.stringify({hooks:{SessionStart:[{hooks:[hook('session')]}],PreToolUse:[{matcher:'Bash|Read|Write|Edit|MultiEdit|NotebookEdit',hooks:[hook('pre')]}],PostToolUse:[{matcher:'Write|Edit|MultiEdit',hooks:[hook('post')]}]}},null,2)+'\n');
       add(`${base}/hooks/adapter.cjs`,fs.readFileSync(path.join(ROOT,'hooks/adapter.cjs')));
       for(const f of walk(path.join(ROOT,'workflows')))add(`${base}/workflows/${path.basename(f)}`,fs.readFileSync(f));
-      // Only the MCP examples kit-mcp points to. The statusline launcher looks for a CLI install
+      // Ship the MCP examples and shared Git templates. The statusline launcher looks for a CLI install
       // (.agentkit/templates/statusline) and plugins cannot set statusLine, so it stays CLI-only.
       for(const f of walk(path.join(ROOT,'templates')).filter(f=>/-mcp\.[a-z]+\.example$/.test(f)))add(`${base}/templates/${path.basename(f)}`,fs.readFileSync(f));
+      for(const f of walk(path.join(ROOT,'templates/git')))add(`${base}/templates/git/${path.basename(f)}`,fs.readFileSync(f));
       add(`${base}/instructions.md`,pluginInstructions());
     }
     for(const [rel,data] of evalCases(skills,trigger))add(`${base}/${rel}`,data);
