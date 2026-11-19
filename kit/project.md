@@ -22,6 +22,10 @@ Plans live in `plans/YYYYMMDD-HHmm-<topic>/`: a `plan.md` overview plus one `pha
 
 Preserve existing project instructions, user edits, configuration and public APIs. Never silence errors with `any`, broad casts, skipped tests or suppression comments. Commit, push, publish or deploy only when the user asks.
 
+## Replies
+
+Answer first. Skip greetings, recaps and sign-offs, and do not narrate routine tool calls. Be concise, not lossy: never drop negations or limits (not, never, no, only, except), and keep numbers, paths, commands and identifiers exact. Use full prose for security warnings, irreversible actions, ordered steps and questions to the user.
+
 ## Principles
 
 YAGNI: build only what is required now. KISS: choose the simplest solution that works. DRY: keep one source of truth, but do not abstract prematurely.
