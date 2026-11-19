@@ -8,10 +8,10 @@ node bin/agentkit.mjs install --target "/đường dẫn/dự án" --agents code
 
 Không có `--packs` thì mặc định cài tất cả các nhóm (`core`, `web`, `backend-data`, `platform`, `documents`, `ai-media`, `motion`, `quality`, `orchestration`) cho cả hai nền tảng; truyền `--packs` để chỉ chọn một số nhóm (`core` luôn được cài). Bộ nền không cần API key; chỉ cấu hình dịch vụ ngoài khi dùng skill tương ứng. Chạy `doctor --target "..."` để xem dependency tùy chọn còn thiếu.
 
-Trong Codex dùng `$kit-plan`, `$kit-implement`, `$kit-debug`, `$kit-fix`, `$kit-test`, `$kit-review`. Trong Claude gọi skill trực tiếp (`/kit-plan`, `/kit-debug`) hoặc dùng alias như `/cook`, `/plan:fast`, `/fix:ci`. `/plan` và `/debug` trần là lệnh có sẵn của Claude Code nên kit không cài alias trùng tên. Biến thể `fast`, `hard`, `auto` là tham số của workflow. Việc nhỏ làm trực tiếp; việc phức tạp dùng vai trò phù hợp nếu host hỗ trợ, hoặc xử lý tuần tự. TDD chỉ dùng khi được chọn và đã cài `quality`.
+Trong Codex dùng `$fnkit-plan`, `$fnkit-implement`, `$fnkit-debug`, `$fnkit-fix`, `$fnkit-test`, `$fnkit-review`. Trong Claude gọi skill trực tiếp (`/fnkit-plan`, `/fnkit-debug`) hoặc dùng alias như `/cook`, `/plan:fast`, `/fix:ci`. `/plan` và `/debug` trần là lệnh có sẵn của Claude Code nên kit không cài alias trùng tên. Biến thể `fast`, `hard`, `auto` là tham số của workflow. Việc nhỏ làm trực tiếp; việc phức tạp dùng vai trò phù hợp nếu host hỗ trợ, hoặc xử lý tuần tự. TDD chỉ dùng khi được chọn và đã cài `quality`.
 
 
-Khi dùng `$kit-plan` hoặc `/kit-plan`, mặc định plan được lưu vào dự án đích:
+Khi dùng `$fnkit-plan` hoặc `/fnkit-plan`, mặc định plan được lưu vào dự án đích:
 
 ```text
 plans/YYYYMMDD-HHmm-ten-tinh-nang/
@@ -27,18 +27,18 @@ Các alias giữ nhiệm vụ riêng:
 
 | Claude | Codex | Nhiệm vụ |
 | --- | --- | --- |
-| `/brainstorm` | `$kit-plan --brainstorm` | So sánh phương án, chưa tạo các phase triển khai |
-| `/kit-plan` | `$kit-plan` | Lưu tổng quan và từng phase riêng |
-| `/code` | `$kit-implement --from-plan` | Thực thi plan được cung cấp |
-| `/cook` | `$kit-implement` | Triển khai tính năng được yêu cầu |
-| `/bootstrap` | `$kit-implement --bootstrap` | Khởi tạo dự án mới trong phạm vi cho phép |
-| `/kit-debug` | `$kit-debug` | Chẩn đoán và đề xuất, không tự sửa code |
-| `/test` | `$kit-test` | Chạy kiểm tra và báo cáo, không tự sửa để làm test qua |
-| `/journal` | `$kit-status --journal` | Ghi nhật ký kỹ thuật dựa trên công việc thực tế |
-| `/watzup` | `$kit-status` | Xem trạng thái, branch, thay đổi và tiến độ |
+| `/brainstorm` | `$fnkit-plan --brainstorm` | So sánh phương án, chưa tạo các phase triển khai |
+| `/fnkit-plan` | `$fnkit-plan` | Lưu tổng quan và từng phase riêng |
+| `/code` | `$fnkit-implement --from-plan` | Thực thi plan được cung cấp |
+| `/cook` | `$fnkit-implement` | Triển khai tính năng được yêu cầu |
+| `/bootstrap` | `$fnkit-implement --bootstrap` | Khởi tạo dự án mới trong phạm vi cho phép |
+| `/fnkit-debug` | `$fnkit-debug` | Chẩn đoán và đề xuất, không tự sửa code |
+| `/test` | `$fnkit-test` | Chạy kiểm tra và báo cáo, không tự sửa để làm test qua |
+| `/journal` | `$fnkit-status --journal` | Ghi nhật ký kỹ thuật dựa trên công việc thực tế |
+| `/watzup` | `$fnkit-status` | Xem trạng thái, branch, thay đổi và tiến độ |
 | `/autopilot` | (chỉ Claude) | Chạy plan đã duyệt theo từng phase: Codex hoặc Claude implement, Claude test và fix, bạn duyệt, rồi commit |
 
-Nhóm `orchestration` cài `/autopilot` cho Claude, không cài cho Codex. Với mỗi phase, Codex CLI (`codex exec`) hoặc Claude implement, Claude chạy `kit-test` và sửa tối đa 3 vòng (lỗi nhẹ thì Claude sửa, lỗi nặng thì Codex sửa tiếp trong cùng session), rồi agent `code-reviewer` (chỉ đọc) review thay đổi của phase: lỗi `critical`/`high` quay lại vòng sửa (chung giới hạn 3 vòng), lỗi nhỏ hơn được liệt kê để bạn quyết, sau đó dừng để bạn duyệt. Trước khi archive plan, reviewer đọc lại toàn bộ branch một lần; bản sửa từ lượt này chỉ được commit sau khi bạn đồng ý. Mỗi phase tốn thêm một lượt chạy opus. Phase được duyệt sẽ được commit trên branch `plan/<ngày-chủ-đề>`, tạo từ branch mặc định lúc bắt đầu phase 1. Autopilot không push và không tạo PR. Autopilot chỉ có một mode: bạn duyệt plan một lần, duyệt từng phase, và cả lượt chạy tiếp diễn trong cùng một phiên, không yêu cầu bạn chạy `/clear`. Phần việc của Claude ở mỗi phase (implement, test, fix, sửa theo góp ý khi bạn từ chối) chạy trong subagent mới, nên mỗi phase bắt đầu với context trống và phiên điều phối luôn gọn. Nếu bạn vẫn `/clear` hoặc mở phiên mới, `/autopilot [plan]` làm tiếp từ trạng thái trong `plan.md`. Nếu máy không có Codex, Codex chưa đăng nhập hoặc hết quota, Claude làm thay và báo lý do.
+Nhóm `orchestration` cài `/autopilot` cho Claude, không cài cho Codex. Với mỗi phase, Codex CLI (`codex exec`) hoặc Claude implement, Claude chạy `fnkit-test` và sửa tối đa 3 vòng (lỗi nhẹ thì Claude sửa, lỗi nặng thì Codex sửa tiếp trong cùng session), rồi agent `code-reviewer` (chỉ đọc) review thay đổi của phase: lỗi `critical`/`high` quay lại vòng sửa (chung giới hạn 3 vòng), lỗi nhỏ hơn được liệt kê để bạn quyết, sau đó dừng để bạn duyệt. Trước khi archive plan, reviewer đọc lại toàn bộ branch một lần; bản sửa từ lượt này chỉ được commit sau khi bạn đồng ý. Mỗi phase tốn thêm một lượt chạy opus. Phase được duyệt sẽ được commit trên branch `plan/<ngày-chủ-đề>`, tạo từ branch mặc định lúc bắt đầu phase 1. Autopilot không push và không tạo PR. Autopilot chỉ có một mode: bạn duyệt plan một lần, duyệt từng phase, và cả lượt chạy tiếp diễn trong cùng một phiên, không yêu cầu bạn chạy `/clear`. Phần việc của Claude ở mỗi phase (implement, test, fix, sửa theo góp ý khi bạn từ chối) chạy trong subagent mới, nên mỗi phase bắt đầu với context trống và phiên điều phối luôn gọn. Nếu bạn vẫn `/clear` hoặc mở phiên mới, `/autopilot [plan]` làm tiếp từ trạng thái trong `plan.md`. Nếu máy không có Codex, Codex chưa đăng nhập hoặc hết quota, Claude làm thay và báo lý do.
 
 Khi triển khai theo plan, agent chính cập nhật checkbox và trạng thái phase sau khi đạt tiêu chí kiểm chứng; phần chưa xong vẫn để pending. Nếu uninstall chỉ gỡ được một phần vì file đã sửa, manifest giữ nhóm/nền tảng đã chọn để có thể khôi phục. Sửa xung đột rồi dùng `update`; không xóa manifest khi vẫn muốn quản lý các file đó.
 
@@ -56,9 +56,9 @@ Xem [mapping command](COMMANDS.md), [danh mục skill](SKILLS.md), [báo cáo ki
 
 ## Plugin Claude Code và eval
 
-Với Claude có thể cài kit dạng plugin thay vì copy vào từng dự án: `claude plugin marketplace add /đường/dẫn/agentkit` rồi `claude plugin install agentkit@agentkit` (thêm `agentkit-web@agentkit`… nếu cần). Lệnh có namespace: `/agentkit:kit-plan`, `/agentkit:plan-fast`. Hook SessionStart của plugin tự nạp chỉ dẫn của kit (plugin không ship được `CLAUDE.md`). Mỗi dự án chỉ nên dùng một cách cài.
+Với Claude có thể cài kit dạng plugin thay vì copy vào từng dự án: `claude plugin marketplace add /đường/dẫn/agentkit` rồi `claude plugin install agentkit@agentkit` (thêm `agentkit-web@agentkit`… nếu cần). Lệnh có namespace: `/agentkit:fnkit-plan`, `/agentkit:plan-fast`. Hook SessionStart của plugin tự nạp chỉ dẫn của kit (plugin không ship được `CLAUDE.md`). Mỗi dự án chỉ nên dùng một cách cài.
 
-Gợi ý prismantis: mỗi lần mở Claude mới (không tính resume, clear, compact), hook hiện một dòng gợi ý cài [prismantis](https://github.com/NahumLitvin/prismantis), plugin bên thứ ba (MIT) tô màu câu trả lời của Claude (bảng, code, sơ đồ mermaid, biểu đồ, theme). Chỉ bạn thấy dòng này, model không nhận. Chạy `/kit-prismantis` (`/agentkit:kit-prismantis` khi dùng plugin) để cài hoặc tắt gợi ý. Bước cài làm theo README của prismantis nên luôn lấy bản mới nhất: `claude plugin marketplace add NahumLitvin/prismantis`, `claude plugin install prismantis@prismantis`, rồi `/reload` và `/prismantis setup`. AgentKit không ghim version và không bảo trì prismantis. Cần Claude Code 2.1.287 trở lên; tùy chọn `diagramHints` mặc định thêm khoảng 630 token vào mỗi prompt. Trạng thái nằm ở `~/.agentkit/state.json` theo user: `installed` (đã cài) và `remind` (còn nhắc). Xóa file này hoặc chạy `node .agentkit/hooks/adapter.cjs claude flag prismantis remind-on` để nhận lại gợi ý. Codex không hiện gợi ý.
+Gợi ý prismantis: mỗi lần mở Claude mới (không tính resume, clear, compact), hook hiện một dòng gợi ý cài [prismantis](https://github.com/NahumLitvin/prismantis), plugin bên thứ ba (MIT) tô màu câu trả lời của Claude (bảng, code, sơ đồ mermaid, biểu đồ, theme). Chỉ bạn thấy dòng này, model không nhận. Chạy `/fnkit-prismantis` (`/agentkit:fnkit-prismantis` khi dùng plugin) để cài hoặc tắt gợi ý. Bước cài làm theo README của prismantis nên luôn lấy bản mới nhất: `claude plugin marketplace add NahumLitvin/prismantis`, `claude plugin install prismantis@prismantis`, rồi `/reload` và `/prismantis setup`. AgentKit không ghim version và không bảo trì prismantis. Cần Claude Code 2.1.287 trở lên; tùy chọn `diagramHints` mặc định thêm khoảng 630 token vào mỗi prompt. Trạng thái nằm ở `~/.agentkit/state.json` theo user: `installed` (đã cài) và `remind` (còn nhắc). Xóa file này hoặc chạy `node .agentkit/hooks/adapter.cjs claude flag prismantis remind-on` để nhận lại gợi ý. Codex không hiện gợi ý.
 
-Eval định tuyến: `npm run eval:routing -- --skill kit-plan,kit-fix --max-cost-usd 3`. Mỗi skill có 2 prompt nên kích hoạt và 2 prompt gần giống không nên kích hoạt (`kit/trigger-cases.json`). Eval gọi model thật nên tốn phí (khoảng $0.1–0.3 mỗi case).
+Eval định tuyến: `npm run eval:routing -- --skill fnkit-plan,fnkit-fix --max-cost-usd 3`. Mỗi skill có 2 prompt nên kích hoạt và 2 prompt gần giống không nên kích hoạt (`kit/trigger-cases.json`). Eval gọi model thật nên tốn phí (khoảng $0.1–0.3 mỗi case).
 

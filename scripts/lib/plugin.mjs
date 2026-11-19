@@ -24,7 +24,7 @@ const commonPacks=new Set(['ai-media','documents']);
 export function pluginInstructions() {
   const text=fs.readFileSync(path.join(ROOT,'kit/project.md'),'utf8');
   const out=text
-    .replace(/\(Codex `\$kit-plan`, Claude `\/kit-plan` or the installed aliases\)/,'(`/agentkit:kit-plan`, or aliases such as `/agentkit:plan-fast` and `/agentkit:fix-ci`)')
+    .replace(/\(Codex `\$fnkit-plan`, Claude `\/fnkit-plan` or the installed aliases\)/,'(`/agentkit:fnkit-plan`, or aliases such as `/agentkit:plan-fast` and `/agentkit:fix-ci`)')
     .replace('Workflow details are in `.agentkit/workflows/`.','Workflow details are in `{{PLUGIN_ROOT}}/workflows/`.');
   if(out===text||!out.includes('{{PLUGIN_ROOT}}'))throw new Error('kit/project.md no longer matches the plugin instruction rewrite');
   return out;
@@ -57,7 +57,7 @@ function evalCases(skills,trigger) {
 }
 // A CLI install puts kit files in <project>/.agentkit/; the core plugin ships them at its own root.
 // Claude substitutes ${CLAUDE_PLUGIN_ROOT} in skill Markdown, so rewrite those paths for the plugin copy.
-// A quoted adapter path (kit-prismantis runs the flag command) points at the plugin's own hook adapter.
+// A quoted adapter path (fnkit-prismantis runs the flag command) points at the plugin's own hook adapter.
 const pluginPaths=data=>Buffer.from(data.toString().replace(/`\.agentkit\/(templates|workflows)\//g,'`${CLAUDE_PLUGIN_ROOT}/$1/').replaceAll('".agentkit/hooks/adapter.cjs"','"${CLAUDE_PLUGIN_ROOT}/hooks/adapter.cjs"'));
 export function renderPlugins() {
   const out=new Map(),add=(rel,data)=>out.set(rel,Buffer.isBuffer(data)?data:Buffer.from(data));

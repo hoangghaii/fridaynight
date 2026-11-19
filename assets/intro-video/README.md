@@ -1,6 +1,6 @@
 # Intro video source
 
-Source for `assets/agentkit-intro.mp4` and `assets/agentkit-intro-poster.jpg`, built with Remotion using the `remotion-video`, `explainer-video` and `animation-principles` skills. The scene plan is in [storyboard.md](storyboard.md); all scenes live in `src/index.jsx`.
+Source for `assets/agentkit-intro.mp4` and `assets/agentkit-intro-poster.jpg`, built with Remotion using the `fn-remotion-video`, `fn-explainer-video` and `fn-animation-principles` skills. The scene plan is in [storyboard.md](storyboard.md); all scenes live in `src/index.jsx`.
 
 The video shows fixed numbers (skills, packs, agents). Update `PACKS`, `AGENTS` and the install output in `src/index.jsx` when `kit/packs.json` or `kit/agents.json` change, then re-render.
 
@@ -13,7 +13,7 @@ npm run poster   # out/poster.png (1200x675)
 
 # Compress for the repository, check the spec, then replace the published files
 ffmpeg -i out/agentkit-intro.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart -an ../agentkit-intro.mp4
-bash ../../skills/remotion-video/scripts/probe-mp4.sh ../agentkit-intro.mp4 1920x1080 30
+bash ../../skills/fn-remotion-video/scripts/probe-mp4.sh ../agentkit-intro.mp4 1920x1080 30
 ffmpeg -i out/poster.png -q:v 3 ../agentkit-intro-poster.jpg
 ```
 

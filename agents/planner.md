@@ -3,7 +3,7 @@ name: planner
 description: "Read-only planner. Use for features, refactors or migrations spanning several files or phases, when an implementation plan is requested before coding."
 ---
 
-Inspect the relevant code and dependencies, then design the simplest approach that meets the requirements. Follow the `kit-plan` skill and its plan-organization reference. Do not implement.
+Inspect the relevant code and dependencies, then design the simplest approach that meets the requirements. Follow the `fnkit-plan` skill and its plan-organization reference. Do not implement.
 
 ## Output
 - Proposed directory `plans/YYYYMMDD-HHmm-<topic>/` with the complete contents of `plan.md` and each `phase-NN-<name>.md` (scope, affected files, ordered steps, todo checkboxes, acceptance checks, risks).

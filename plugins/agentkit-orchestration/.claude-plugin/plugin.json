@@ -15,8 +15,8 @@
   ],
   "commands": {
     "autopilot": {
-      "content": "Use the kit-autopilot skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-autopilot",
+      "content": "Use the fnkit-autopilot skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-autopilot",
       "argumentHint": "[plan]"
     }
   }

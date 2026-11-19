@@ -15,13 +15,13 @@
   ],
   "commands": {
     "integrate-polar": {
-      "content": "Use the kit-integrate skill. Mode arguments: --polar.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-integrate --polar",
+      "content": "Use the fnkit-integrate skill. Mode arguments: --polar.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-integrate --polar",
       "argumentHint": "[tasks]"
     },
     "integrate-sepay": {
-      "content": "Use the kit-integrate skill. Mode arguments: --sepay.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-integrate --sepay",
+      "content": "Use the fnkit-integrate skill. Mode arguments: --sepay.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-integrate --sepay",
       "argumentHint": "[tasks]"
     }
   }

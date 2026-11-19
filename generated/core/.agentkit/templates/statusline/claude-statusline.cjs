@@ -123,7 +123,7 @@ function sessionCwd(file) {
 }
 
 // Codex usage from local session logs: limits from the newest log of any project; tokens and
-// context from the newest session that ran inside the current project (e.g. a kit-autopilot handoff).
+// context from the newest session that ran inside the current project (e.g. a fnkit-autopilot handoff).
 function codexUsage(projectDir) {
     try {
         const home = env.CODEX_HOME || path.join(os.homedir(), '.codex');

@@ -15,53 +15,53 @@
   ],
   "commands": {
     "content-cro": {
-      "content": "Use the kit-content skill. Mode arguments: --cro.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-content --cro",
+      "content": "Use the fnkit-content skill. Mode arguments: --cro.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-content --cro",
       "argumentHint": "[issues]"
     },
     "content-enhance": {
-      "content": "Use the kit-content skill. Mode arguments: --enhance.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-content --enhance",
+      "content": "Use the fnkit-content skill. Mode arguments: --enhance.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-content --enhance",
       "argumentHint": "[issues]"
     },
     "content-fast": {
-      "content": "Use the kit-content skill. Mode arguments: --fast.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-content --fast",
+      "content": "Use the fnkit-content skill. Mode arguments: --fast.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-content --fast",
       "argumentHint": "[user-request]"
     },
     "content-good": {
-      "content": "Use the kit-content skill. Mode arguments: --good.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-content --good",
+      "content": "Use the fnkit-content skill. Mode arguments: --good.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-content --good",
       "argumentHint": "[user-request]"
     },
     "design-3d": {
-      "content": "Use the kit-design skill. Mode arguments: --3d.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-design --3d",
+      "content": "Use the fnkit-design skill. Mode arguments: --3d.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-design --3d",
       "argumentHint": "[tasks]"
     },
     "design-describe": {
-      "content": "Use the kit-design skill. Mode arguments: --describe.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-design --describe",
+      "content": "Use the fnkit-design skill. Mode arguments: --describe.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-design --describe",
       "argumentHint": "[screenshot]"
     },
     "design-fast": {
-      "content": "Use the kit-design skill. Mode arguments: --fast.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-design --fast",
+      "content": "Use the fnkit-design skill. Mode arguments: --fast.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-design --fast",
       "argumentHint": "[tasks]"
     },
     "design-good": {
-      "content": "Use the kit-design skill. Mode arguments: --good.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-design --good",
+      "content": "Use the fnkit-design skill. Mode arguments: --good.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-design --good",
       "argumentHint": "[tasks]"
     },
     "design-screenshot": {
-      "content": "Use the kit-design skill. Mode arguments: --screenshot.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-design --screenshot",
+      "content": "Use the fnkit-design skill. Mode arguments: --screenshot.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-design --screenshot",
       "argumentHint": "[screenshot]"
     },
     "design-video": {
-      "content": "Use the kit-design skill. Mode arguments: --video.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-design --video",
+      "content": "Use the fnkit-design skill. Mode arguments: --video.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-design --video",
       "argumentHint": "[video]"
     }
   }

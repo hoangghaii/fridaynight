@@ -61,7 +61,7 @@ function prismantisHint(payload) {
     if (prismantisInstalled()) { writePrismantis({installed: true}); return null; }
     if (!remind) return null;
   } catch { return null; }
-  const command = pluginRoot ? '/agentkit:kit-prismantis' : '/kit-prismantis';
+  const command = pluginRoot ? '/agentkit:fnkit-prismantis' : '/fnkit-prismantis';
   return `Tip: prismantis renders Claude's replies in color (tables, diagrams, themes). Run ${command} to install it or turn off this tip.`;
 }
 function flag(args) {

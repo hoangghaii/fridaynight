@@ -34,14 +34,14 @@ test('every selected skill and all roles render into both native formats',()=>{
   }
 });
 test('technical notification guidance survives cleanup',()=>{
-  for(const name of ['mobile-development','payment-integration','mcp-builder']) {
+  for(const name of ['fn-mobile-development','fn-payment-integration','fn-mcp-builder']) {
     const source=fs.readFileSync(path.join(ROOT,`skills/${name}/SKILL.md`),'utf8');
     // Each domain must remain installed and retain meaningful capability guidance.
     assert.ok(source.length>300,name);
   }
-  const mobile=fs.readFileSync(path.join(ROOT,'skills/mobile-development/references/mobile-best-practices.md'),'utf8');
+  const mobile=fs.readFileSync(path.join(ROOT,'skills/fn-mobile-development/references/mobile-best-practices.md'),'utf8');
   assert.match(mobile,/notification/i);
-  const payment=fs.readFileSync(path.join(ROOT,'skills/payment-integration/references/polar/benefits.md'),'utf8');
+  const payment=fs.readFileSync(path.join(ROOT,'skills/fn-payment-integration/references/polar/benefits.md'),'utf8');
   assert.match(payment,/webhook|notification/i);
 });
 test('cleanup classifier rejects excluded identifiers and preserves technical language',async()=>{
@@ -53,7 +53,7 @@ test('public aliases preserve distinct task modes in installed commands',()=>{
   const {files}=render(['core']);
   const mode=alias=>files.get(`.claude/commands/${alias}.md`).data.toString().match(/Mode arguments: ([^\n]+)/)[1];
   assert.equal(mode('brainstorm'),'--brainstorm.');
-  // Bare /plan and /debug are Claude Code built-ins; the kit-plan and kit-debug skills are invoked directly.
+  // Bare /plan and /debug are Claude Code built-ins; the fnkit-plan and fnkit-debug skills are invoked directly.
   assert.equal(files.has('.claude/commands/plan.md'),false);
   assert.equal(files.has('.claude/commands/debug.md'),false);
   assert.equal(mode('plan/fast'),'--fast.');
@@ -76,11 +76,11 @@ test('legacy command input hints are installed as valid string metadata',()=>{
 });
 test('metadata.hosts limits a skill to the listed hosts',()=>{
   const {files}=render(['orchestration'],['codex','claude']);
-  assert.ok(files.has('.claude/skills/kit-autopilot/SKILL.md'));
-  assert.ok(![...files.keys()].some(rel=>rel.startsWith('.agents/skills/kit-autopilot/')));
+  assert.ok(files.has('.claude/skills/fnkit-autopilot/SKILL.md'));
+  assert.ok(![...files.keys()].some(rel=>rel.startsWith('.agents/skills/fnkit-autopilot/')));
   const core=render(['core'],['codex','claude']).files;
-  assert.ok(core.has('.claude/skills/kit-prismantis/SKILL.md'));
-  assert.ok(![...core.keys()].some(rel=>rel.startsWith('.agents/skills/kit-prismantis/')));
+  assert.ok(core.has('.claude/skills/fnkit-prismantis/SKILL.md'));
+  assert.ok(![...core.keys()].some(rel=>rel.startsWith('.agents/skills/fnkit-prismantis/')));
   // Unscoped skills still install for both hosts.
-  assert.ok(files.has('.agents/skills/kit-plan/SKILL.md')&&files.has('.claude/skills/kit-plan/SKILL.md'));
+  assert.ok(files.has('.agents/skills/fnkit-plan/SKILL.md')&&files.has('.claude/skills/fnkit-plan/SKILL.md'));
 });

@@ -91,11 +91,11 @@ test('session start hints prismantis on Claude startup until installed or declin
   const call=(payload,host='claude')=>spawnSync(process.execPath,[adapter,host,'session'],{input:JSON.stringify(payload),encoding:'utf8',env});
   const flag=(...args)=>spawnSync(process.execPath,[adapter,'claude','flag',...args],{encoding:'utf8',env});
   const hint=r=>{assert.equal(r.status,0,r.stderr);return r.stdout?JSON.parse(r.stdout).systemMessage:undefined;};
-  assert.match(hint(call({source:'startup'})),/prismantis.*\/kit-prismantis/);
+  assert.match(hint(call({source:'startup'})),/prismantis.*\/fnkit-prismantis/);
   for(const source of ['resume','clear','compact',undefined])assert.equal(hint(call({source})),undefined,String(source));
   assert.equal(hint(call({source:'startup'},'codex')),undefined);
   const plugin=spawnSync(process.execPath,[adapter,'claude','session'],{input:'{"source":"startup"}',encoding:'utf8',env:{...env,CLAUDE_PLUGIN_ROOT:ROOT,CLAUDE_PROJECT_DIR:home}});
-  assert.match(hint(plugin),/\/agentkit:kit-prismantis/);
+  assert.match(hint(plugin),/\/agentkit:fnkit-prismantis/);
   // A corrupt state file still yields the default (remind) without failing the session.
   write(stateFile,'{broken');assert.match(hint(call({source:'startup'})),/prismantis/);
   write(stateFile,JSON.stringify({other:1}));
@@ -119,5 +119,5 @@ test('session start combines the plan context and the prismantis hint in one JSO
   const r=spawnSync(process.execPath,[path.join(p,'.agentkit/hooks/adapter.cjs'),'claude','session'],{input:'{"source":"startup"}',encoding:'utf8',env});
   const out=JSON.parse(r.stdout);
   assert.match(out.hookSpecificOutput.additionalContext,/20261105-1000-auth/);
-  assert.match(out.systemMessage,/\/kit-prismantis/);
+  assert.match(out.systemMessage,/\/fnkit-prismantis/);
 });

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Live routing eval: does each skill load for its positive prompts and stay out of near-miss prompts?
 // Wraps `claude plugin eval` (real model calls on your account) and summarizes per skill.
-// Usage: node scripts/eval-routing.mjs [--plugin agentkit] [--skill kit-plan,kit-fix] [--runs 1]
+// Usage: node scripts/eval-routing.mjs [--plugin agentkit] [--skill fnkit-plan,fnkit-fix] [--runs 1]
 //        [--max-cost-usd 5] [--model <id>] [--concurrency 4]
 import fs from 'node:fs';
 import path from 'node:path';

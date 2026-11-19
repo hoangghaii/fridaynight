@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fn-sequential-thinking-negative-1
+context:
+  scaffold_script: fixture.sh

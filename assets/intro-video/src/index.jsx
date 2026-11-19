@@ -211,10 +211,10 @@ const S3Install = () => {
 };
 
 const STEPS = [
-  {cmd: '/kit-plan thêm bộ lọc trạng thái cho trang đơn hàng', out: '● Đã viết plans/…-order-filter/plan.md + 3 phase', name: 'Plan', desc: 'Plan + phase, có tiêu chí chấp nhận'},
-  {cmd: '/kit-implement', out: '● Phase 1/3 xong · tick todo sau khi kiểm chứng', name: 'Implement', desc: 'Code theo từng phase của plan'},
-  {cmd: '/kit-test', out: '● test ✓  type-check ✓  build ✓', name: 'Test', desc: 'Chạy lệnh thật, đọc output thật'},
-  {cmd: '/kit-review', out: '● 0 lỗi nghiêm trọng · sẵn sàng bàn giao', name: 'Review', desc: 'Tìm lỗi trước khi bàn giao'},
+  {cmd: '/fnkit-plan thêm bộ lọc trạng thái cho trang đơn hàng', out: '● Đã viết plans/…-order-filter/plan.md + 3 phase', name: 'Plan', desc: 'Plan + phase, có tiêu chí chấp nhận'},
+  {cmd: '/fnkit-implement', out: '● Phase 1/3 xong · tick todo sau khi kiểm chứng', name: 'Implement', desc: 'Code theo từng phase của plan'},
+  {cmd: '/fnkit-test', out: '● test ✓  type-check ✓  build ✓', name: 'Test', desc: 'Chạy lệnh thật, đọc output thật'},
+  {cmd: '/fnkit-review', out: '● 0 lỗi nghiêm trọng · sẵn sàng bàn giao', name: 'Review', desc: 'Tìm lỗi trước khi bàn giao'},
 ];
 const STEP_START = 30, STEP_LEN = 125;
 const S4Workflow = () => {

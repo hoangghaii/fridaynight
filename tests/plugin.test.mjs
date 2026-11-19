@@ -31,27 +31,27 @@ test('every pack skill and role is in its plugin, with read-only tools preserved
   assert.ok(files.has('plugins/agentkit-ai-media/skills/common/api_key_helper.py'));
   assert.ok(files.has('plugins/agentkit-documents/skills/common/render_office.py'));
   assert.equal(files.has('plugins/agentkit-web/skills/common/api_key_helper.py'),false);
-  assert.ok(files.has('plugins/agentkit-motion/skills/remotion-video/scripts/probe-mp4.sh'));
-  assert.ok(files.has('plugins/agentkit-motion/skills/manim/scripts/contact-sheet.sh'));
+  assert.ok(files.has('plugins/agentkit-motion/skills/fn-remotion-video/scripts/probe-mp4.sh'));
+  assert.ok(files.has('plugins/agentkit-motion/skills/fn-manim/scripts/contact-sheet.sh'));
 });
 test('core plugin hooks use the plugin root and instructions are rewritten for plugin names',()=>{
   const hooks=JSON.parse(text('plugins/agentkit/hooks/hooks.json')).hooks;
   for(const event of ['SessionStart','PreToolUse','PostToolUse'])assert.match(hooks[event][0].hooks[0].command,/^node "\$\{CLAUDE_PLUGIN_ROOT\}\/hooks\/adapter\.cjs" claude (session|pre|post)$/);
   const instructions=text('plugins/agentkit/instructions.md');
-  assert.match(instructions,/\/agentkit:kit-plan/);assert.match(instructions,/\{\{PLUGIN_ROOT\}\}\/workflows\//);
+  assert.match(instructions,/\/agentkit:fnkit-plan/);assert.match(instructions,/\{\{PLUGIN_ROOT\}\}\/workflows\//);
   assert.doesNotMatch(instructions,/\.agentkit\/workflows/);
 });
 test('plugin skills point at shipped plugin files, not CLI install paths',()=>{
   for(const [rel,data] of files)if(rel.startsWith('plugins/')&&rel.endsWith('.md'))assert.doesNotMatch(data.toString(),/`\.agentkit\/(templates|workflows)\//,rel);
-  const prismantis=text('plugins/agentkit/skills/kit-prismantis/SKILL.md');
+  const prismantis=text('plugins/agentkit/skills/fnkit-prismantis/SKILL.md');
   assert.match(prismantis,/"\$\{CLAUDE_PLUGIN_ROOT\}\/hooks\/adapter\.cjs" claude flag prismantis/);
   assert.doesNotMatch(prismantis,/\.agentkit\/hooks/);
   assert.ok(files.has('plugins/agentkit/hooks/adapter.cjs'));
-  const mcp=text('plugins/agentkit/skills/kit-mcp/SKILL.md');
+  const mcp=text('plugins/agentkit/skills/fnkit-mcp/SKILL.md');
   assert.match(mcp,/`\$\{CLAUDE_PLUGIN_ROOT\}\/templates\/`/);
   assert.ok(files.has('plugins/agentkit/templates/claude-mcp.json.example'));
   // The CLI install keeps the project-relative path, where render() places the templates.
-  assert.match(fs.readFileSync(path.join(ROOT,'skills/kit-mcp/SKILL.md'),'utf8'),/`\.agentkit\/templates\/`/);
+  assert.match(fs.readFileSync(path.join(ROOT,'skills/fnkit-mcp/SKILL.md'),'utf8'),/`\.agentkit\/templates\/`/);
 });
 test('core plugin ships shared Git templates with their directory preserved',()=>{
   for(const name of ['pull_request_template.md','gitmessage']) {

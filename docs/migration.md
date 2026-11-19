@@ -2,7 +2,7 @@
 
 The source is now AgentKit Engineer. The package and archive are named `agentkit-engineer`. Canonical skills live in `skills/`; generated installations use `.agents/skills/` for Codex and `.claude/skills/` for Claude. Existing document directories were moved intact into discoverable top-level skills.
 
-All 53 legacy aliases map to shared `kit-*` workflows in `kit/commands.json`. Mode variants are arguments. `skill-creator` became `kit-skill-authoring`; the skill template moved to `templates/skill/`. MCP discovery uses the host, and Gemini CLI is optional. Models are inherited from the active session.
+All 53 legacy aliases map to shared `kit-*` workflows in `kit/commands.json`. Mode variants are arguments. `skill-creator` became `fnkit-skill-authoring`; the skill template moved to `templates/skill/`. MCP discovery uses the host, and Gemini CLI is optional. Models are inherited from the active session.
 
 Existing technical application, UI, mobile, database and payment notifications remain in scope. Removed community integrations and obsolete logs/archives are not carried into the new build. OpenCode remains cleaned legacy source outside the supported matrix.
 

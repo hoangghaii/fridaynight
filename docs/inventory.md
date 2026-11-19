@@ -4,40 +4,40 @@ Baseline: 34 skill entrypoints, 16 roles, 53 commands and 4 workflows. The templ
 
 | Old skill | New location | Decision | Reason |
 | --- | --- | --- | --- |
-| .claude/skills/aesthetic/SKILL.md | skills/aesthetic | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/ai-multimodal/SKILL.md | skills/ai-multimodal | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/backend-development/SKILL.md | skills/backend-development | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/better-auth/SKILL.md | skills/better-auth | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/chrome-devtools/SKILL.md | skills/chrome-devtools | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/claude-code/skill.md | skills/claude-code | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/aesthetic/SKILL.md | skills/fn-aesthetic | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/ai-multimodal/SKILL.md | skills/fn-ai-multimodal | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/backend-development/SKILL.md | skills/fn-backend-development | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/better-auth/SKILL.md | skills/fn-better-auth | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/chrome-devtools/SKILL.md | skills/fn-chrome-devtools | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/claude-code/skill.md | skills/fn-claude-code | revise | Shared portable skill; preserve bundled resources |
 | .claude/skills/code-review/SKILL.md | skills/code-review | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/databases/SKILL.md | skills/databases | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/databases/SKILL.md | skills/fn-databases | revise | Shared portable skill; preserve bundled resources |
 | .claude/skills/debugging/SKILL.md | skills/debugging | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/devops/SKILL.md | skills/devops | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/docs-seeker/SKILL.md | skills/docs-seeker | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/document-skills/docx/SKILL.md | skills/docx | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/document-skills/pdf/SKILL.md | skills/pdf | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/document-skills/pptx/SKILL.md | skills/pptx | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/document-skills/xlsx/SKILL.md | skills/xlsx | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/frontend-design/SKILL.md | skills/frontend-design | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/frontend-development/SKILL.md | skills/frontend-development | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/google-adk-python/SKILL.md | skills/google-adk-python | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/mcp-builder/SKILL.md | skills/mcp-builder | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/devops/SKILL.md | skills/fn-devops | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/docs-seeker/SKILL.md | skills/fn-docs-seeker | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/document-skills/docx/SKILL.md | skills/fn-docx | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/document-skills/pdf/SKILL.md | skills/fn-pdf | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/document-skills/pptx/SKILL.md | skills/fn-pptx | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/document-skills/xlsx/SKILL.md | skills/fn-xlsx | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/frontend-design/SKILL.md | skills/fn-frontend-design | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/frontend-development/SKILL.md | skills/fn-frontend-development | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/google-adk-python/SKILL.md | skills/fn-google-adk-python | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/mcp-builder/SKILL.md | skills/fn-mcp-builder | revise | Shared portable skill; preserve bundled resources |
 | .claude/skills/mcp-management/SKILL.md | skills/mcp-management | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/media-processing/SKILL.md | skills/media-processing | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/mobile-development/SKILL.md | skills/mobile-development | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/payment-integration/SKILL.md | skills/payment-integration | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/media-processing/SKILL.md | skills/fn-media-processing | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/mobile-development/SKILL.md | skills/fn-mobile-development | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/payment-integration/SKILL.md | skills/fn-payment-integration | revise | Shared portable skill; preserve bundled resources |
 | .claude/skills/planning/SKILL.md | skills/planning | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/problem-solving/SKILL.md | skills/problem-solving | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/repomix/SKILL.md | skills/repomix | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/research/SKILL.md | skills/research | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/sequential-thinking/SKILL.md | skills/sequential-thinking | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/shopify/SKILL.md | skills/shopify | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/skill-creator/SKILL.md | skills/kit-skill-authoring | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/problem-solving/SKILL.md | skills/fn-problem-solving | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/repomix/SKILL.md | skills/fn-repomix | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/research/SKILL.md | skills/fn-research | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/sequential-thinking/SKILL.md | skills/fn-sequential-thinking | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/shopify/SKILL.md | skills/fn-shopify | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/skill-creator/SKILL.md | skills/fnkit-skill-authoring | revise | Shared portable skill; preserve bundled resources |
 | .claude/skills/template-skill/SKILL.md | templates/skill | move | Template is not activatable |
-| .claude/skills/threejs/SKILL.md | skills/threejs | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/ui-styling/SKILL.md | skills/ui-styling | revise | Shared portable skill; preserve bundled resources |
-| .claude/skills/web-frameworks/SKILL.md | skills/web-frameworks | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/threejs/SKILL.md | skills/fn-threejs | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/ui-styling/SKILL.md | skills/fn-ui-styling | revise | Shared portable skill; preserve bundled resources |
+| .claude/skills/web-frameworks/SKILL.md | skills/fn-web-frameworks | revise | Shared portable skill; preserve bundled resources |
 
 | Agent | Pack | File access | Decision |
 | --- | --- | --- | --- |

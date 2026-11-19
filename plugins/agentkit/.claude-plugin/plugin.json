@@ -12,191 +12,191 @@
   ],
   "commands": {
     "ask": {
-      "content": "Use the research skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit research",
+      "content": "Use the fn-research skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fn-research",
       "argumentHint": "[technical-question]"
     },
     "bootstrap-auto-fast": {
-      "content": "Use the kit-implement skill. Mode arguments: --bootstrap --auto --fast.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-implement --bootstrap --auto --fast",
+      "content": "Use the fnkit-implement skill. Mode arguments: --bootstrap --auto --fast.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-implement --bootstrap --auto --fast",
       "argumentHint": "[user-requirements]"
     },
     "bootstrap-auto": {
-      "content": "Use the kit-implement skill. Mode arguments: --bootstrap --auto.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-implement --bootstrap --auto",
+      "content": "Use the fnkit-implement skill. Mode arguments: --bootstrap --auto.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-implement --bootstrap --auto",
       "argumentHint": "[user-requirements]"
     },
     "bootstrap": {
-      "content": "Use the kit-implement skill. Mode arguments: --bootstrap.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-implement --bootstrap",
+      "content": "Use the fnkit-implement skill. Mode arguments: --bootstrap.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-implement --bootstrap",
       "argumentHint": "[user-requirements]"
     },
     "brainstorm": {
-      "content": "Use the kit-plan skill. Mode arguments: --brainstorm.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-plan --brainstorm",
+      "content": "Use the fnkit-plan skill. Mode arguments: --brainstorm.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-plan --brainstorm",
       "argumentHint": "[question]"
     },
     "code": {
-      "content": "Use the kit-implement skill. Mode arguments: --from-plan.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-implement --from-plan",
+      "content": "Use the fnkit-implement skill. Mode arguments: --from-plan.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-implement --from-plan",
       "argumentHint": "[plan]"
     },
     "cook-auto-fast": {
-      "content": "Use the kit-implement skill. Mode arguments: --auto --fast.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-implement --auto --fast",
+      "content": "Use the fnkit-implement skill. Mode arguments: --auto --fast.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-implement --auto --fast",
       "argumentHint": "[tasks-or-prompt]"
     },
     "cook-auto": {
-      "content": "Use the kit-implement skill. Mode arguments: --auto.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-implement --auto",
+      "content": "Use the fnkit-implement skill. Mode arguments: --auto.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-implement --auto",
       "argumentHint": "[tasks]"
     },
     "cook": {
-      "content": "Use the kit-implement skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-implement",
+      "content": "Use the fnkit-implement skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-implement",
       "argumentHint": "[tasks]"
     },
     "docs-init": {
-      "content": "Use the kit-docs skill. Mode arguments: --init.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-docs --init"
+      "content": "Use the fnkit-docs skill. Mode arguments: --init.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-docs --init"
     },
     "docs-summarize": {
-      "content": "Use the kit-docs skill. Mode arguments: --summarize.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-docs --summarize",
+      "content": "Use the fnkit-docs skill. Mode arguments: --summarize.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-docs --summarize",
       "argumentHint": "[focused-topics] [should-scan-codebase]"
     },
     "docs-update": {
-      "content": "Use the kit-docs skill. Mode arguments: --update.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-docs --update"
+      "content": "Use the fnkit-docs skill. Mode arguments: --update.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-docs --update"
     },
     "fix-ci": {
-      "content": "Use the kit-fix skill. Mode arguments: --ci.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-fix --ci",
+      "content": "Use the fnkit-fix skill. Mode arguments: --ci.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-fix --ci",
       "argumentHint": "[github-actions-url]"
     },
     "fix-fast": {
-      "content": "Use the kit-fix skill. Mode arguments: --fast.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-fix --fast",
+      "content": "Use the fnkit-fix skill. Mode arguments: --fast.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-fix --fast",
       "argumentHint": "[issues]"
     },
     "fix-hard": {
-      "content": "Use the kit-fix skill. Mode arguments: --hard.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-fix --hard",
+      "content": "Use the fnkit-fix skill. Mode arguments: --hard.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-fix --hard",
       "argumentHint": "[issues]"
     },
     "fix-logs": {
-      "content": "Use the kit-fix skill. Mode arguments: --logs.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-fix --logs",
+      "content": "Use the fnkit-fix skill. Mode arguments: --logs.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-fix --logs",
       "argumentHint": "[issue]"
     },
     "fix-test": {
-      "content": "Use the kit-fix skill. Mode arguments: --test.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-fix --test",
+      "content": "Use the fnkit-fix skill. Mode arguments: --test.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-fix --test",
       "argumentHint": "[issues]"
     },
     "fix-types": {
-      "content": "Use the kit-fix skill. Mode arguments: --types.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-fix --types"
+      "content": "Use the fnkit-fix skill. Mode arguments: --types.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-fix --types"
     },
     "fix-ui": {
-      "content": "Use the kit-fix skill. Mode arguments: --ui.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-fix --ui",
+      "content": "Use the fnkit-fix skill. Mode arguments: --ui.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-fix --ui",
       "argumentHint": "[issue]"
     },
     "fix": {
-      "content": "Use the kit-fix skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-fix",
+      "content": "Use the fnkit-fix skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-fix",
       "argumentHint": "[issues]"
     },
     "git-cm": {
-      "content": "Use the kit-git skill. Mode arguments: --cm.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-git --cm"
+      "content": "Use the fnkit-git skill. Mode arguments: --cm.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-git --cm"
     },
     "git-cp": {
-      "content": "Use the kit-git skill. Mode arguments: --cp.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-git --cp"
+      "content": "Use the fnkit-git skill. Mode arguments: --cp.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-git --cp"
     },
     "git-pr": {
-      "content": "Use the kit-git skill. Mode arguments: --pr.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-git --pr",
+      "content": "Use the fnkit-git skill. Mode arguments: --pr.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-git --pr",
       "argumentHint": "[branch] [from-branch]"
     },
     "journal": {
-      "content": "Use the kit-status skill. Mode arguments: --journal.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-status --journal"
+      "content": "Use the fnkit-status skill. Mode arguments: --journal.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-status --journal"
     },
     "plan-ci": {
-      "content": "Use the kit-plan skill. Mode arguments: --ci.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-plan --ci",
+      "content": "Use the fnkit-plan skill. Mode arguments: --ci.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-plan --ci",
       "argumentHint": "[github-actions-url]"
     },
     "plan-cro": {
-      "content": "Use the kit-plan skill. Mode arguments: --cro.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-plan --cro",
+      "content": "Use the fnkit-plan skill. Mode arguments: --cro.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-plan --cro",
       "argumentHint": "[issues]"
     },
     "plan-fast": {
-      "content": "Use the kit-plan skill. Mode arguments: --fast.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-plan --fast",
+      "content": "Use the fnkit-plan skill. Mode arguments: --fast.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-plan --fast",
       "argumentHint": "[task]"
     },
     "plan-hard": {
-      "content": "Use the kit-plan skill. Mode arguments: --hard.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-plan --hard",
+      "content": "Use the fnkit-plan skill. Mode arguments: --hard.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-plan --hard",
       "argumentHint": "[task]"
     },
     "plan-two": {
-      "content": "Use the kit-plan skill. Mode arguments: --two.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-plan --two",
+      "content": "Use the fnkit-plan skill. Mode arguments: --two.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-plan --two",
       "argumentHint": "[task]"
     },
     "review-codebase": {
-      "content": "Use the kit-review skill. Mode arguments: --codebase.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-review --codebase",
+      "content": "Use the fnkit-review skill. Mode arguments: --codebase.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-review --codebase",
       "argumentHint": "[tasks-or-prompt]"
     },
     "scout-ext": {
-      "content": "Use the kit-scout skill. Mode arguments: --ext.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-scout --ext",
+      "content": "Use the fnkit-scout skill. Mode arguments: --ext.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-scout --ext",
       "argumentHint": "[user-prompt] [scale]"
     },
     "scout": {
-      "content": "Use the kit-scout skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-scout",
+      "content": "Use the fnkit-scout skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-scout",
       "argumentHint": "[user-prompt] [scale]"
     },
     "skill-add": {
-      "content": "Use the kit-skill-authoring skill. Mode arguments: --add.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-skill-authoring --add",
+      "content": "Use the fnkit-skill-authoring skill. Mode arguments: --add.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-skill-authoring --add",
       "argumentHint": "[skill-name] [reference-or-script-prompt]"
     },
     "skill-create": {
-      "content": "Use the kit-skill-authoring skill. Mode arguments: --create.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-skill-authoring --create",
+      "content": "Use the fnkit-skill-authoring skill. Mode arguments: --create.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-skill-authoring --create",
       "argumentHint": "[prompt-or-llms-or-github-url]"
     },
     "skill-fix-logs": {
-      "content": "Use the kit-skill-authoring skill. Mode arguments: --fix-logs.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-skill-authoring --fix-logs",
+      "content": "Use the fnkit-skill-authoring skill. Mode arguments: --fix-logs.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-skill-authoring --fix-logs",
       "argumentHint": "[prompt-or-path-to-skill]"
     },
     "skill-optimize": {
-      "content": "Use the kit-skill-authoring skill. Mode arguments: --optimize.\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-skill-authoring --optimize",
+      "content": "Use the fnkit-skill-authoring skill. Mode arguments: --optimize.\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-skill-authoring --optimize",
       "argumentHint": "[skill-name] [prompt]"
     },
     "test": {
-      "content": "Use the kit-test skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-test"
+      "content": "Use the fnkit-test skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-test"
     },
     "use-mcp": {
-      "content": "Use the kit-mcp skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-mcp",
+      "content": "Use the fnkit-mcp skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-mcp",
       "argumentHint": "[task]"
     },
     "watzup": {
-      "content": "Use the kit-status skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
-      "description": "AgentKit kit-status"
+      "content": "Use the fnkit-status skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
+      "description": "AgentKit fnkit-status"
     }
   }
 }

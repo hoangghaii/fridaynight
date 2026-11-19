@@ -4,55 +4,55 @@ Generated from [kit/commands.json](../kit/commands.json). Mode arguments preserv
 
 | Claude alias | Shared skill | Mode arguments | Input hint | Pack |
 | --- | --- | --- | --- | --- |
-| /ask | $research | default | [technical-question] | core |
-| /autopilot | $kit-autopilot | default | [plan] | orchestration |
-| /bootstrap:auto:fast | $kit-implement | --bootstrap --auto --fast | [user-requirements] | core |
-| /bootstrap:auto | $kit-implement | --bootstrap --auto | [user-requirements] | core |
-| /bootstrap | $kit-implement | --bootstrap | [user-requirements] | core |
-| /brainstorm | $kit-plan | --brainstorm | [question] | core |
-| /code | $kit-implement | --from-plan | [plan] | core |
-| /content:cro | $kit-content | --cro | [issues] | web |
-| /content:enhance | $kit-content | --enhance | [issues] | web |
-| /content:fast | $kit-content | --fast | [user-request] | web |
-| /content:good | $kit-content | --good | [user-request] | web |
-| /cook:auto:fast | $kit-implement | --auto --fast | [tasks-or-prompt] | core |
-| /cook:auto | $kit-implement | --auto | [tasks] | core |
-| /cook | $kit-implement | default | [tasks] | core |
-| /design:3d | $kit-design | --3d | [tasks] | web |
-| /design:describe | $kit-design | --describe | [screenshot] | web |
-| /design:fast | $kit-design | --fast | [tasks] | web |
-| /design:good | $kit-design | --good | [tasks] | web |
-| /design:screenshot | $kit-design | --screenshot | [screenshot] | web |
-| /design:video | $kit-design | --video | [video] | web |
-| /docs:init | $kit-docs | --init | — | core |
-| /docs:summarize | $kit-docs | --summarize | [focused-topics] [should-scan-codebase] | core |
-| /docs:update | $kit-docs | --update | — | core |
-| /fix:ci | $kit-fix | --ci | [github-actions-url] | core |
-| /fix:fast | $kit-fix | --fast | [issues] | core |
-| /fix:hard | $kit-fix | --hard | [issues] | core |
-| /fix:logs | $kit-fix | --logs | [issue] | core |
-| /fix:test | $kit-fix | --test | [issues] | core |
-| /fix:types | $kit-fix | --types | — | core |
-| /fix:ui | $kit-fix | --ui | [issue] | core |
-| /fix | $kit-fix | default | [issues] | core |
-| /git:cm | $kit-git | --cm | — | core |
-| /git:cp | $kit-git | --cp | — | core |
-| /git:pr | $kit-git | --pr | [branch] [from-branch] | core |
-| /integrate:polar | $kit-integrate | --polar | [tasks] | backend-data |
-| /integrate:sepay | $kit-integrate | --sepay | [tasks] | backend-data |
-| /journal | $kit-status | --journal | — | core |
-| /plan:ci | $kit-plan | --ci | [github-actions-url] | core |
-| /plan:cro | $kit-plan | --cro | [issues] | core |
-| /plan:fast | $kit-plan | --fast | [task] | core |
-| /plan:hard | $kit-plan | --hard | [task] | core |
-| /plan:two | $kit-plan | --two | [task] | core |
-| /review:codebase | $kit-review | --codebase | [tasks-or-prompt] | core |
-| /scout:ext | $kit-scout | --ext | [user-prompt] [scale] | core |
-| /scout | $kit-scout | default | [user-prompt] [scale] | core |
-| /skill:add | $kit-skill-authoring | --add | [skill-name] [reference-or-script-prompt] | core |
-| /skill:create | $kit-skill-authoring | --create | [prompt-or-llms-or-github-url] | core |
-| /skill:fix-logs | $kit-skill-authoring | --fix-logs | [prompt-or-path-to-skill] | core |
-| /skill:optimize | $kit-skill-authoring | --optimize | [skill-name] [prompt] | core |
-| /test | $kit-test | default | — | core |
-| /use-mcp | $kit-mcp | default | [task] | core |
-| /watzup | $kit-status | default | — | core |
+| /ask | $fn-research | default | [technical-question] | core |
+| /autopilot | $fnkit-autopilot | default | [plan] | orchestration |
+| /bootstrap:auto:fast | $fnkit-implement | --bootstrap --auto --fast | [user-requirements] | core |
+| /bootstrap:auto | $fnkit-implement | --bootstrap --auto | [user-requirements] | core |
+| /bootstrap | $fnkit-implement | --bootstrap | [user-requirements] | core |
+| /brainstorm | $fnkit-plan | --brainstorm | [question] | core |
+| /code | $fnkit-implement | --from-plan | [plan] | core |
+| /content:cro | $fnkit-content | --cro | [issues] | web |
+| /content:enhance | $fnkit-content | --enhance | [issues] | web |
+| /content:fast | $fnkit-content | --fast | [user-request] | web |
+| /content:good | $fnkit-content | --good | [user-request] | web |
+| /cook:auto:fast | $fnkit-implement | --auto --fast | [tasks-or-prompt] | core |
+| /cook:auto | $fnkit-implement | --auto | [tasks] | core |
+| /cook | $fnkit-implement | default | [tasks] | core |
+| /design:3d | $fnkit-design | --3d | [tasks] | web |
+| /design:describe | $fnkit-design | --describe | [screenshot] | web |
+| /design:fast | $fnkit-design | --fast | [tasks] | web |
+| /design:good | $fnkit-design | --good | [tasks] | web |
+| /design:screenshot | $fnkit-design | --screenshot | [screenshot] | web |
+| /design:video | $fnkit-design | --video | [video] | web |
+| /docs:init | $fnkit-docs | --init | — | core |
+| /docs:summarize | $fnkit-docs | --summarize | [focused-topics] [should-scan-codebase] | core |
+| /docs:update | $fnkit-docs | --update | — | core |
+| /fix:ci | $fnkit-fix | --ci | [github-actions-url] | core |
+| /fix:fast | $fnkit-fix | --fast | [issues] | core |
+| /fix:hard | $fnkit-fix | --hard | [issues] | core |
+| /fix:logs | $fnkit-fix | --logs | [issue] | core |
+| /fix:test | $fnkit-fix | --test | [issues] | core |
+| /fix:types | $fnkit-fix | --types | — | core |
+| /fix:ui | $fnkit-fix | --ui | [issue] | core |
+| /fix | $fnkit-fix | default | [issues] | core |
+| /git:cm | $fnkit-git | --cm | — | core |
+| /git:cp | $fnkit-git | --cp | — | core |
+| /git:pr | $fnkit-git | --pr | [branch] [from-branch] | core |
+| /integrate:polar | $fnkit-integrate | --polar | [tasks] | backend-data |
+| /integrate:sepay | $fnkit-integrate | --sepay | [tasks] | backend-data |
+| /journal | $fnkit-status | --journal | — | core |
+| /plan:ci | $fnkit-plan | --ci | [github-actions-url] | core |
+| /plan:cro | $fnkit-plan | --cro | [issues] | core |
+| /plan:fast | $fnkit-plan | --fast | [task] | core |
+| /plan:hard | $fnkit-plan | --hard | [task] | core |
+| /plan:two | $fnkit-plan | --two | [task] | core |
+| /review:codebase | $fnkit-review | --codebase | [tasks-or-prompt] | core |
+| /scout:ext | $fnkit-scout | --ext | [user-prompt] [scale] | core |
+| /scout | $fnkit-scout | default | [user-prompt] [scale] | core |
+| /skill:add | $fnkit-skill-authoring | --add | [skill-name] [reference-or-script-prompt] | core |
+| /skill:create | $fnkit-skill-authoring | --create | [prompt-or-llms-or-github-url] | core |
+| /skill:fix-logs | $fnkit-skill-authoring | --fix-logs | [prompt-or-path-to-skill] | core |
+| /skill:optimize | $fnkit-skill-authoring | --optimize | [skill-name] [prompt] | core |
+| /test | $fnkit-test | default | — | core |
+| /use-mcp | $fnkit-mcp | default | [task] | core |
+| /watzup | $fnkit-status | default | — | core |

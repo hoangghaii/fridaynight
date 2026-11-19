@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {parsePhaseTable,countTodos,buildMermaid,loadPlan,renderHtml,ensureGitignore} from '../skills/kit-plan/scripts/render-plan.mjs';
+import {parsePhaseTable,countTodos,buildMermaid,loadPlan,renderHtml,ensureGitignore} from '../skills/fnkit-plan/scripts/render-plan.mjs';
 import {ROOT} from '../scripts/lib/source.mjs';
 
-const SCRIPT=path.join(ROOT,'skills/kit-plan/scripts/render-plan.mjs');
+const SCRIPT=path.join(ROOT,'skills/fnkit-plan/scripts/render-plan.mjs');
 const tmpPlan=files=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit-plan-'));
   for(const [name,text] of Object.entries(files))fs.writeFileSync(path.join(dir,name),text);

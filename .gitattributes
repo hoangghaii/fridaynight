@@ -10,12 +10,12 @@
 *.zip binary
 *.mp4 binary
 # Upstream snapshot hashed with CRLF line endings (kit/upstreams.json); keep its bytes as published.
-**/ui-ux-pro-max/data/google-fonts.csv -text
+**/fn-ui-ux-pro-max/data/google-fonts.csv -text
 # diagram-design upstream examples mix CRLF line endings; keep their published bytes.
-**/diagram-design/assets/example-bar-dark.html -text
-**/diagram-design/assets/example-datalake.html -text
-**/diagram-design/assets/example-datalake-dark.html -text
-**/diagram-design/assets/example-datalake-full.html -text
-**/diagram-design/assets/example-gantt-dark.html -text
-**/diagram-design/assets/example-line-dark.html -text
-**/diagram-design/assets/example-scatter-dark.html -text
+**/fn-diagram-design/assets/example-bar-dark.html -text
+**/fn-diagram-design/assets/example-datalake.html -text
+**/fn-diagram-design/assets/example-datalake-dark.html -text
+**/fn-diagram-design/assets/example-datalake-full.html -text
+**/fn-diagram-design/assets/example-gantt-dark.html -text
+**/fn-diagram-design/assets/example-line-dark.html -text
+**/fn-diagram-design/assets/example-scatter-dark.html -text
