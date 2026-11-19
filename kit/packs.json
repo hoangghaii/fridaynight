@@ -56,7 +56,8 @@
     "docx",
     "pdf",
     "pptx",
-    "xlsx"
+    "xlsx",
+    "diagram-design"
   ],
   "ai-media": [
     "ai-multimodal",

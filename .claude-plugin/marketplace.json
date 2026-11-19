@@ -32,7 +32,7 @@
     {
       "name": "agentkit-documents",
       "source": "./plugins/agentkit-documents",
-      "description": "AgentKit DOCX, PDF, PPTX and XLSX tools.",
+      "description": "AgentKit DOCX, PDF, PPTX and XLSX tools, and editorial HTML/SVG diagrams.",
       "category": "development"
     },
     {
