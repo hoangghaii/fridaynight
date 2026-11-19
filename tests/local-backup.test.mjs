@@ -9,7 +9,7 @@ import {render} from '../scripts/lib/render.mjs';
 import {spawnSync} from 'node:child_process';
 
 test('ignored historical copies never enter active source traversal or rendered installs',t=>{
-  const root=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit-backup-isolation-'));
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight-backup-isolation-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   write(path.join(root,'active.txt'),'active');
   const backup=path.join(root,LOCAL_BACKUP_DIR);
@@ -28,14 +28,14 @@ test('ignored historical copies never enter active source traversal or rendered 
 });
 
 test('optional installed statusline works from nested directories without an external usage tool',t=>{
-  const root=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit-statusline-'));
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight-statusline-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const {files}=render(['core'],['claude'],root);
-  for(const [rel,entry] of files)if(rel.startsWith('.agentkit/templates/'))write(path.join(root,rel),entry.data);
+  for(const [rel,entry] of files)if(rel.startsWith('.fridaynight/templates/'))write(path.join(root,rel),entry.data);
   const nested=path.join(root,'src','nested');fs.mkdirSync(nested,{recursive:true});
-  const config=JSON.parse(files.get('.agentkit/templates/claude-statusline.json.example').data.toString());
+  const config=JSON.parse(files.get('.fridaynight/templates/claude-statusline.json.example').data.toString());
   const result=spawnSync(config.statusLine.command,{shell:true,cwd:nested,encoding:'utf8',
-    env:{...process.env,NO_COLOR:'1',AGENTKIT_CCUSAGE:'0'},
+    env:{...process.env,NO_COLOR:'1',FRIDAYNIGHT_CCUSAGE:'0'},
     input:JSON.stringify({workspace:{current_dir:root},model:{display_name:'Fixture Model'}}),timeout:5000});
   assert.equal(result.status,0,result.stderr);
   assert.ok(result.stdout.includes('Fixture Model'));
@@ -44,7 +44,7 @@ test('optional installed statusline works from nested directories without an ext
 });
 
 test('statusline adds a Codex row: newest limits, plus tokens and context of the project session',t=>{
-  const root=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit-statusline-codex-'));
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight-statusline-codex-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const project=path.join(root,'project'),other=path.join(root,'other'),elsewhere=path.join(root,'elsewhere');
   for(const dir of [project,other,elsewhere])fs.mkdirSync(dir);

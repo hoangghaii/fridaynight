@@ -12,7 +12,7 @@ Project-scoped server configuration lives at root `.mcp.json` with a `mcpServers
 }
 ```
 
-Review and approve project servers in the host. AgentKit supplies optional templates but does not enable a server or require a service API key for core workflows. Keep real credentials in appropriate external/environment configuration, and inspect the server's current auth requirements before use.
+Review and approve project servers in the host. FridayNight supplies optional templates but does not enable a server or require a service API key for core workflows. Keep real credentials in appropriate external/environment configuration, and inspect the server's current auth requirements before use.
 
 Once connected, discover relevant host tools and read their schemas. Use those tools directly rather than installing a second client merely to reach a server already exposed by the host. Read-only capabilities can still require server-side permissions; report missing access instead of fabricating results.
 

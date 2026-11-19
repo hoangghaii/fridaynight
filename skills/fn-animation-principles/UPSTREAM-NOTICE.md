@@ -4,4 +4,4 @@ Source: https://github.com/iart-ai/motion-design-skills (`skills/animation-princ
 
 Local changes: frontmatter normalized (`version` removed, `license` added), resource-path note added, promotional footers removed, references to skills and scripts not bundled here rewritten.
 
-AgentKit renamed the skill from `animation-principles` to `fn-animation-principles`.
+FridayNight renamed the skill from `animation-principles` to `fn-animation-principles`.

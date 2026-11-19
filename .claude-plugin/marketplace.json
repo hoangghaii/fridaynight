@@ -1,62 +1,62 @@
 {
-  "name": "agentkit",
+  "name": "fridaynight",
   "owner": {
-    "name": "AgentKit Engineer"
+    "name": "FridayNight"
   },
-  "description": "AgentKit Engineer skills, subagents and hooks for Claude Code, one plugin per pack.",
+  "description": "FridayNight skills, subagents and hooks for Claude Code, one plugin per pack.",
   "plugins": [
     {
-      "name": "agentkit",
-      "source": "./plugins/agentkit",
-      "description": "AgentKit workflows (plan, implement, debug, fix, test, review), focused subagents and safety hooks.",
+      "name": "fridaynight",
+      "source": "./plugins/fridaynight",
+      "description": "FridayNight workflows (plan, implement, debug, fix, test, review), focused subagents and safety hooks.",
       "category": "development"
     },
     {
-      "name": "agentkit-web",
-      "source": "./plugins/agentkit-web",
-      "description": "AgentKit frontend, design, accessibility, browser testing, Three.js and React/Next.js guidance.",
+      "name": "fridaynight-web",
+      "source": "./plugins/fridaynight-web",
+      "description": "FridayNight frontend, design, accessibility, browser testing, Three.js and React/Next.js guidance.",
       "category": "development"
     },
     {
-      "name": "agentkit-backend-data",
-      "source": "./plugins/agentkit-backend-data",
-      "description": "AgentKit backend, databases, Better Auth, payments and Postgres guidance.",
+      "name": "fridaynight-backend-data",
+      "source": "./plugins/fridaynight-backend-data",
+      "description": "FridayNight backend, databases, Better Auth, payments and Postgres guidance.",
       "category": "development"
     },
     {
-      "name": "agentkit-platform",
-      "source": "./plugins/agentkit-platform",
-      "description": "AgentKit DevOps, mobile and Shopify guidance.",
+      "name": "fridaynight-platform",
+      "source": "./plugins/fridaynight-platform",
+      "description": "FridayNight DevOps, mobile and Shopify guidance.",
       "category": "development"
     },
     {
-      "name": "agentkit-documents",
-      "source": "./plugins/agentkit-documents",
-      "description": "AgentKit DOCX, PDF, PPTX and XLSX tools, and editorial HTML/SVG diagrams.",
+      "name": "fridaynight-documents",
+      "source": "./plugins/fridaynight-documents",
+      "description": "FridayNight DOCX, PDF, PPTX and XLSX tools, and editorial HTML/SVG diagrams.",
       "category": "development"
     },
     {
-      "name": "agentkit-ai-media",
-      "source": "./plugins/agentkit-ai-media",
-      "description": "AgentKit Gemini/ADK, image, audio and video tools.",
+      "name": "fridaynight-ai-media",
+      "source": "./plugins/fridaynight-ai-media",
+      "description": "FridayNight Gemini/ADK, image, audio and video tools.",
       "category": "development"
     },
     {
-      "name": "agentkit-motion",
-      "source": "./plugins/agentkit-motion",
-      "description": "AgentKit programmatic video: Remotion, Manim, explainer and data videos, motion principles.",
+      "name": "fridaynight-motion",
+      "source": "./plugins/fridaynight-motion",
+      "description": "FridayNight programmatic video: Remotion, Manim, explainer and data videos, motion principles.",
       "category": "development"
     },
     {
-      "name": "agentkit-quality",
-      "source": "./plugins/agentkit-quality",
-      "description": "AgentKit opt-in test-driven development.",
+      "name": "fridaynight-quality",
+      "source": "./plugins/fridaynight-quality",
+      "description": "FridayNight opt-in test-driven development.",
       "category": "development"
     },
     {
-      "name": "agentkit-orchestration",
-      "source": "./plugins/agentkit-orchestration",
-      "description": "AgentKit plan autopilot: Codex implements each phase, Claude tests, fixes and gates it.",
+      "name": "fridaynight-orchestration",
+      "source": "./plugins/fridaynight-orchestration",
+      "description": "FridayNight plan autopilot: Codex implements each phase, Claude tests, fixes and gates it.",
       "category": "development"
     }
   ]

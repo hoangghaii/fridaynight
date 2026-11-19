@@ -10,7 +10,7 @@ test('CLI render ships shared Git templates unchanged for both hosts',()=>{
   for(const host of ['codex','claude']) {
     const {files}=render(['core'],[host]);
     for(const name of ['pull_request_template.md','gitmessage']) {
-      assert.deepEqual(files.get(`.agentkit/templates/git/${name}`).data,fs.readFileSync(path.join(ROOT,'templates/git',name)));
+      assert.deepEqual(files.get(`.fridaynight/templates/git/${name}`).data,fs.readFileSync(path.join(ROOT,'templates/git',name)));
     }
   }
 });

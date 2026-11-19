@@ -29,7 +29,7 @@ def recalc(filename, timeout=30):
     if not executable:
         return {'error': 'LibreOffice is required. Install it or set SOFFICE to its executable.'}
     try:
-        with tempfile.TemporaryDirectory(prefix='agentkit-recalc-') as tmp:
+        with tempfile.TemporaryDirectory(prefix='fridaynight-recalc-') as tmp:
             work = Path(tmp)
             output = work / 'output'
             output.mkdir()

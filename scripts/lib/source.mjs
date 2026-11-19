@@ -23,7 +23,7 @@ export function write(p, data) {
 }
 export function writeAtomic(p, data) {
   fs.mkdirSync(path.dirname(p), {recursive:true});
-  const tmp=p+'.agentkit-'+crypto.randomBytes(8).toString('hex');
+  const tmp=p+'.fridaynight-'+crypto.randomBytes(8).toString('hex');
   try {
     fs.writeFileSync(tmp,data,{flag:'wx',...(fs.existsSync(p)?{mode:fs.statSync(p).mode}:{})});
     fs.renameSync(tmp,p);
@@ -36,6 +36,6 @@ export function select(packs, agents) {
   for (const a of agents) if (!['codex','claude'].includes(a)) throw new Error(`Unknown agent: ${a}`);
   return {packs: [...new Set(['core', ...packs])], agents: [...new Set(agents)], catalog};
 }
-export const markerStart = '<!-- agentkit:begin -->';
-export const markerEnd = '<!-- agentkit:end -->';
+export const markerStart = '<!-- fridaynight:begin -->';
+export const markerEnd = '<!-- fridaynight:end -->';
 export function block(content) { return `${markerStart}\n${content.trim()}\n${markerEnd}\n`; }

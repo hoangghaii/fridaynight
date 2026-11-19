@@ -15,12 +15,12 @@ export function build({dryRun=false}={}) {
       if(/(^|\/)\.env(?:\..*)?$/.test(rel)&&path.basename(rel)!=='.env.example')continue;
       if(/(^|\/)(?:\.env|\.coverage|coverage.*|.*\.log|.*\.pyc|.*\.zip|.*\.tgz|.*\.tar\.gz)$/.test(rel))continue;
       if(/(?:\.(?:pem|key|p12|pfx)|(?:^|\/)(?:credentials|service-account)\.json)$/.test(rel))continue;
-      files.set(`agentkit-engineer/${rel}`,fs.readFileSync(f));
+      files.set(`fridaynight/${rel}`,fs.readFileSync(f));
     }
   }
-  const archive=path.join(ROOT,'dist/agentkit-engineer.zip');
+  const archive=path.join(ROOT,'dist/fridaynight.zip');
   if(!dryRun) {
-    const data=zip(files);write(archive,data);write(archive+'.sha256',hash(data)+'  agentkit-engineer.zip\n');
+    const data=zip(files);write(archive,data);write(archive+'.sha256',hash(data)+'  fridaynight.zip\n');
   }
   return {ok:true,dryRun,version:pkg.version,files:files.size,archive};
 }

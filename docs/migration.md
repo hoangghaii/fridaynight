@@ -1,6 +1,6 @@
 # Migration to 2.0
 
-The source is now AgentKit Engineer. The package and archive are named `agentkit-engineer`. Canonical skills live in `skills/`; generated installations use `.agents/skills/` for Codex and `.claude/skills/` for Claude. Existing document directories were moved intact into discoverable top-level skills.
+The source is now FridayNight. The package and archive are named `fridaynight`. Canonical skills live in `skills/`; generated installations use `.agents/skills/` for Codex and `.claude/skills/` for Claude. Existing document directories were moved intact into discoverable top-level skills.
 
 All 53 legacy aliases map to shared `kit-*` workflows in `kit/commands.json`. Mode variants are arguments. `skill-creator` became `fnkit-skill-authoring`; the skill template moved to `templates/skill/`. MCP discovery uses the host, and Gemini CLI is optional. Models are inherited from the active session.
 

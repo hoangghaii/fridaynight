@@ -4,4 +4,4 @@ Source: https://github.com/iart-ai/manim-skills (`skills/manim`), commit `3e989c
 
 Local changes: frontmatter normalized (`version` removed, `license` added), resource-path note added, promotional footers removed, references to skills and scripts not bundled here rewritten. The verification scripts in `scripts/` come from the repository's root `scripts/` directory. Manim Community Edition is MIT-licensed; LaTeX is needed for `MathTex`.
 
-AgentKit renamed the skill from `manim` to `fn-manim`.
+FridayNight renamed the skill from `manim` to `fn-manim`.

@@ -15,7 +15,7 @@
       "AGENTS.md": "ce68d80fe31809dcca2a3ce4bb0c8fea9cd391a2af5789d06878509629d62938",
       "README.md": "f5f2ad0df83cda0d1bb4dbcf863e07a791d99c0b16964f7abec0a7553ff4d932",
       "SKILL.md": "91f550c9fef8c599f33cf33d1266a20c2e240149536cf36ab85aff403df05d2a",
-      "UPSTREAM-NOTICE.md": "6e665b92568809e30d10ea67ba2d6644566063fb295233e024b4bafcb64683d0",
+      "UPSTREAM-NOTICE.md": "4afad20add19d482b166e0c302879f53321b0ab3c605f47bec410c7b005864ed",
       "metadata.json": "c4e18bac3290fbe1b471a605867d4df68b03144ea26b8befdbe8f9d8fd124354",
       "rules/_sections.md": "01c59969e4e867f0708c8f8ef9c6d87fab9a07d0586244f429ff84013db8a115",
       "rules/_template.md": "99df2a3ea088c6c22de2484ddc7e964d0e9923846f44c63380343ecc64455442",
@@ -107,7 +107,7 @@
       "AGENTS.md": "89e3ddd58fcf99a53a50e25dfd21b8cde1be5f10b7df6bacd3dfa6796932f516",
       "README.md": "85915a43a6f0b4efe525e3cf6398dd866166da2025837c4460468a24a940da94",
       "SKILL.md": "f4746a101780aa7b9cc993ae823ee0db19e7c88276b0282aec1d01f45860da80",
-      "UPSTREAM-NOTICE.md": "837852a5f51e2f3bc2fff1cb2afd132f81895df69fb01ba14195748cd5303e23",
+      "UPSTREAM-NOTICE.md": "c71da7d78a0b2814601566fe1ee6788f8017c56c5299b82414fc91e0304eba81",
       "metadata.json": "49262ed5cb4186f31ee980cf8d990be0170c51efed4908d0464a1cff9905bd05",
       "rules/_sections.md": "a174213b87e6911e2b766995a2cbaf8d1534057076e82fb79fe3f0ecb38047df",
       "rules/_template.md": "587f7d16b0660eb61fee4a4d3d7df2b3077d6835de170602c7d6e60bee559131",
@@ -143,7 +143,7 @@
     ],
     "files": {
       "SKILL.md": "cfd5c47f5310d83ca12504f7dc0f4f54192cd1a588a6566fe42d05270d95ea87",
-      "UPSTREAM-NOTICE.md": "9f1d66dacaab00fbe92d69cba254d31a5b4056795bf27aeecd6e510cae87c2fc",
+      "UPSTREAM-NOTICE.md": "c1a77cc3b9dc4235acf6e4149b1c327ca2dcebb9a96832024d2d9984570c3711",
       "references/guidelines.md": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234"
     }
   },
@@ -256,12 +256,12 @@
     "files": {
       "SKILL.md": "56435e412fa354feff1605e81a16cba7ff2620861befcce949ccd831445cc5be",
       "UPSTREAM-LICENSE.txt": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
-      "UPSTREAM-NOTICE.md": "fdf4fd6139f68c414e6083908f8d0e319792c014ab53316b4d41a18d777e2546",
+      "UPSTREAM-NOTICE.md": "7d250de43c251e64a0bab6eb6eeeb6b2d0fa073a5c9540cc6b262eacc6089bd2",
       "data/app-interface.csv": "331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08",
-      "data/catalog-summary.json": "e5c1059b61282b5a4bc8c04385e9540fd35fb9cceb605bfcaaf8a2c5c392baf2",
+      "data/catalog-summary.json": "baaeff2620dbae094695f01887fe6f71048e217df3fdb90a6aa73653df93d219",
       "data/charts.csv": "80045f5793cbeca3b1373831851c992444a38967960cbba900c1472f1420e978",
       "data/colors.csv": "e350362b780118db2cfd97cc50813c4bcd64dcd9ad47d648f2576db7f667abc1",
-      "data/data-provenance.json": "de485da3835d1614d49f530c32556db800ccae54a40a18e6ea5a3f007ef4c3af",
+      "data/data-provenance.json": "bec1d40bf318c2691881a70116edbc4269533db9d9f578e2cf1b433e054bca86",
       "data/google-font-licenses.json": "7bfd1faaf6f54c39d02d6f761bbcf5913b736c325f5853794b50d9edfe28059f",
       "data/google-fonts.csv": "8afd0d173c9ac5dc2e9879183274f58d315f0b86e836fae1d8b9d4b46155f4f7",
       "data/icons.csv": "50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc",
@@ -332,7 +332,7 @@
       "Rename the skill from figma-designer to fn-figma-designer"
     ],
     "files": {
-      "SKILL.md": "13dcebcc4335db6d5a4c582a27f2f27d4b1bdc036157f1a51683bff8534eca9f",
+      "SKILL.md": "c93b219653e0455d7a2add6706714d8955690826ea9aee252751448b9ad5fdf4",
       "UPSTREAM-LICENSE.txt": "5f9af6ce7083838497676a8dfa651ad8e2559fdabd4586afc73587beec476b0e"
     }
   },
@@ -352,7 +352,7 @@
     "files": {
       "SKILL.md": "584832c26892ae3c4ef9bcbc6703f6ce8028fb578b0791f64e7ffa794b88eee1",
       "UPSTREAM-LICENSE.txt": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
-      "UPSTREAM-NOTICE.md": "57b8a35ba31edc0ff066656b5057d0eb82aa21676677ddf2329db83d2c3029a1",
+      "UPSTREAM-NOTICE.md": "47fa5224ded758a766d8baa51a7bc0b40710c44399aa2ef4c4d989ad9bb7713c",
       "references/api-and-patterns.md": "3b6d4463e2c3e9bccecafbe24b644b9e953ba177ef944ddce2dbafe866f4a039",
       "scripts/README.md": "7cb761c598cb92357c1b25feac17829e4d6ee9f644da65b5197fbffb2170566d",
       "scripts/contact-sheet.sh": "a3873536da80dbb6724c2a3d462bd60a2ddc03e22dabce73bb0d0f70d4d1a361",
@@ -374,7 +374,7 @@
     "files": {
       "SKILL.md": "317e2275d3047d93c6d986193986bc356f0c4bbe8e6f6f8ebced290c96fd05b8",
       "UPSTREAM-LICENSE.txt": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
-      "UPSTREAM-NOTICE.md": "eee710cb5e09317476326d4d5952f4ff2d768e2c767b448f08cd477ff9037d70",
+      "UPSTREAM-NOTICE.md": "c7591a1356ce45437ed2fa7e7196a73ff9fdac9bf3cd54197a74f81eed6361ce",
       "references/easing-curves.md": "0eb670fbd2b456f0bc90d52a2ba7365452b3061857cd52dc6ab579422d21b11b",
       "references/easing-graph-editor.md": "97f8cb0a5488a449850dda02bc6aff9327a97273ac39ca46d7e275673405184d",
       "references/twelve-principles.md": "1f55fae030c74909aa65c770b5c173fd3a34c8e2c3914aa1a49e398efe5f5020"
@@ -396,7 +396,7 @@
     "files": {
       "SKILL.md": "51916e03cbf23f2e1974915b85a070bce4cc9704dd12c77ad7ce7cd093d3964c",
       "UPSTREAM-LICENSE.txt": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
-      "UPSTREAM-NOTICE.md": "fcd8d187847c180451b9fbea1469a9637c88f6136a3a27bc18f4985eccfd71cd",
+      "UPSTREAM-NOTICE.md": "71b6794a412cced76bcd6f68ecda32e83d6dc30cbc018dad1f8498ee6280a915",
       "references/3d-and-camera.md": "4ee2e275a381da274e70faff3125a3da05c07a890113a9ab6f3c5fdb92f10c3d",
       "references/graphs-and-updaters.md": "83e445bdcc9dd4c27f6247b0d749b8497ebac0c2e54695434f7129a8b45a3072",
       "references/math-and-text.md": "1a341d33f41057f30b88238c2a996348e17baaaf620fc8abd6986abf6a0d55df",
@@ -421,7 +421,7 @@
     "files": {
       "SKILL.md": "011686fd32bfa08f51ebe61d3403613a651b23c051fa91ebce5233a9c2bbb458",
       "UPSTREAM-LICENSE.txt": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
-      "UPSTREAM-NOTICE.md": "4afed199a6d9cca2e1ef1a3318803929b40c8347992315bb96c34c990e24cd97",
+      "UPSTREAM-NOTICE.md": "acb406a5bae86e05b2f7908ff52d0a0a3723111e0b028ff3a353035a823ce236",
       "references/script-to-screen-workflow.md": "359d8c712e1ab1ef1976dd066571fab990314bf4b89c25389513a2a93f631ec2"
     }
   },
@@ -440,7 +440,7 @@
     "files": {
       "SKILL.md": "ded8e7b18d44fed16e285a2bfc67a9d563160b416412f96cf51d6e15a42e2d9e",
       "UPSTREAM-LICENSE.txt": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
-      "UPSTREAM-NOTICE.md": "ada0d70bd4f1122a4748042b6a244f5bdcc6f1c363b9ebf69507d1e4d7ba4089",
+      "UPSTREAM-NOTICE.md": "3416d68418ecac2d997183d008269219f74c9ca8b2f2da0a6f6829a045dec79e",
       "references/bar-chart-race.md": "a69e491a0117a4be7017001865b33cd201a2d411d1ad2f9920f62a7e844113b2",
       "references/data-pipeline.md": "fdf9800434d21fe2d44d8678964163937aecfcb6add37fd66658636f92606fb7"
     }
@@ -459,7 +459,7 @@
     "files": {
       "SKILL.md": "0028511bb56c3298b2c85c7f2bbea1cc7c50d3b61ffd674decd684914c29ddf0",
       "UPSTREAM-LICENSE.txt": "bb7e12e91fecef43024111123ff784cec6c485585561d8b552557c0173b3ed29",
-      "UPSTREAM-NOTICE.md": "5bdb8a03ca84cd9c1c4733ce11fd1f202c6dab101742aaa9dd0aa889e15b6001",
+      "UPSTREAM-NOTICE.md": "e580d0abf0b7e745d1f38a0d5f499cbe3e7d93633620a4c22e69e70ab317a87a",
       "assets/example-arc-diagram-dark.html": "acd6b0c9d174b7d915d1e4e1a98a6019c30b02b8e5264f53f4ef2657dcbde77e",
       "assets/example-arc-diagram-full.html": "e785227378c5bde8a09d323ba743cf0f53b8dccb5e029325e99cccaed6a8f669",
       "assets/example-arc-diagram.html": "49044919cbfcdbd2b4b6025df2d52e42a553dddbf2fde2523e5185ba8d5cec08",

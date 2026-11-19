@@ -4,4 +4,4 @@ Source: https://github.com/iart-ai/explainer-video-skills (`skills/explainer-vid
 
 Local changes: frontmatter normalized (`version` removed, `license` added), resource-path note added, promotional footers removed, references to skills and scripts not bundled here rewritten. A note on rewriting browser-timer snippets as frame-driven code was added. Remotion itself is not MIT: it is free for individuals and small companies, and larger companies need a company license. Check the current terms at https://www.remotion.dev/license before commercial use.
 
-AgentKit renamed the skill from `explainer-video` to `fn-explainer-video`.
+FridayNight renamed the skill from `explainer-video` to `fn-explainer-video`.

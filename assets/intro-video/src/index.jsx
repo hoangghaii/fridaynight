@@ -73,7 +73,7 @@ const Heading = ({kicker, title, at = 0, align = 'left', size = 64}) => (
 
 const Logo = ({size = 120}) => (
   <div style={{width: size, height: size, borderRadius: size * 0.26, background: `linear-gradient(135deg, ${C.accent}, ${C.accent2})`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 20px 60px ${C.accent2}55`}}>
-    <span style={{fontFamily: MONO, fontWeight: 700, color: '#ffffff', fontSize: size * 0.4}}>AK</span>
+    <span style={{fontFamily: MONO, fontWeight: 700, color: '#ffffff', fontSize: size * 0.4}}>FN</span>
   </div>
 );
 
@@ -144,7 +144,7 @@ const S1Intro = () => {
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 34}}>
       <div style={{transform: `scale(${s})`}}><Logo size={150} /></div>
-      <Enter at={20}><div style={{fontFamily: SANS, fontSize: 108, fontWeight: 800, letterSpacing: -2, background: `linear-gradient(90deg, ${C.accent}, ${C.accent2})`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>AgentKit Engineer</div></Enter>
+      <Enter at={20}><div style={{fontFamily: SANS, fontSize: 108, fontWeight: 800, letterSpacing: -2, background: `linear-gradient(90deg, ${C.accent}, ${C.accent2})`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>FridayNight</div></Enter>
       <Enter at={36}><div style={{fontFamily: SANS, fontSize: 38, color: C.muted}}>Skill, agent và workflow dùng chung cho AI coding agent</div></Enter>
       <div style={{display: 'flex', gap: 18}}>
         {['Claude Code', 'Codex'].map((t, i) => (
@@ -181,15 +181,15 @@ const S2Problem = () => {
   );
 };
 
-const INSTALL_CMD = 'node bin/agentkit.mjs install --target . --packs core,web,motion';
+const INSTALL_CMD = 'node bin/fridaynight.mjs install --target . --packs core,web,motion';
 const S3Install = () => {
   const done = typingDone(INSTALL_CMD, 30);
   const out = [
-    [T.green, '✓ 40 skills   → .claude/skills  .agents/skills'],
-    [T.green, '✓ 7 agents    → scout, planner, tester, code-reviewer…'],
+    [T.green, '✓ 41 skills   → .claude/skills  .agents/skills'],
+    [T.green, '✓ 8 agents    → scout, planner, tester, code-reviewer…'],
     [T.green, '✓ hooks       → .claude/settings.json  .codex/hooks.json'],
-    [T.green, '✓ CLAUDE.md + AGENTS.md (khối agentkit)'],
-    [T.green, '✓ manifest    → .agentkit/manifest.json'],
+    [T.green, '✓ CLAUDE.md + AGENTS.md (khối fridaynight)'],
+    [T.green, '✓ manifest    → .fridaynight/manifest.json'],
     [T.accent, 'Cài lại an toàn · gỡ cài đặt giữ file bạn đã sửa'],
   ];
   return (
@@ -224,7 +224,7 @@ const S4Workflow = () => {
     <AbsoluteFill style={{flexDirection: 'row', alignItems: 'center', padding: '0 100px', gap: 70}}>
       <Enter at={0} dy={40}>
         <Laptop width={1020} title="claude — my-app" app="Terminal">
-          <div style={{color: T.muted, marginBottom: 10}}>✻ Claude Code · AgentKit</div>
+          <div style={{color: T.muted, marginBottom: 10}}>✻ Claude Code · FridayNight</div>
           {STEPS.map((s, i) => {
             const start = STEP_START + i * STEP_LEN;
             return (
@@ -266,19 +266,19 @@ const S4Workflow = () => {
 };
 
 const PACKS = [
-  ['core', 19, 'Plan, implement, debug, fix, test, review, research', true],
+  ['core', 20, 'Plan, implement, debug, fix, test, review, research', true],
   ['web', 16, 'Frontend, UI/UX, design, Three.js, test trình duyệt'],
   ['backend-data', 6, 'Backend, database, auth, thanh toán, Postgres'],
   ['platform', 3, 'DevOps, mobile, Shopify'],
-  ['documents', 4, 'DOCX, PDF, PPTX, XLSX'],
+  ['documents', 5, 'DOCX, PDF, PPTX, XLSX, sơ đồ HTML/SVG', false, true],
   ['ai-media', 3, 'Gemini, xử lý ảnh, âm thanh, video'],
-  ['motion', 5, 'Render video bằng Remotion và Manim', false, true],
+  ['motion', 5, 'Render video bằng Remotion và Manim'],
   ['quality', 1, 'TDD khi bạn chọn'],
   ['orchestration', 1, 'Autopilot chạy plan theo từng phase'],
 ];
 const S5Skills = () => {
   const f = useCurrentFrame();
-  const count = Math.round(interpolate(f, [20, 110], [0, 58], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE}));
+  const count = Math.round(interpolate(f, [20, 110], [0, 60], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE}));
   return (
     <AbsoluteFill style={{padding: '90px 140px'}}>
       <div style={{display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between'}}>
@@ -305,7 +305,7 @@ const S5Skills = () => {
   );
 };
 
-const AGENTS = ['scout', 'researcher', 'planner', 'tester', 'code-reviewer', 'debugger', 'database-admin', 'ui-ux-designer'];
+const AGENTS = ['scout', 'researcher', 'planner', 'tester', 'code-reviewer', 'debugger', 'database-admin', 'ui-ux-designer', 'security-reviewer'];
 const PHASES = ['Phase 1 · Data model', 'Phase 2 · API + UI', 'Phase 3 · Kiểm chứng'];
 const S6Agents = () => {
   const f = useCurrentFrame();
@@ -362,7 +362,7 @@ const BENEFITS = [
 ];
 const S7Benefits = () => (
   <AbsoluteFill style={{padding: '0 160px 40px', justifyContent: 'center'}}>
-    <Heading kicker="CÔNG DỤNG" title="Vì sao dùng AgentKit?" />
+    <Heading kicker="CÔNG DỤNG" title="Vì sao dùng FridayNight?" />
     <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 30, marginTop: 60}}>
       {BENEFITS.map(([t, d], i) => (
         <Enter key={t} at={20 + i * 12}>
@@ -379,7 +379,7 @@ const S7Benefits = () => (
   </AbsoluteFill>
 );
 
-const CTA_CMD = 'node bin/agentkit.mjs install --target . --packs core,web';
+const CTA_CMD = 'node bin/fridaynight.mjs install --target . --packs core,web';
 const S8CTA = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -387,13 +387,13 @@ const S8CTA = () => {
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 36}}>
       <div style={{transform: `scale(${s})`}}><Logo size={120} /></div>
-      <Enter at={10}><div style={{fontFamily: SANS, fontSize: 76, fontWeight: 800, color: C.text}}>Bắt đầu với <span style={{background: `linear-gradient(90deg, ${C.accent}, ${C.accent2})`, WebkitBackgroundClip: 'text', color: 'transparent'}}>AgentKit</span></div></Enter>
+      <Enter at={10}><div style={{fontFamily: SANS, fontSize: 76, fontWeight: 800, color: C.text}}>Bắt đầu với <span style={{background: `linear-gradient(90deg, ${C.accent}, ${C.accent2})`, WebkitBackgroundClip: 'text', color: 'transparent'}}>FridayNight</span></div></Enter>
       <Enter at={22}>
         <div style={{fontFamily: MONO, fontSize: 32, color: T.text, background: T.bg, border: `1px solid ${T.border}`, boxShadow: '0 30px 60px rgba(40,40,120,0.3)', borderRadius: 16, padding: '22px 34px'}}>
           <PromptLine prompt="$" text={CTA_CMD} start={30} perChar={1} />
         </div>
       </Enter>
-      <Enter at={90}><div style={{fontFamily: SANS, fontSize: 30, color: C.muted}}>Hoặc cài dạng plugin cho Claude Code: <span style={{color: C.accent, fontFamily: MONO, fontWeight: 600}}>agentkit</span>, <span style={{color: C.accent, fontFamily: MONO, fontWeight: 600}}>agentkit-web</span>, …</div></Enter>
+      <Enter at={90}><div style={{fontFamily: SANS, fontSize: 30, color: C.muted}}>Hoặc cài dạng plugin cho Claude Code: <span style={{color: C.accent, fontFamily: MONO, fontWeight: 600}}>fridaynight</span>, <span style={{color: C.accent, fontFamily: MONO, fontWeight: 600}}>fridaynight-web</span>, …</div></Enter>
     </AbsoluteFill>
   );
 };

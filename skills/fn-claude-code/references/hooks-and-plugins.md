@@ -21,7 +21,7 @@ Configure project lifecycle hooks in `.claude/settings.json`. Events such as `Pr
 }
 ```
 
-The script path above is an example: create the handler before enabling it. It must resolve paths correctly from the session working directory. AgentKit ships one cross-platform adapter: a CLI install puts it in `.agentkit/hooks/` and merges the hooks into project settings, while the Claude plugin runs it from `${CLAUDE_PLUGIN_ROOT}/hooks/` via the plugin's `hooks/hooks.json`.
+The script path above is an example: create the handler before enabling it. It must resolve paths correctly from the session working directory. FridayNight ships one cross-platform adapter: a CLI install puts it in `.fridaynight/hooks/` and merges the hooks into project settings, while the Claude plugin runs it from `${CLAUDE_PLUGIN_ROOT}/hooks/` via the plugin's `hooks/hooks.json`.
 
 Parse the payload's event, tool and input fields. Use the documented output schema for context or decisions. Advisory checks should not block a build because a payload is unfamiliar; enforce a restriction only when the requested policy requires it. Test success, failure and malformed input with synthetic payloads. Never log credentials from tool arguments.
 
@@ -29,6 +29,6 @@ Inspect hooks using the host UI. If they do not run, check project trust, settin
 
 ## Plugins
 
-Plugins package components such as skills, agents, hooks and MCP servers. Use `/plugin` to inspect the installed host's management UI; verify a plugin's source, permissions and dependencies before installing it. AgentKit's project installer is usable without publishing or installing a host plugin.
+Plugins package components such as skills, agents, hooks and MCP servers. Use `/plugin` to inspect the installed host's management UI; verify a plugin's source, permissions and dependencies before installing it. FridayNight's project installer is usable without publishing or installing a host plugin.
 
 When authoring a plugin, follow the current official manifest/component documentation rather than inventing `init`, `publish` or package-registry commands. Keep project source edits separate from user-wide configuration. Publishing is a distinct authorized action, not part of testing a local plugin.

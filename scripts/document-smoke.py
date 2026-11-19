@@ -25,7 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', default=None)
     args = parser.parse_args()
-    output = Path(args.output or tempfile.mkdtemp(prefix='agentkit-documents-')).resolve()
+    output = Path(args.output or tempfile.mkdtemp(prefix='fridaynight-documents-')).resolve()
     output.mkdir(parents=True, exist_ok=True)
     nested = output / 'nested working directory'
     nested.mkdir(exist_ok=True)
@@ -53,7 +53,7 @@ def main():
     run('skills/fn-docx/ooxml/scripts/unpack.py', output / 'sample.docx', unpacked, cwd=nested)
     sys.path.insert(0, str(ROOT / 'skills/fn-docx'))
     from scripts.document import Document as Editor
-    editor = Editor(unpacked, author='AgentKit Engineer', initials='AK')
+    editor = Editor(unpacked, author='FridayNight', initials='AK')
     xml = editor['word/document.xml']
     node = xml.get_node(tag='w:t', contains='Draft result')
     xml.replace_node(node, '<w:t>Verified result</w:t>')

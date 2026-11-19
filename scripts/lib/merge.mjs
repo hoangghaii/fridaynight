@@ -4,7 +4,7 @@ const normalize=text=>text.replace(/\r\n/g,'\n').replace(/[ \t]+$/gm,'').trim();
 // Locate the managed block by its markers so edits elsewhere in the file never matter.
 // hashMarkers selects '#' comment markers (TOML config, .gitignore) instead of HTML comments.
 export function findBlock(text, hashMarkers=false) {
-  const start=hashMarkers?'# agentkit:begin':markerStart,end=hashMarkers?'# agentkit:end':markerEnd;
+  const start=hashMarkers?'# fridaynight:begin':markerStart,end=hashMarkers?'# fridaynight:end':markerEnd;
   const a=text.indexOf(start),b=text.indexOf(end);
   if(a<0&&b<0) return null;
   if(a<0||b<a||text.indexOf(start,a+1)>=0||text.indexOf(end,b+1)>=0) throw new Error('Malformed managed block markers');
@@ -63,6 +63,6 @@ export function addFragment(current, fragment, trail='') {
     for(const [key,value] of Object.entries(fragment)) result[key]=addFragment(result[key],value,`${trail}/${key}`);
     return result;
   }
-  // An existing user value wins over an AgentKit default and is not recorded as managed.
+  // An existing user value wins over a FridayNight default and is not recorded as managed.
   return current!==undefined?current:fragment;
 }

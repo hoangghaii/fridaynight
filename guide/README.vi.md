@@ -1,9 +1,11 @@
-# Hướng dẫn AgentKit Engineer
+# Hướng dẫn FridayNight
+
+Bộ kit lo phần việc lặp lại như lập plan, test và review, để làm việc với AI agent nhẹ nhàng như tối thứ sáu sau một tuần vất vả.
 
 Cần Node.js 20 trở lên. Trong thư mục source đã giải nén, chạy `npm ci`. Sau đó cài vào dự án:
 
 ```sh
-node bin/agentkit.mjs install --target "/đường dẫn/dự án" --agents codex,claude --packs core,web
+node bin/fridaynight.mjs install --target "/đường dẫn/dự án" --agents codex,claude --packs core,web
 ```
 
 Không có `--packs` thì mặc định cài tất cả các nhóm (`core`, `web`, `backend-data`, `platform`, `documents`, `ai-media`, `motion`, `quality`, `orchestration`) cho cả hai nền tảng; truyền `--packs` để chỉ chọn một số nhóm (`core` luôn được cài). Bộ nền không cần API key; chỉ cấu hình dịch vụ ngoài khi dùng skill tương ứng. Chạy `doctor --target "..."` để xem dependency tùy chọn còn thiếu.
@@ -42,11 +44,11 @@ Nhóm `orchestration` cài `/autopilot` cho Claude, không cài cho Codex. Với
 
 Khi triển khai theo plan, agent chính cập nhật checkbox và trạng thái phase sau khi đạt tiêu chí kiểm chứng; phần chưa xong vẫn để pending. Nếu uninstall chỉ gỡ được một phần vì file đã sửa, manifest giữ nhóm/nền tảng đã chọn để có thể khôi phục. Sửa xung đột rồi dùng `update`; không xóa manifest khi vẫn muốn quản lý các file đó.
 
-Thêm `--dry-run` để xem file dự kiến thay đổi. Khi cài lại hoặc đổi nhóm, truyền đầy đủ danh sách nhóm mong muốn. Cấu hình dự án được merge theo phần quản lý; file đã sửa gây báo xung đột trước khi ghi. Manifest nằm ở `.agentkit/manifest.json`. Giữ manifest để update/uninstall phân biệt file của bộ cài với file của bạn.
+Thêm `--dry-run` để xem file dự kiến thay đổi. Khi cài lại hoặc đổi nhóm, truyền đầy đủ danh sách nhóm mong muốn. Cấu hình dự án được merge theo phần quản lý; file đã sửa gây báo xung đột trước khi ghi. Manifest nằm ở `.fridaynight/manifest.json`. Giữ manifest để update/uninstall phân biệt file của bộ cài với file của bạn.
 
 `update --check` xem diff từ source hiện tại và so sánh commit upstream qua GitHub; dùng `--offline` để chỉ kiểm tra source đã ghim. Các snapshot upstream được ghim commit trong `kit/upstreams.json`; nhập phiên bản mới cần xem diff và cập nhật checksum. `uninstall` chỉ xóa file quản lý chưa bị sửa; các chỉnh sửa còn lại được giữ và báo rõ. Không cần Git trong dự án đích.
 
-Sau khi cài, mở lại host nếu cần để nhận skill và agent. Tin cậy dự án và xem xét hai hook trong giao diện host. Hook chỉ nhắc tìm kiếm có phạm vi và gợi ý chia module; không gửi dữ liệu ra dịch vụ ngoài. Các mẫu MCP ở `.agentkit/templates/` chưa được tự bật.
+Sau khi cài, mở lại host nếu cần để nhận skill và agent. Tin cậy dự án và xem xét hai hook trong giao diện host. Hook chỉ nhắc tìm kiếm có phạm vi và gợi ý chia module; không gửi dữ liệu ra dịch vụ ngoài. Các mẫu MCP ở `.fridaynight/templates/` chưa được tự bật.
 
 Nhóm `documents` giữ công cụ cũ cho DOCX/PDF/PPTX/XLSX. Các thư viện Python, LibreOffice, công cụ render hoặc Node package chuyên ngành cần được cài theo task. Đọc hướng dẫn và điều khoản trong từng skill. Khi tạo tài liệu, đọc lại nội dung và render để kiểm tra bố cục; không coi file ghi thành công là đã kiểm chứng hình thức.
 
@@ -56,9 +58,9 @@ Xem [mapping command](COMMANDS.md), [danh mục skill](SKILLS.md), [báo cáo ki
 
 ## Plugin Claude Code và eval
 
-Với Claude có thể cài kit dạng plugin thay vì copy vào từng dự án: `claude plugin marketplace add /đường/dẫn/agentkit` rồi `claude plugin install agentkit@agentkit` (thêm `agentkit-web@agentkit`… nếu cần). Lệnh có namespace: `/agentkit:fnkit-plan`, `/agentkit:plan-fast`. Hook SessionStart của plugin tự nạp chỉ dẫn của kit (plugin không ship được `CLAUDE.md`). Mỗi dự án chỉ nên dùng một cách cài.
+Với Claude có thể cài kit dạng plugin thay vì copy vào từng dự án: `claude plugin marketplace add /đường/dẫn/fridaynight` rồi `claude plugin install fridaynight@fridaynight` (thêm `fridaynight-web@fridaynight`… nếu cần). Lệnh có namespace: `/fridaynight:fnkit-plan`, `/fridaynight:plan-fast`. Hook SessionStart của plugin tự nạp chỉ dẫn của kit (plugin không ship được `CLAUDE.md`). Mỗi dự án chỉ nên dùng một cách cài.
 
-Gợi ý prismantis: mỗi lần mở Claude mới (không tính resume, clear, compact), hook hiện một dòng gợi ý cài [prismantis](https://github.com/NahumLitvin/prismantis), plugin bên thứ ba (MIT) tô màu câu trả lời của Claude (bảng, code, sơ đồ mermaid, biểu đồ, theme). Chỉ bạn thấy dòng này, model không nhận. Chạy `/fnkit-prismantis` (`/agentkit:fnkit-prismantis` khi dùng plugin) để cài hoặc tắt gợi ý. Bước cài làm theo README của prismantis nên luôn lấy bản mới nhất: `claude plugin marketplace add NahumLitvin/prismantis`, `claude plugin install prismantis@prismantis`, rồi `/reload` và `/prismantis setup`. AgentKit không ghim version và không bảo trì prismantis. Cần Claude Code 2.1.287 trở lên; tùy chọn `diagramHints` mặc định thêm khoảng 630 token vào mỗi prompt. Trạng thái nằm ở `~/.agentkit/state.json` theo user: `installed` (đã cài) và `remind` (còn nhắc). Xóa file này hoặc chạy `node .agentkit/hooks/adapter.cjs claude flag prismantis remind-on` để nhận lại gợi ý. Codex không hiện gợi ý.
+Gợi ý prismantis: mỗi lần mở Claude mới (không tính resume, clear, compact), hook hiện một dòng gợi ý cài [prismantis](https://github.com/NahumLitvin/prismantis), plugin bên thứ ba (MIT) tô màu câu trả lời của Claude (bảng, code, sơ đồ mermaid, biểu đồ, theme). Chỉ bạn thấy dòng này, model không nhận. Chạy `/fnkit-prismantis` (`/fridaynight:fnkit-prismantis` khi dùng plugin) để cài hoặc tắt gợi ý. Bước cài làm theo README của prismantis nên luôn lấy bản mới nhất: `claude plugin marketplace add NahumLitvin/prismantis`, `claude plugin install prismantis@prismantis`, rồi `/reload` và `/prismantis setup`. FridayNight không ghim version và không bảo trì prismantis. Cần Claude Code 2.1.287 trở lên; tùy chọn `diagramHints` mặc định thêm khoảng 630 token vào mỗi prompt. Trạng thái nằm ở `~/.fridaynight/state.json` theo user: `installed` (đã cài) và `remind` (còn nhắc). Xóa file này hoặc chạy `node .fridaynight/hooks/adapter.cjs claude flag prismantis remind-on` để nhận lại gợi ý. Codex không hiện gợi ý.
 
 Eval định tuyến: `npm run eval:routing -- --skill fnkit-plan,fnkit-fix --max-cost-usd 3`. Mỗi skill có 2 prompt nên kích hoạt và 2 prompt gần giống không nên kích hoạt (`kit/trigger-cases.json`). Eval gọi model thật nên tốn phí (khoảng $0.1–0.3 mỗi case).
 

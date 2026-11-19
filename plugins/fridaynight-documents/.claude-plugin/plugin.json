@@ -1,0 +1,16 @@
+{
+  "name": "fridaynight-documents",
+  "version": "3.0.0",
+  "description": "FridayNight DOCX, PDF, PPTX and XLSX tools, and editorial HTML/SVG diagrams.",
+  "author": {
+    "name": "FridayNight"
+  },
+  "license": "MIT",
+  "keywords": [
+    "fridaynight",
+    "documents"
+  ],
+  "dependencies": [
+    "fridaynight"
+  ]
+}

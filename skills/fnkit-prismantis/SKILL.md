@@ -1,6 +1,6 @@
 ---
 name: fnkit-prismantis
-description: "Load when the user runs /fnkit-prismantis from the AgentKit startup tip, or asks to install the prismantis reply theme plugin or to stop the prismantis suggestion. Installs the latest prismantis from its own marketplace or records that the user declined. Claude only. Not for changing terminal or editor themes, or styling an application's UI (use fnkit-design)."
+description: "Load when the user runs /fnkit-prismantis from the FridayNight startup tip, or asks to install the prismantis reply theme plugin or to stop the prismantis suggestion. Installs the latest prismantis from its own marketplace or records that the user declined. Claude only. Not for changing terminal or editor themes, or styling an application's UI (use fnkit-design)."
 metadata:
   hosts: claude
 ---
@@ -9,7 +9,7 @@ metadata:
 
 [prismantis](https://github.com/NahumLitvin/prismantis) is a third-party Claude Code plugin (MIT) that redraws Claude's replies in color: tables, code, mermaid diagrams, charts and copy buttons, in selectable themes. It needs Claude Code 2.1.287 or later. Its default `diagramHints` option adds about 630 tokens to each prompt.
 
-The tip state lives in `~/.agentkit/state.json` and changes only through the hook adapter: `node ".agentkit/hooks/adapter.cjs" claude flag prismantis <installed|remind-off|remind-on>`, run from the project root. Do not edit the state file directly.
+The tip state lives in `~/.fridaynight/state.json` and changes only through the hook adapter: `node ".fridaynight/hooks/adapter.cjs" claude flag prismantis <installed|remind-off|remind-on>`, run from the project root. Do not edit the state file directly.
 
 1. Ask the user (AskUserQuestion) whether to install prismantis now, stating the requirement and the token cost above.
 2. **Install**: follow the upstream README so the latest release is installed; never pin a version.

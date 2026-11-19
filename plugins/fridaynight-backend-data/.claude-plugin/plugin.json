@@ -1,0 +1,28 @@
+{
+  "name": "fridaynight-backend-data",
+  "version": "3.0.0",
+  "description": "FridayNight backend, databases, Better Auth, payments and Postgres guidance.",
+  "author": {
+    "name": "FridayNight"
+  },
+  "license": "MIT",
+  "keywords": [
+    "fridaynight",
+    "backend-data"
+  ],
+  "dependencies": [
+    "fridaynight"
+  ],
+  "commands": {
+    "integrate-polar": {
+      "content": "Use the fnkit-integrate skill. Mode arguments: --polar.\nUser request: $ARGUMENTS\n",
+      "description": "FridayNight fnkit-integrate --polar",
+      "argumentHint": "[tasks]"
+    },
+    "integrate-sepay": {
+      "content": "Use the fnkit-integrate skill. Mode arguments: --sepay.\nUser request: $ARGUMENTS\n",
+      "description": "FridayNight fnkit-integrate --sepay",
+      "argumentHint": "[tasks]"
+    }
+  }
+}

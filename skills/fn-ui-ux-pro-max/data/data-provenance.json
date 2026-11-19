@@ -1557,7 +1557,7 @@
       ],
       "localAdaptation": {
         "adaptedAt": "2026-11-02",
-        "note": "AgentKit local subset filtered to satisfy source content policy; counts and hashes describe the installed subset, not the complete upstream catalog."
+        "note": "FridayNight local subset filtered to satisfy source content policy; counts and hashes describe the installed subset, not the complete upstream catalog."
       }
     },
     {
@@ -1587,12 +1587,12 @@
       ],
       "localAdaptation": {
         "adaptedAt": "2026-11-02",
-        "note": "AgentKit local subset filtered to satisfy source content policy; counts and hashes describe the installed subset, not the complete upstream catalog."
+        "note": "FridayNight local subset filtered to satisfy source content policy; counts and hashes describe the installed subset, not the complete upstream catalog."
       }
     }
   ],
   "localAdaptation": {
     "adaptedAt": "2026-11-02",
-    "note": "AgentKit local subset filtered to satisfy source content policy; counts and hashes describe the installed subset, not the complete upstream catalog."
+    "note": "FridayNight local subset filtered to satisfy source content policy; counts and hashes describe the installed subset, not the complete upstream catalog."
   }
 }

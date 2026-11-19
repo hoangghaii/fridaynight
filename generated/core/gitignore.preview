@@ -1,6 +1,5 @@
-# agentkit:begin
-# AgentKit Engineer: the installed kit and plans stay out of Git. Delete this block to commit them.
-/.agentkit/
+# fridaynight:begin
+# FridayNight: the installed kit and plans stay out of Git. Delete this block to commit them.
 /.agents/skills/common/
 /.agents/skills/fn-claude-code/
 /.agents/skills/fn-docs-seeker/
@@ -97,5 +96,6 @@
 /.codex/agents/scout.toml
 /.codex/agents/security-reviewer.toml
 /.codex/agents/tester.toml
+/.fridaynight/
 /plans/
-# agentkit:end
+# fridaynight:end

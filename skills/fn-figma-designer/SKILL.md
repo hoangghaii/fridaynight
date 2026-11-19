@@ -5,7 +5,7 @@ description: "Design inside Figma the way this designer does: real variables, te
 
 # Figma Designer
 
-These are the designer's own rules for working in Figma. They sit on top of the Figma tool skills and do not replace them. Use this skill when Figma MCP is available; if it is unavailable, explain the missing capability before attempting Figma edits. The companion skills below are external dependencies and are not bundled with AgentKit.
+These are the designer's own rules for working in Figma. They sit on top of the Figma tool skills and do not replace them. Use this skill when Figma MCP is available; if it is unavailable, explain the missing capability before attempting Figma edits. The companion skills below are external dependencies and are not bundled with FridayNight.
 
 - **If available, load `figma-use` before any `use_figma` call.** It holds the Plugin API rules (color ranges, font loading, layout sizing). This skill only adds design rules.
 - For full screens and pages, also load `figma-generate-design` when available. For component libraries and tokens, also load `figma-generate-library` when available. If a needed companion skill is unavailable, use documented Figma MCP capabilities and report the gap.

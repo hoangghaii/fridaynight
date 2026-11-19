@@ -4,4 +4,4 @@ Source: https://github.com/iart-ai/motion-design-skills (`skills/remotion-video`
 
 Local changes: frontmatter normalized (`version` removed, `license` added), resource-path note added, promotional footers removed, references to skills and scripts not bundled here rewritten. The verification scripts in `scripts/` come from the repository's root `scripts/` directory. Remotion itself is not MIT: it is free for individuals and small companies, and larger companies need a company license. Check the current terms at https://www.remotion.dev/license before commercial use.
 
-AgentKit renamed the skill from `remotion-video` to `fn-remotion-video`.
+FridayNight renamed the skill from `remotion-video` to `fn-remotion-video`.

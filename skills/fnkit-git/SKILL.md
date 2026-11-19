@@ -13,8 +13,8 @@ Inspect branch, status and diff. Stage only the task's reviewed changes and excl
 
 Templates:
 
-- Commit messages follow Conventional Commits: `type(scope): summary`. Follow the project's commitlint config or commit hook when it has one; otherwise use the types and conventions in `.agentkit/templates/git/gitmessage`.
-- PR titles follow the same convention. For the body, fill the headings of the project's PR template when it has one (`.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, `docs/` or the repository root); otherwise follow the structure in `.agentkit/templates/git/pull_request_template.md`. Tick a checklist box only for work actually done, and do not drop sections.
+- Commit messages follow Conventional Commits: `type(scope): summary`. Follow the project's commitlint config or commit hook when it has one; otherwise use the types and conventions in `.fridaynight/templates/git/gitmessage`.
+- PR titles follow the same convention. For the body, fill the headings of the project's PR template when it has one (`.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, `docs/` or the repository root); otherwise follow the structure in `.fridaynight/templates/git/pull_request_template.md`. Tick a checklist box only for work actually done, and do not drop sections.
 - Do not copy these templates into the user's repository unless asked.
 
 Keep commit messages and PR text free of `Co-Authored-By` trailers and generated agent/model signatures (such as "Generated with ...") unless the user explicitly asks for them.

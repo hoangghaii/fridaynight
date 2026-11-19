@@ -5,7 +5,7 @@
 //   session  SessionStart: surface the active plan and its next open phase (plus kit instructions as a plugin);
 //            on a Claude startup, show a one-line hint suggesting prismantis until it is installed or declined
 //   flag     adapter claude flag prismantis installed|remind-off|remind-on: update the user-level hint state
-// Malformed or unknown payloads never interrupt work. Optional settings: .agentkit/config.json
+// Malformed or unknown payloads never interrupt work. Optional settings: .fridaynight/config.json
 //   {"guard": false} disables blocking; {"guard": {"allow": ["force-push"]}} allows single rules;
 //   {"maxLines": 300} changes the large-file threshold.
 const fs = require('node:fs');
@@ -13,14 +13,14 @@ const os = require('node:os');
 const path = require('node:path');
 const host = process.argv[2];
 const mode = {search: 'pre', modularization: 'post'}[process.argv[3]] || process.argv[3];
-// Installed copy: <project>/.agentkit/hooks/adapter.cjs. Plugin copy: ${CLAUDE_PLUGIN_ROOT}/hooks/adapter.cjs,
+// Installed copy: <project>/.fridaynight/hooks/adapter.cjs. Plugin copy: ${CLAUDE_PLUGIN_ROOT}/hooks/adapter.cjs,
 // where the project comes from CLAUDE_PROJECT_DIR and instructions are injected at session start.
 const ownRoot = path.resolve(__dirname, '..');
 const real = p => { try { return fs.realpathSync(p); } catch { return path.resolve(p); } };
 const pluginRoot = process.env.CLAUDE_PLUGIN_ROOT && real(process.env.CLAUDE_PLUGIN_ROOT) === real(ownRoot) ? ownRoot : null;
 const projectRoot = pluginRoot ? path.resolve(process.env.CLAUDE_PROJECT_DIR || process.cwd()) : path.dirname(ownRoot);
 function config() {
-  try { return JSON.parse(fs.readFileSync(path.join(projectRoot, '.agentkit', 'config.json'), 'utf8')) || {}; } catch { return {}; }
+  try { return JSON.parse(fs.readFileSync(path.join(projectRoot, '.fridaynight', 'config.json'), 'utf8')) || {}; } catch { return {}; }
 }
 function context(event, message, hint) {
   const out = message ? {hookSpecificOutput: {hookEventName: event, additionalContext: message}} : {};
@@ -28,7 +28,7 @@ function context(event, message, hint) {
   console.log(JSON.stringify(out));
 }
 // User-level state, shared by every project: {"prismantis": {"installed": bool, "remind": bool}}.
-const stateFile = () => path.join(process.env.AGENTKIT_STATE_DIR || path.join(os.homedir(), '.agentkit'), 'state.json');
+const stateFile = () => path.join(process.env.FRIDAYNIGHT_STATE_DIR || path.join(os.homedir(), '.fridaynight'), 'state.json');
 function readState() {
   try { const s = JSON.parse(fs.readFileSync(stateFile(), 'utf8')); return s && typeof s === 'object' && !Array.isArray(s) ? s : {}; } catch { return {}; }
 }
@@ -61,7 +61,7 @@ function prismantisHint(payload) {
     if (prismantisInstalled()) { writePrismantis({installed: true}); return null; }
     if (!remind) return null;
   } catch { return null; }
-  const command = pluginRoot ? '/agentkit:fnkit-prismantis' : '/fnkit-prismantis';
+  const command = pluginRoot ? '/fridaynight:fnkit-prismantis' : '/fnkit-prismantis';
   return `Tip: prismantis renders Claude's replies in color (tables, diagrams, themes). Run ${command} to install it or turn off this tip.`;
 }
 function flag(args) {
@@ -73,7 +73,7 @@ function flag(args) {
   console.log(JSON.stringify({prismantis: writePrismantis(change)}));
 }
 function block(rule, reason) {
-  process.stderr.write(`AgentKit guard (${rule}): ${reason} If the user explicitly asked for this, ask them to run it themselves or allow "${rule}" in .agentkit/config.json.\n`);
+  process.stderr.write(`FridayNight guard (${rule}): ${reason} If the user explicitly asked for this, ask them to run it themselves or allow "${rule}" in .fridaynight/config.json.\n`);
   process.exit(2);
 }
 const secretFile = name => {
@@ -111,7 +111,7 @@ function post(input, payload, settings) {
   const cwd = path.resolve(payload.cwd || process.cwd()), limit = Number(settings.maxLines) || 200;
   // Advise once per file per session so repeated edits stay quiet.
   const session = String(payload.session_id || '').replace(/[^\w-]/g, '');
-  const seenFile = session && path.join(os.tmpdir(), `agentkit-hook-${session}.json`);
+  const seenFile = session && path.join(os.tmpdir(), `fridaynight-hook-${session}.json`);
   let seen = [];
   if (seenFile) try { seen = JSON.parse(fs.readFileSync(seenFile, 'utf8')); } catch { /* first advice in this session */ }
   for (const name of new Set(names)) {
@@ -136,7 +136,7 @@ function post(input, payload, settings) {
 function session(payload) {
   const parts = [];
   // A project installed with the CLI already carries these instructions in CLAUDE.md.
-  if (pluginRoot && !fs.existsSync(path.join(projectRoot, '.agentkit', 'manifest.json'))) {
+  if (pluginRoot && !fs.existsSync(path.join(projectRoot, '.fridaynight', 'manifest.json'))) {
     try { parts.push(fs.readFileSync(path.join(pluginRoot, 'instructions.md'), 'utf8').replaceAll('{{PLUGIN_ROOT}}', pluginRoot.split(path.sep).join('/')).trim()); } catch { /* instructions are optional */ }
   }
   const plan = activePlan();
@@ -156,7 +156,7 @@ function activePlan() {
     const overviewOpen = (fs.readFileSync(path.join(base, 'plan.md'), 'utf8').match(/^\s*[-*] \[ \]/gm) || []).length;
     if (!open.length && !overviewOpen) continue;
     const next = open.length ? ` Next phase: plans/${dir}/${open[0][0]} (${open[0][1]} open todos).` : '';
-    return `Active AgentKit plan: plans/${dir}/plan.md.${next} Read it before continuing plan work; ignore it for unrelated requests.`;
+    return `Active FridayNight plan: plans/${dir}/plan.md.${next} Read it before continuing plan work; ignore it for unrelated requests.`;
   }
   return null;
 }

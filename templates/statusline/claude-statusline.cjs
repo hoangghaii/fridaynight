@@ -57,7 +57,7 @@ function rateLimit(label, window) {
 
 // Optional local integration only: never fetch/install a package from a statusline.
 function ccusageCost() {
-    if (!['1', 'true'].includes(env.AGENTKIT_CCUSAGE || '')) return '';
+    if (!['1', 'true'].includes(env.FRIDAYNIGHT_CCUSAGE || '')) return '';
     try {
         const blocks = JSON.parse(exec('ccusage blocks --json') || '{}');
         const active = blocks.blocks?.find((b) => b.isActive === true);

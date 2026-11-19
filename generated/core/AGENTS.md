@@ -1,6 +1,6 @@
-<!-- agentkit:begin -->
-<!-- Managed by AgentKit Engineer. Put project-specific instructions outside this block; edits inside are kept but stop receiving AgentKit updates. -->
-# AgentKit Engineer
+<!-- fridaynight:begin -->
+<!-- Managed by FridayNight. Put project-specific instructions outside this block; edits inside are kept but stop receiving FridayNight updates. -->
+# FridayNight
 
 ## How to work
 
@@ -13,7 +13,7 @@
 
 Invoke `fnkit-plan`, `fnkit-implement`, `fnkit-debug`, `fnkit-fix`, `fnkit-test` and `fnkit-review` (Codex `$fnkit-plan`, Claude `/fnkit-plan` or the installed aliases). Use `fnkit-tdd` only when TDD is selected and the quality pack is installed.
 
-Plans live in `plans/YYYYMMDD-HHmm-<topic>/`: a `plan.md` overview plus one `phase-NN-<name>.md` per phase, unless the user wants the plan inline. When executing a plan, read the overview and the current phase only. Tick todos and update statuses only after their acceptance checks pass. Workflow details are in `.agentkit/workflows/`.
+Plans live in `plans/YYYYMMDD-HHmm-<topic>/`: a `plan.md` overview plus one `phase-NN-<name>.md` per phase, unless the user wants the plan inline. When executing a plan, read the overview and the current phase only. Tick todos and update statuses only after their acceptance checks pass. Workflow details are in `.fridaynight/workflows/`.
 
 ## Before saying "done"
 
@@ -31,4 +31,4 @@ Answer first. Skip greetings, recaps and sign-offs, and do not narrate routine t
 ## Principles
 
 YAGNI: build only what is required now. KISS: choose the simplest solution that works. DRY: keep one source of truth, but do not abstract prematurely.
-<!-- agentkit:end -->
+<!-- fridaynight:end -->

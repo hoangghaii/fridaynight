@@ -77,7 +77,7 @@
   ],
   "localAdaptation": {
     "adaptedAt": "2026-11-02",
-    "note": "AgentKit local subset filtered to satisfy source content policy; counts and hashes describe the installed subset, not the complete upstream catalog.",
+    "note": "FridayNight local subset filtered to satisfy source content policy; counts and hashes describe the installed subset, not the complete upstream catalog.",
     "upstreamCounts": {
       "googleFonts": 1934,
       "upstreamPhosphorIcons": 1512

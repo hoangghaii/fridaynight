@@ -1,5 +1,5 @@
 {
-  "name": "agentkit-intro-video",
+  "name": "fridaynight-intro-video",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -11,7 +11,7 @@
   },
   "scripts": {
     "studio": "remotion studio src/index.jsx",
-    "render": "remotion render src/index.jsx KitIntro out/agentkit-intro.mp4",
+    "render": "remotion render src/index.jsx KitIntro out/fridaynight-intro.mp4",
     "poster": "remotion still src/index.jsx Poster out/poster.png --frame=149 --scale=0.625"
   }
 }

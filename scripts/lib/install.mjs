@@ -6,7 +6,7 @@ import {parse as parseTOML} from 'smol-toml';
 import {hash,readJSON,writeAtomic as write} from './source.mjs';
 import {textMerge,findBlock,sameBlock,removeFragment,addFragment} from './merge.mjs';
 import {render} from './render.mjs';
-const manifestPath='.agentkit/manifest.json';
+const manifestPath='.fridaynight/manifest.json';
 function safe(target, rel) {
   if(path.isAbsolute(rel) || /^[a-z]:/i.test(rel) || rel.split(/[\\/]/).includes('..')) throw new Error(`Unsafe managed path: ${rel}`);
   const full=path.resolve(target,rel),inside=path.relative(target,full);
@@ -78,7 +78,7 @@ function prepare(current, old, next) {
   }
   return {data:Buffer.from(result),entry:next?{type,fragment,original,hash:hash(result)}:null,customized,missing};
 }
-const pendingPath=rel=>`.agentkit/pending/${rel}`;
+const pendingPath=rel=>`.fridaynight/pending/${rel}`;
 // .gitignore cannot hide files Git already tracks, so name them and the command that untracks them.
 function trackedWarning(target, gitignore) {
   if(!gitignore)return;
@@ -88,13 +88,13 @@ function trackedWarning(target, gitignore) {
   const tracked=run.stdout.split('\0').filter(Boolean);
   if(!tracked.length)return;
   const hit=specs.filter(s=>tracked.some(f=>f===s||f.startsWith(s+'/')));
-  return `.gitignore: ${tracked.length} AgentKit or plan files are already tracked by Git and stay tracked despite .gitignore. To stop tracking them (files stay on disk): git rm -r --cached -- ${hit.join(' ')}`;
+  return `.gitignore: ${tracked.length} FridayNight or plan files are already tracked by Git and stay tracked despite .gitignore. To stop tracking them (files stay on disk): git rm -r --cached -- ${hit.join(' ')}`;
 }
 function blockWarning(rel,{customized,missing},installing) {
   if(customized) return installing
-    ? `${rel}: AgentKit block was customized and is kept as-is. The latest AgentKit block is in ${pendingPath(rel)}; merge it manually or delete your block to receive updates.`
-    : `${rel}: AgentKit block was customized and is kept as-is.`;
-  if(missing&&installing) return `${rel}: AgentKit block was missing and has been re-added at the end of the file.`;
+    ? `${rel}: FridayNight block was customized and is kept as-is. The latest FridayNight block is in ${pendingPath(rel)}; merge it manually or delete your block to receive updates.`
+    : `${rel}: FridayNight block was customized and is kept as-is.`;
+  if(missing&&installing) return `${rel}: FridayNight block was missing and has been re-added at the end of the file.`;
 }
 // Remove directories left empty by deleted managed files, never the target itself.
 function pruneEmpty(target, dir) {
@@ -131,7 +131,7 @@ export function install(target, packs, agents, {dryRun=false, uninstall=false}={
       const warning=blockWarning(rel,prepared,Boolean(next));
       if(warning)warnings.push(warning);
       if((next||old)&&(next?.type||old.type)!=='file'&&(next?.type||old.type)!=='json') {
-        // Keep the latest AgentKit block beside a customized one; remove stale copies otherwise.
+        // Keep the latest FridayNight block beside a customized one; remove stale copies otherwise.
         const pending=safe(target,pendingPath(rel)),existing=fs.existsSync(pending)?fs.readFileSync(pending):null;
         if(prepared.customized&&next) {if(!existing||!existing.equals(next.data))actions.push({rel:pendingPath(rel),data:next.data,current:existing});}
         else if(existing)actions.push({rel:pendingPath(rel),data:null,current:existing});
@@ -174,7 +174,7 @@ export function status(target) {
     if(!fs.existsSync(p)){changed.push(rel);continue;}
     const data=fs.readFileSync(p);
     if(['block','toml-block','hash-block'].includes(entry.type)) {
-      // Only the managed block belongs to AgentKit; project edits around it are expected.
+      // Only the managed block belongs to FridayNight; project edits around it are expected.
       let found=null;try{found=findBlock(data.toString('utf8'),entry.type!=='block');}catch{/* malformed counts as changed */}
       if(!found||!sameBlock(found.body,entry.fragment))changed.push(rel);
     } else if(hash(data)!==entry.hash)changed.push(rel);
