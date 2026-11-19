@@ -18,7 +18,7 @@
 
 ## documents
 
-`docx`, `pdf`, `pptx`, `xlsx`
+`docx`, `pdf`, `pptx`, `xlsx`, `diagram-design`
 
 ## ai-media
 

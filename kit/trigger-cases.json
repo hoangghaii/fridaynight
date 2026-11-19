@@ -942,5 +942,21 @@
         "expect": "kit-design"
       }
     ]
+  },
+  "diagram-design": {
+    "positive": [
+      "Draw an architecture diagram of our API gateway, workers and Postgres as a clean SVG.",
+      "Redraw this Mermaid flowchart as a polished editorial diagram for a blog post."
+    ],
+    "negative": [
+      {
+        "prompt": "Turn this CSV of monthly sales into a bar chart race video.",
+        "expect": "chart-animation"
+      },
+      {
+        "prompt": "Create a PowerPoint deck from this outline.",
+        "expect": "pptx"
+      }
+    ]
   }
 }

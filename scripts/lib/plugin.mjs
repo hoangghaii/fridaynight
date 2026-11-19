@@ -11,7 +11,7 @@ const descriptions={
   web:'AgentKit frontend, design, accessibility, browser testing, Three.js and React/Next.js guidance.',
   'backend-data':'AgentKit backend, databases, Better Auth, payments and Postgres guidance.',
   platform:'AgentKit DevOps, mobile and Shopify guidance.',
-  documents:'AgentKit DOCX, PDF, PPTX and XLSX tools.',
+  documents:'AgentKit DOCX, PDF, PPTX and XLSX tools, and editorial HTML/SVG diagrams.',
   'ai-media':'AgentKit Gemini/ADK, image, audio and video tools.',
   motion:'AgentKit programmatic video: Remotion, Manim, explainer and data videos, motion principles.',
   quality:'AgentKit opt-in test-driven development.',

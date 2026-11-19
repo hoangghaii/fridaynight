@@ -8,7 +8,7 @@ import {validate} from '../scripts/validate.mjs';
 import {ROOT,readJSON} from '../scripts/lib/source.mjs';
 import {render} from '../scripts/lib/render.mjs';
 test('all canonical metadata, cleanup policy and local links validate',()=>{
-  const result=validate();assert.equal(result.ok,true,JSON.stringify(result.errors));assert.equal(result.commands,52);assert.equal(result.skills,59);
+  const result=validate();assert.equal(result.ok,true,JSON.stringify(result.errors));assert.equal(result.commands,52);assert.equal(result.skills,60);
 });
 test('every selected skill and all roles render into both native formats',()=>{
   const {files}=render(Object.keys(readJSON(path.join(ROOT,'kit/packs.json'))));
