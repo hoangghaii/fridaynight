@@ -4,7 +4,7 @@ The kit carries the routine of planning, testing and reviewing, so working with 
 
 Shared engineering skills, agents and workflows for Codex and Claude, with a conservative project installer. Requires Node.js 20+. Core works without API keys. Optional packs keep service and domain dependencies out of the default install.
 
-https://github.com/user-attachments/assets/78969e11-4681-48cf-ae00-2122fb991706
+https://github.com/user-attachments/assets/46e84e84-c971-4d4f-8c44-3c21bfa34595
 
 ```sh
 npm ci
