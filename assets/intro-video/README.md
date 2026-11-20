@@ -2,7 +2,7 @@
 
 Source for `assets/fridaynight-intro.mp4` and `assets/fridaynight-intro-poster.jpg`, built with Remotion using the `fn-remotion-video`, `fn-explainer-video` and `fn-animation-principles` skills. The scene plan is in [storyboard.md](storyboard.md); all scenes live in `src/index.jsx`.
 
-The video shows fixed numbers (skills, packs, agents). Update `PACKS`, `AGENTS` and the install output in `src/index.jsx` when `kit/packs.json` or `kit/agents.json` change, then re-render.
+The video shows fixed numbers (skills, packs, agents). Update `PACKS`, `AGENTS`, the install output and the counts in `CUES` in `src/index.jsx` when `kit/packs.json` or `kit/agents.json` change, then re-render.
 
 ```sh
 cd assets/intro-video
@@ -17,4 +17,4 @@ bash ../../skills/fn-remotion-video/scripts/probe-mp4.sh ../fridaynight-intro.mp
 ffmpeg -i out/poster.png -q:v 3 ../fridaynight-intro-poster.jpg
 ```
 
-Fonts (Fira Sans, Fira Code, JetBrains Mono for Vietnamese glyphs) load from Google Fonts at render time, so rendering needs a network connection. Remotion has its own license; check https://www.remotion.dev/license before commercial use. This folder is not part of the installer or the release archive.
+Fonts (Space Grotesk, Inter, JetBrains Mono) load from Google Fonts at render time, so rendering needs a network connection. Remotion has its own license; check https://www.remotion.dev/license before commercial use. This folder is not part of the installer or the release archive.
