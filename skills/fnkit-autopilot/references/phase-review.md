@@ -114,12 +114,15 @@ verdict: clean | blocking
 cannot_verify: <items, or "none">
 ```
 
-- `clean`: record `Final review: clean` and archive.
-- `blocking`: one `revise` [phase worker](phase-worker.md) receives every critical and high finding at once as its `Review findings`, with `Fix rounds already used: 2 of 3` so that it applies them in one round and then only tests, then one `verify` worker, then one re-review using the template above with `<Base>...HEAD` in place of the phase change. There is no second fix wave and no fix budget here. Then run Gate 3.
+- `clean` with `cannot_verify: none`: record `Final review: clean` and archive.
+- `clean` with `cannot_verify` items: keep `Final review: pending` and run Gate 3 with no fixes to commit.
+- `blocking`: one `revise` [phase worker](phase-worker.md) receives every critical and high finding at once as its `Review findings`, with `Fix rounds already used: 2 of 3` so that it applies them in one round and then only tests, then one `verify` worker, then one re-review using the template above with `<Base>...HEAD` in place of the phase change. There is no second fix wave and no fix budget here. Then run Gate 3 with the re-review's result.
 
 ## Gate 3
 
-Report the changed files, each check and its result, the re-review result and any finding still open. Ask: accept or stop.
+Report the changed files (if any), each check and its result, the latest review result, every finding still open and every `cannot_verify` item with the reviewer's reason. Say that `stop` keeps `Final review: pending` and that a resumed session runs the final review again (with uncommitted fixes in place: a `verify` worker and a re-review) before asking here again. Ask: accept or stop.
 
-- Accept: commit the fixes ([git and state](git-and-state.md#commit)) as `fix(<topic>): final review fixes`, then record `Final review: fixed`, or `Final review: residual` when findings remain open, and archive.
-- Stop: keep the working tree as it is, commit nothing and report the next action. The user directs what happens next.
+- Accept: when the final review produced fixes that passed `verify`, commit them ([git and state](git-and-state.md#commit)) as `fix(<topic>): final review fixes`; with no fixes, commit nothing. Then record the result and archive:
+  - nothing open: `Final review: fixed`;
+  - findings or `cannot_verify` items open: `Final review: residual`, followed on the next two lines by `Open findings: <findings, or none>` and `Accepted unverified: <cannot_verify items, or none>`.
+- Stop: keep `Final review: pending` and the working tree as it is, commit nothing, do not archive, and report the next action. The user directs what happens next.

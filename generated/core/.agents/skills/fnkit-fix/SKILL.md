@@ -8,7 +8,15 @@ description: "Load before editing code to fix any bug, failing test, type error,
 
 Identify the failing behavior before editing. --logs starts from logs; --ci starts from the failing job; --types scopes compiler errors; --test scopes a failed test; --ui checks browser behavior. --hard expands investigation; --fast applies to well-understood fixes. Find the root cause first ([systematic debugging](../fnkit-debug/references/systematic-debugging.md)) and make the fix at its source, add a meaningful regression check where warranted and rerun the relevant checks.
 
-Treat mode flags as task parameters. Preserve user scope and existing instructions. Use equivalent host tools. Hand off the outcome, changed paths, checks and remaining uncertainty.
+Treat mode flags as task parameters. Preserve user scope and existing instructions. Use equivalent host tools. Hand off the verdict, changed paths, checks and remaining uncertainty.
+
+## Verdict
+
+End every fix with one verdict, based on evidence about the reported symptom ([verification](../fnkit-debug/references/verification.md)), in any environment (local, CI or another one you may use):
+
+- `verified`: the original reproduction was rerun and passes, or an equivalent regression test was shown to reproduce the same symptom before the fix and passes after it.
+- `partial`: the evidence does not yet confirm the original symptom is gone, for example a flaky failure or no environment that reproduces it. State what was checked, what is missing and why. A green test suite alone is `partial`.
+- `failed`: the symptom still occurs, or the verification found a remaining defect related to the fix. Give the reproduction or check, the observed result and what remains open.
 
 For `--types`, use the project’s actual type-check command and repair the underlying types. Do not introduce `any`, broad casts or suppression comments merely to hide errors. Rerun the relevant checks after the correction.
 

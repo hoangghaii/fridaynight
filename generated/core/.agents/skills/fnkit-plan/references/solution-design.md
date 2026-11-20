@@ -17,6 +17,7 @@ Follow these fundamental principles:
 - Balance complexity with maintainability
 - Assess development effort vs benefit
 - Recommend optimal solution based on current best practices
+- When the choice adds a dependency, a service or an abstraction that significantly raises maintenance cost, record in the plan's key decisions the simplest option considered, the concrete limit that rules it out, and the ongoing cost of the chosen option. Without a concrete limit, choose the simple option.
 
 ### Security Assessment
 - Identify potential vulnerabilities during design phase
