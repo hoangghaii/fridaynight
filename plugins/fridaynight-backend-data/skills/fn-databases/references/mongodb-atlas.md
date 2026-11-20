@@ -385,7 +385,7 @@ atlas clusters list
 atlas clusters create myCluster --provider AWS --region US_EAST_1 --tier M10
 
 # Manage users
-atlas dbusers create --username myuser --password mypass
+atlas dbusers create --username myuser --password "$DB_PASSWORD"
 
 # Backups
 atlas backups snapshots list --clusterName myCluster
