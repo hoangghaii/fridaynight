@@ -1,0 +1,16 @@
+{
+  "name": "fridaynight-ai-media",
+  "version": "3.0.0",
+  "description": "FridayNight Gemini/ADK, image, audio and video tools.",
+  "author": {
+    "name": "FridayNight"
+  },
+  "license": "MIT",
+  "keywords": [
+    "fridaynight",
+    "ai-media"
+  ],
+  "dependencies": [
+    "fridaynight"
+  ]
+}

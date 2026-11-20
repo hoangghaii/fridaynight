@@ -1,7 +1,7 @@
 [
   {
     "alias": "ask",
-    "workflow": "research",
+    "workflow": "fn-research",
     "arguments": "",
     "pack": "core",
     "decision": "merge",
@@ -10,7 +10,7 @@
   },
   {
     "alias": "autopilot",
-    "workflow": "kit-autopilot",
+    "workflow": "fnkit-autopilot",
     "arguments": "",
     "pack": "orchestration",
     "decision": "new",
@@ -19,7 +19,7 @@
   },
   {
     "alias": "bootstrap/auto/fast",
-    "workflow": "kit-implement",
+    "workflow": "fnkit-implement",
     "arguments": "--bootstrap --auto --fast",
     "pack": "core",
     "decision": "merge",
@@ -28,7 +28,7 @@
   },
   {
     "alias": "bootstrap/auto",
-    "workflow": "kit-implement",
+    "workflow": "fnkit-implement",
     "arguments": "--bootstrap --auto",
     "pack": "core",
     "decision": "merge",
@@ -37,7 +37,7 @@
   },
   {
     "alias": "bootstrap",
-    "workflow": "kit-implement",
+    "workflow": "fnkit-implement",
     "arguments": "--bootstrap",
     "pack": "core",
     "decision": "merge",
@@ -46,7 +46,7 @@
   },
   {
     "alias": "brainstorm",
-    "workflow": "kit-plan",
+    "workflow": "fnkit-plan",
     "arguments": "--brainstorm",
     "pack": "core",
     "decision": "merge",
@@ -55,7 +55,7 @@
   },
   {
     "alias": "code",
-    "workflow": "kit-implement",
+    "workflow": "fnkit-implement",
     "arguments": "--from-plan",
     "pack": "core",
     "decision": "merge",
@@ -64,7 +64,7 @@
   },
   {
     "alias": "content/cro",
-    "workflow": "kit-content",
+    "workflow": "fnkit-content",
     "arguments": "--cro",
     "pack": "web",
     "decision": "merge",
@@ -73,7 +73,7 @@
   },
   {
     "alias": "content/enhance",
-    "workflow": "kit-content",
+    "workflow": "fnkit-content",
     "arguments": "--enhance",
     "pack": "web",
     "decision": "merge",
@@ -82,7 +82,7 @@
   },
   {
     "alias": "content/fast",
-    "workflow": "kit-content",
+    "workflow": "fnkit-content",
     "arguments": "--fast",
     "pack": "web",
     "decision": "merge",
@@ -91,7 +91,7 @@
   },
   {
     "alias": "content/good",
-    "workflow": "kit-content",
+    "workflow": "fnkit-content",
     "arguments": "--good",
     "pack": "web",
     "decision": "merge",
@@ -100,7 +100,7 @@
   },
   {
     "alias": "cook/auto/fast",
-    "workflow": "kit-implement",
+    "workflow": "fnkit-implement",
     "arguments": "--auto --fast",
     "pack": "core",
     "decision": "merge",
@@ -109,7 +109,7 @@
   },
   {
     "alias": "cook/auto",
-    "workflow": "kit-implement",
+    "workflow": "fnkit-implement",
     "arguments": "--auto",
     "pack": "core",
     "decision": "merge",
@@ -118,7 +118,7 @@
   },
   {
     "alias": "cook",
-    "workflow": "kit-implement",
+    "workflow": "fnkit-implement",
     "arguments": "",
     "pack": "core",
     "decision": "merge",
@@ -127,7 +127,7 @@
   },
   {
     "alias": "design/3d",
-    "workflow": "kit-design",
+    "workflow": "fnkit-design",
     "arguments": "--3d",
     "pack": "web",
     "decision": "merge",
@@ -136,7 +136,7 @@
   },
   {
     "alias": "design/describe",
-    "workflow": "kit-design",
+    "workflow": "fnkit-design",
     "arguments": "--describe",
     "pack": "web",
     "decision": "merge",
@@ -145,7 +145,7 @@
   },
   {
     "alias": "design/fast",
-    "workflow": "kit-design",
+    "workflow": "fnkit-design",
     "arguments": "--fast",
     "pack": "web",
     "decision": "merge",
@@ -154,7 +154,7 @@
   },
   {
     "alias": "design/good",
-    "workflow": "kit-design",
+    "workflow": "fnkit-design",
     "arguments": "--good",
     "pack": "web",
     "decision": "merge",
@@ -163,7 +163,7 @@
   },
   {
     "alias": "design/screenshot",
-    "workflow": "kit-design",
+    "workflow": "fnkit-design",
     "arguments": "--screenshot",
     "pack": "web",
     "decision": "merge",
@@ -172,7 +172,7 @@
   },
   {
     "alias": "design/video",
-    "workflow": "kit-design",
+    "workflow": "fnkit-design",
     "arguments": "--video",
     "pack": "web",
     "decision": "merge",
@@ -181,7 +181,7 @@
   },
   {
     "alias": "docs/init",
-    "workflow": "kit-docs",
+    "workflow": "fnkit-docs",
     "arguments": "--init",
     "pack": "core",
     "decision": "merge",
@@ -189,7 +189,7 @@
   },
   {
     "alias": "docs/summarize",
-    "workflow": "kit-docs",
+    "workflow": "fnkit-docs",
     "arguments": "--summarize",
     "pack": "core",
     "decision": "merge",
@@ -198,7 +198,7 @@
   },
   {
     "alias": "docs/update",
-    "workflow": "kit-docs",
+    "workflow": "fnkit-docs",
     "arguments": "--update",
     "pack": "core",
     "decision": "merge",
@@ -206,7 +206,7 @@
   },
   {
     "alias": "fix/ci",
-    "workflow": "kit-fix",
+    "workflow": "fnkit-fix",
     "arguments": "--ci",
     "pack": "core",
     "decision": "merge",
@@ -215,7 +215,7 @@
   },
   {
     "alias": "fix/fast",
-    "workflow": "kit-fix",
+    "workflow": "fnkit-fix",
     "arguments": "--fast",
     "pack": "core",
     "decision": "merge",
@@ -224,7 +224,7 @@
   },
   {
     "alias": "fix/hard",
-    "workflow": "kit-fix",
+    "workflow": "fnkit-fix",
     "arguments": "--hard",
     "pack": "core",
     "decision": "merge",
@@ -233,7 +233,7 @@
   },
   {
     "alias": "fix/logs",
-    "workflow": "kit-fix",
+    "workflow": "fnkit-fix",
     "arguments": "--logs",
     "pack": "core",
     "decision": "merge",
@@ -242,7 +242,7 @@
   },
   {
     "alias": "fix/test",
-    "workflow": "kit-fix",
+    "workflow": "fnkit-fix",
     "arguments": "--test",
     "pack": "core",
     "decision": "merge",
@@ -251,7 +251,7 @@
   },
   {
     "alias": "fix/types",
-    "workflow": "kit-fix",
+    "workflow": "fnkit-fix",
     "arguments": "--types",
     "pack": "core",
     "decision": "merge",
@@ -259,7 +259,7 @@
   },
   {
     "alias": "fix/ui",
-    "workflow": "kit-fix",
+    "workflow": "fnkit-fix",
     "arguments": "--ui",
     "pack": "core",
     "decision": "merge",
@@ -268,7 +268,7 @@
   },
   {
     "alias": "fix",
-    "workflow": "kit-fix",
+    "workflow": "fnkit-fix",
     "arguments": "",
     "pack": "core",
     "decision": "merge",
@@ -277,7 +277,7 @@
   },
   {
     "alias": "git/cm",
-    "workflow": "kit-git",
+    "workflow": "fnkit-git",
     "arguments": "--cm",
     "pack": "core",
     "decision": "merge",
@@ -285,7 +285,7 @@
   },
   {
     "alias": "git/cp",
-    "workflow": "kit-git",
+    "workflow": "fnkit-git",
     "arguments": "--cp",
     "pack": "core",
     "decision": "merge",
@@ -293,7 +293,7 @@
   },
   {
     "alias": "git/pr",
-    "workflow": "kit-git",
+    "workflow": "fnkit-git",
     "arguments": "--pr",
     "pack": "core",
     "decision": "merge",
@@ -302,7 +302,7 @@
   },
   {
     "alias": "integrate/polar",
-    "workflow": "kit-integrate",
+    "workflow": "fnkit-integrate",
     "arguments": "--polar",
     "pack": "backend-data",
     "decision": "merge",
@@ -311,7 +311,7 @@
   },
   {
     "alias": "integrate/sepay",
-    "workflow": "kit-integrate",
+    "workflow": "fnkit-integrate",
     "arguments": "--sepay",
     "pack": "backend-data",
     "decision": "merge",
@@ -320,7 +320,7 @@
   },
   {
     "alias": "journal",
-    "workflow": "kit-status",
+    "workflow": "fnkit-status",
     "arguments": "--journal",
     "pack": "core",
     "decision": "merge",
@@ -328,7 +328,7 @@
   },
   {
     "alias": "plan/ci",
-    "workflow": "kit-plan",
+    "workflow": "fnkit-plan",
     "arguments": "--ci",
     "pack": "core",
     "decision": "merge",
@@ -337,7 +337,7 @@
   },
   {
     "alias": "plan/cro",
-    "workflow": "kit-plan",
+    "workflow": "fnkit-plan",
     "arguments": "--cro",
     "pack": "core",
     "decision": "merge",
@@ -346,7 +346,7 @@
   },
   {
     "alias": "plan/fast",
-    "workflow": "kit-plan",
+    "workflow": "fnkit-plan",
     "arguments": "--fast",
     "pack": "core",
     "decision": "merge",
@@ -355,7 +355,7 @@
   },
   {
     "alias": "plan/hard",
-    "workflow": "kit-plan",
+    "workflow": "fnkit-plan",
     "arguments": "--hard",
     "pack": "core",
     "decision": "merge",
@@ -364,7 +364,7 @@
   },
   {
     "alias": "plan/two",
-    "workflow": "kit-plan",
+    "workflow": "fnkit-plan",
     "arguments": "--two",
     "pack": "core",
     "decision": "merge",
@@ -373,7 +373,7 @@
   },
   {
     "alias": "review/codebase",
-    "workflow": "kit-review",
+    "workflow": "fnkit-review",
     "arguments": "--codebase",
     "pack": "core",
     "decision": "merge",
@@ -382,7 +382,7 @@
   },
   {
     "alias": "scout/ext",
-    "workflow": "kit-scout",
+    "workflow": "fnkit-scout",
     "arguments": "--ext",
     "pack": "core",
     "decision": "merge",
@@ -391,7 +391,7 @@
   },
   {
     "alias": "scout",
-    "workflow": "kit-scout",
+    "workflow": "fnkit-scout",
     "arguments": "",
     "pack": "core",
     "decision": "merge",
@@ -400,7 +400,7 @@
   },
   {
     "alias": "skill/add",
-    "workflow": "kit-skill-authoring",
+    "workflow": "fnkit-skill-authoring",
     "arguments": "--add",
     "pack": "core",
     "decision": "merge",
@@ -409,7 +409,7 @@
   },
   {
     "alias": "skill/create",
-    "workflow": "kit-skill-authoring",
+    "workflow": "fnkit-skill-authoring",
     "arguments": "--create",
     "pack": "core",
     "decision": "merge",
@@ -418,7 +418,7 @@
   },
   {
     "alias": "skill/fix-logs",
-    "workflow": "kit-skill-authoring",
+    "workflow": "fnkit-skill-authoring",
     "arguments": "--fix-logs",
     "pack": "core",
     "decision": "merge",
@@ -427,7 +427,7 @@
   },
   {
     "alias": "skill/optimize",
-    "workflow": "kit-skill-authoring",
+    "workflow": "fnkit-skill-authoring",
     "arguments": "--optimize",
     "pack": "core",
     "decision": "merge",
@@ -436,7 +436,7 @@
   },
   {
     "alias": "test",
-    "workflow": "kit-test",
+    "workflow": "fnkit-test",
     "arguments": "",
     "pack": "core",
     "decision": "merge",
@@ -444,7 +444,7 @@
   },
   {
     "alias": "use-mcp",
-    "workflow": "kit-mcp",
+    "workflow": "fnkit-mcp",
     "arguments": "",
     "pack": "core",
     "decision": "merge",
@@ -453,7 +453,7 @@
   },
   {
     "alias": "watzup",
-    "workflow": "kit-status",
+    "workflow": "fnkit-status",
     "arguments": "",
     "pack": "core",
     "decision": "merge",

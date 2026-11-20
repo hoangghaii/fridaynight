@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: vercel-composition-patterns-positive-2
-context:
-  scaffold_script: fixture.sh

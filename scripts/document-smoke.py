@@ -25,7 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', default=None)
     args = parser.parse_args()
-    output = Path(args.output or tempfile.mkdtemp(prefix='agentkit-documents-')).resolve()
+    output = Path(args.output or tempfile.mkdtemp(prefix='fridaynight-documents-')).resolve()
     output.mkdir(parents=True, exist_ok=True)
     nested = output / 'nested working directory'
     nested.mkdir(exist_ok=True)
@@ -50,15 +50,15 @@ def main():
     doc.add_paragraph('Draft result')
     doc.save(output / 'sample.docx')
     unpacked = output / 'word-unpacked'
-    run('skills/docx/ooxml/scripts/unpack.py', output / 'sample.docx', unpacked, cwd=nested)
-    sys.path.insert(0, str(ROOT / 'skills/docx'))
+    run('skills/fn-docx/ooxml/scripts/unpack.py', output / 'sample.docx', unpacked, cwd=nested)
+    sys.path.insert(0, str(ROOT / 'skills/fn-docx'))
     from scripts.document import Document as Editor
-    editor = Editor(unpacked, author='AgentKit Engineer', initials='AK')
+    editor = Editor(unpacked, author='FridayNight', initials='AK')
     xml = editor['word/document.xml']
     node = xml.get_node(tag='w:t', contains='Draft result')
     xml.replace_node(node, '<w:t>Verified result</w:t>')
     editor.save(validate=False)
-    run('skills/docx/ooxml/scripts/pack.py', unpacked, output / 'edited.docx', cwd=nested)
+    run('skills/fn-docx/ooxml/scripts/pack.py', unpacked, output / 'edited.docx', cwd=nested)
     assert 'Verified result' in '\n'.join(p.text for p in Document(output / 'edited.docx').paragraphs)
 
     # PPTX: use original inventory and replacement scripts, then reopen native file.
@@ -69,14 +69,14 @@ def main():
     title.text_frame.paragraphs[0].font.size = Pt(30)
     deck.save(output / 'sample.pptx')
     inventory = output / 'inventory.json'
-    run('skills/pptx/scripts/inventory.py', output / 'sample.pptx', inventory, cwd=nested)
+    run('skills/fn-pptx/scripts/inventory.py', output / 'sample.pptx', inventory, cwd=nested)
     values = json.loads(inventory.read_text())
     first_slide = next(iter(values.values()))
     first_shape = next(iter(first_slide.values()))
     first_shape['paragraphs'] = [{'text': 'Verified presentation', 'font_size': 30}]
     replacements = output / 'replacements.json'
     replacements.write_text(json.dumps(values))
-    run('skills/pptx/scripts/replace.py', output / 'sample.pptx', replacements, output / 'edited.pptx', cwd=nested)
+    run('skills/fn-pptx/scripts/replace.py', output / 'sample.pptx', replacements, output / 'edited.pptx', cwd=nested)
     assert 'Verified presentation' in '\n'.join(s.text for s in Presentation(output / 'edited.pptx').slides[0].shapes if s.has_text_frame)
 
     # PDF: fill a native AcroForm through the preserved helper, then reread it.
@@ -90,7 +90,7 @@ def main():
     pdf.save()
     fields = output / 'fields.json'
     fields.write_text(json.dumps([{'field_id': 'status', 'page': 1, 'value': 'Verified result'}]))
-    run('skills/pdf/scripts/fill_fillable_fields.py', output / 'sample.pdf', fields, output / 'edited.pdf', cwd=nested)
+    run('skills/fn-pdf/scripts/fill_fillable_fields.py', output / 'sample.pdf', fields, output / 'edited.pdf', cwd=nested)
     assert PdfReader(output / 'edited.pdf').get_fields()['status']['/V'] == 'Verified result'
 
     # XLSX: edit an input and use the upgraded original recalc entrypoint.
@@ -106,7 +106,7 @@ def main():
     wb = load_workbook(output / 'sample.xlsx')
     wb.active['A2'] = 4
     wb.save(output / 'edited.xlsx')
-    result = json.loads(run('skills/xlsx/recalc.py', output / 'edited.xlsx', '60', cwd=nested))
+    result = json.loads(run('skills/fn-xlsx/recalc.py', output / 'edited.xlsx', '60', cwd=nested))
     assert result['status'] == 'success' and result['total_formulas'] == 1, result
     assert load_workbook(output / 'edited.xlsx', data_only=True).active['C2'].value == 12
 

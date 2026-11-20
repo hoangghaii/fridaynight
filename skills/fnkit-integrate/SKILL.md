@@ -1,0 +1,10 @@
+---
+name: fnkit-integrate
+description: "Implement a backend payment integration (SePay, Polar) with webhooks, verification and tests. Use when the user asks to add payments with one of these providers."
+---
+
+# fnkit-integrate
+
+Confirm the chosen provider, SDK version, data flow and project credentials handling. --polar selects Polar; --sepay selects SePay. Read the payment-integration references for that provider. Implement server-side verification, idempotency and clear failure handling. Test using fixtures or sandbox events. Preserve technical payment notifications.
+
+Treat mode flags as task parameters. Preserve user scope and existing instructions. Use equivalent host tools. Hand off the outcome, changed paths, checks and remaining uncertainty.

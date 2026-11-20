@@ -1,0 +1,16 @@
+{
+  "name": "fridaynight-platform",
+  "version": "3.0.0",
+  "description": "FridayNight DevOps, mobile and Shopify guidance.",
+  "author": {
+    "name": "FridayNight"
+  },
+  "license": "MIT",
+  "keywords": [
+    "fridaynight",
+    "platform"
+  ],
+  "dependencies": [
+    "fridaynight"
+  ]
+}

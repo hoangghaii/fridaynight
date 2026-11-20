@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parent.parent
-spec = importlib.util.spec_from_file_location('with_server', ROOT / 'skills/webapp-testing/scripts/with_server.py')
+spec = importlib.util.spec_from_file_location('with_server', ROOT / 'skills/fn-webapp-testing/scripts/with_server.py')
 helper = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(helper)
 

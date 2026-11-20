@@ -1,0 +1,16 @@
+{
+  "name": "fridaynight-quality",
+  "version": "3.0.0",
+  "description": "FridayNight opt-in test-driven development.",
+  "author": {
+    "name": "FridayNight"
+  },
+  "license": "MIT",
+  "keywords": [
+    "fridaynight",
+    "quality"
+  ],
+  "dependencies": [
+    "fridaynight"
+  ]
+}

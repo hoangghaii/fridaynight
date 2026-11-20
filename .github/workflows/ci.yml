@@ -21,8 +21,8 @@ jobs:
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with:
-          name: agentkit-engineer-${{ matrix.os }}
-          path: dist/agentkit-engineer.zip*
+          name: fridaynight-${{ matrix.os }}
+          path: dist/fridaynight.zip*
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
@@ -37,12 +37,12 @@ jobs:
           python-version: '3.14'
       - run: sudo apt-get update && sudo apt-get install -y libreoffice fonts-dejavu-core
       - run: pip install -r scripts/requirements-documents.txt
-      - run: python scripts/document-smoke.py --output /tmp/agentkit-document-checks
-      - run: python -m pytest -q skills/pdf/scripts/check_bounding_boxes_test.py -p no:cacheprovider
+      - run: python scripts/document-smoke.py --output /tmp/fridaynight-document-checks
+      - run: python -m pytest -q skills/fn-pdf/scripts/check_bounding_boxes_test.py -p no:cacheprovider
       - uses: actions/upload-artifact@v4
         with:
           name: document-verification
-          path: /tmp/agentkit-document-checks/render-*
+          path: /tmp/fridaynight-document-checks/render-*
   browser:
     runs-on: ubuntu-latest
     steps:
@@ -52,7 +52,7 @@ jobs:
           python-version: '3.14'
       - run: pip install playwright==1.64.1
       - run: python -m playwright install --with-deps chromium
-      - run: python skills/webapp-testing/scripts/with_server.py --server "python -m http.server 8765 --bind 127.0.0.1 --directory tests/fixtures/browser" --port 8765 -- python scripts/browser-smoke.py
+      - run: python skills/fn-webapp-testing/scripts/with_server.py --server "python -m http.server 8765 --bind 127.0.0.1 --directory tests/fixtures/browser" --port 8765 -- python scripts/browser-smoke.py
   preserved-helpers:
     runs-on: ubuntu-latest
     steps:
@@ -61,9 +61,9 @@ jobs:
         with:
           python-version: '3.14'
       - run: pip install -r scripts/requirements-helper-tests.txt
-      - run: python -m pytest -q skills/*/scripts/tests/test_*.py skills/pdf/scripts/check_bounding_boxes_test.py -p no:cacheprovider
+      - run: python -m pytest -q skills/*/scripts/tests/test_*.py skills/fn-pdf/scripts/check_bounding_boxes_test.py -p no:cacheprovider
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node skills/docs-seeker/scripts/tests/test-detect-topic.js
-      - run: node skills/docs-seeker/scripts/tests/test-analyze-llms.js
+      - run: node skills/fn-docs-seeker/scripts/tests/test-detect-topic.js
+      - run: node skills/fn-docs-seeker/scripts/tests/test-analyze-llms.js

@@ -18,7 +18,7 @@ test('search advises explicit dependency search and permits build/debug commands
   }
 });
 test('modularization resolves relative paths and Codex patch payloads',t=>{
-  const p=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit-hook '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
+  const p=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight-hook '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
   write(path.join(p,'large.js'),'const x=1;\n'.repeat(205));
   for(const input of [{file_path:'large.js'},{command:'*** Begin Patch\n*** Update File: large.js\n@@\n*** End Patch'}]) {
     const result=run('modularization',{cwd:p,tool_input:input});assert.equal(result.status,0);assert.match(result.stdout,/205|206/);
@@ -26,7 +26,7 @@ test('modularization resolves relative paths and Codex patch payloads',t=>{
   assert.equal(run('modularization',{cwd:p,tool_input:{file_path:'missing'}}).stdout,'');
 });
 test('installed hook launcher works from a nested directory with spaces',t=>{
-  const p=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit hook project '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
+  const p=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight hook project '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
   install(p,['core'],['codex','claude']);const cwd=path.join(p,'src','nested');fs.mkdirSync(cwd,{recursive:true});
   for(const rel of ['.codex/hooks.json','.claude/settings.json']) {
     const config=JSON.parse(fs.readFileSync(path.join(p,rel),'utf8'));
@@ -38,7 +38,7 @@ test('guard blocks destructive commands and secret access but allows normal work
   for(const host of ['codex','claude']) {
     for(const command of ['rm -rf /','rm -rf ~','rm -fr .','sudo rm -rf $HOME','git push --force origin main','git push -f','git reset --hard HEAD~1','git clean -fdx','cat .env','tail -n 5 config/.env.local']) {
       const result=run('pre',{tool_input:{command}},host);
-      assert.equal(result.status,2,`${host}: ${command}`);assert.match(result.stderr,/AgentKit guard/);
+      assert.equal(result.status,2,`${host}: ${command}`);assert.match(result.stderr,/FridayNight guard/);
     }
     for(const command of ['rm -rf ./dist','rm -rf node_modules','git push --force-with-lease origin feature','git push origin main','git reset --soft HEAD~1','cat .env.example','npm test','cp .env.example .env']) {
       const result=run('pre',{tool_input:{command}},host);
@@ -50,28 +50,28 @@ test('guard blocks destructive commands and secret access but allows normal work
   assert.equal(run('pre',{tool_name:'apply_patch',tool_input:{command:'*** Begin Patch\n*** Update File: .env\n*** End Patch'}}).status,2);
 });
 test('guard rules can be allowed through the installed config',t=>{
-  const p=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit guard '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
+  const p=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight guard '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
   install(p,['core'],['claude']);
-  const installed=path.join(p,'.agentkit/hooks/adapter.cjs');
+  const installed=path.join(p,'.fridaynight/hooks/adapter.cjs');
   const call=command=>spawnSync(process.execPath,[installed,'claude','pre'],{input:JSON.stringify({tool_input:{command}}),encoding:'utf8'});
   assert.equal(call('git reset --hard').status,2);
-  write(path.join(p,'.agentkit/config.json'),JSON.stringify({guard:{allow:['reset-hard']}}));
+  write(path.join(p,'.fridaynight/config.json'),JSON.stringify({guard:{allow:['reset-hard']}}));
   assert.equal(call('git reset --hard').status,0);assert.equal(call('cat .env').status,2);
-  write(path.join(p,'.agentkit/config.json'),JSON.stringify({guard:false}));
+  write(path.join(p,'.fridaynight/config.json'),JSON.stringify({guard:false}));
   assert.equal(call('cat .env').status,0);
 });
 test('large-file advice targets source files once per session',t=>{
-  const p=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit-hook '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
+  const p=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight-hook '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
   write(path.join(p,'big.md'),'line\n'.repeat(400));write(path.join(p,'big.ts'),'x;\n'.repeat(400));
   assert.equal(run('post',{cwd:p,tool_input:{file_path:'big.md'}}).stdout,'');
-  const session=`test-${process.pid}-${Date.now()}`;t.after(()=>fs.rmSync(path.join(os.tmpdir(),`agentkit-hook-${session}.json`),{force:true}));
+  const session=`test-${process.pid}-${Date.now()}`;t.after(()=>fs.rmSync(path.join(os.tmpdir(),`fridaynight-hook-${session}.json`),{force:true}));
   assert.match(run('post',{cwd:p,session_id:session,tool_input:{file_path:'big.ts'}}).stdout,/big\.ts has 401 lines/);
   assert.equal(run('post',{cwd:p,session_id:session,tool_input:{file_path:'big.ts'}}).stdout,'');
 });
 test('session start surfaces the newest plan with open todos',t=>{
-  const p=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit session '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
+  const p=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight session '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
   install(p,['core'],['claude']);
-  const installed=path.join(p,'.agentkit/hooks/adapter.cjs');
+  const installed=path.join(p,'.fridaynight/hooks/adapter.cjs');
   const call=()=>spawnSync(process.execPath,[installed,'claude','session'],{input:'{}',encoding:'utf8'});
   assert.equal(call().stdout,'');
   write(path.join(p,'plans/20261101-0900-old/plan.md'),'# Old\n- [ ] stale\n');
@@ -85,17 +85,17 @@ test('session start surfaces the newest plan with open todos',t=>{
   assert.match(JSON.parse(call().stdout).hookSpecificOutput.additionalContext,/20261101-0900-old/);
 });
 test('session start hints prismantis on Claude startup until installed or declined',t=>{
-  const home=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit state '));t.after(()=>fs.rmSync(home,{recursive:true,force:true}));
-  const env={...process.env,AGENTKIT_STATE_DIR:path.join(home,'agentkit'),CLAUDE_CONFIG_DIR:path.join(home,'claude')};
-  const stateFile=path.join(home,'agentkit','state.json');
+  const home=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight state '));t.after(()=>fs.rmSync(home,{recursive:true,force:true}));
+  const env={...process.env,FRIDAYNIGHT_STATE_DIR:path.join(home,'fridaynight'),CLAUDE_CONFIG_DIR:path.join(home,'claude')};
+  const stateFile=path.join(home,'fridaynight','state.json');
   const call=(payload,host='claude')=>spawnSync(process.execPath,[adapter,host,'session'],{input:JSON.stringify(payload),encoding:'utf8',env});
   const flag=(...args)=>spawnSync(process.execPath,[adapter,'claude','flag',...args],{encoding:'utf8',env});
   const hint=r=>{assert.equal(r.status,0,r.stderr);return r.stdout?JSON.parse(r.stdout).systemMessage:undefined;};
-  assert.match(hint(call({source:'startup'})),/prismantis.*\/kit-prismantis/);
+  assert.match(hint(call({source:'startup'})),/prismantis.*\/fnkit-prismantis/);
   for(const source of ['resume','clear','compact',undefined])assert.equal(hint(call({source})),undefined,String(source));
   assert.equal(hint(call({source:'startup'},'codex')),undefined);
   const plugin=spawnSync(process.execPath,[adapter,'claude','session'],{input:'{"source":"startup"}',encoding:'utf8',env:{...env,CLAUDE_PLUGIN_ROOT:ROOT,CLAUDE_PROJECT_DIR:home}});
-  assert.match(hint(plugin),/\/agentkit:kit-prismantis/);
+  assert.match(hint(plugin),/\/fridaynight:fnkit-prismantis/);
   // A corrupt state file still yields the default (remind) without failing the session.
   write(stateFile,'{broken');assert.match(hint(call({source:'startup'})),/prismantis/);
   write(stateFile,JSON.stringify({other:1}));
@@ -112,12 +112,12 @@ test('session start hints prismantis on Claude startup until installed or declin
   for(const args of [['prismantis','bogus'],['other','installed'],[]])assert.equal(flag(...args).status,1);
 });
 test('session start combines the plan context and the prismantis hint in one JSON object',t=>{
-  const p=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit session hint '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
+  const p=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight session hint '));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));
   install(p,['core'],['claude']);
   write(path.join(p,'plans/20261105-1000-auth/plan.md'),'# Auth\n- [ ] todo\n');
-  const env={...process.env,AGENTKIT_STATE_DIR:path.join(p,'state'),CLAUDE_CONFIG_DIR:path.join(p,'claude')};
-  const r=spawnSync(process.execPath,[path.join(p,'.agentkit/hooks/adapter.cjs'),'claude','session'],{input:'{"source":"startup"}',encoding:'utf8',env});
+  const env={...process.env,FRIDAYNIGHT_STATE_DIR:path.join(p,'state'),CLAUDE_CONFIG_DIR:path.join(p,'claude')};
+  const r=spawnSync(process.execPath,[path.join(p,'.fridaynight/hooks/adapter.cjs'),'claude','session'],{input:'{"source":"startup"}',encoding:'utf8',env});
   const out=JSON.parse(r.stdout);
   assert.match(out.hookSpecificOutput.additionalContext,/20261105-1000-auth/);
-  assert.match(out.systemMessage,/\/kit-prismantis/);
+  assert.match(out.systemMessage,/\/fnkit-prismantis/);
 });

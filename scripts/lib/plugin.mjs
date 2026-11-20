@@ -3,19 +3,19 @@ import path from 'node:path';
 import {ROOT,walk,readJSON} from './source.mjs';
 import {skillFiles,claudeAgent,commandBody} from './render.mjs';
 // Claude Code plugin marketplace: one self-contained plugin per pack under plugins/, generated from
-// canonical source. Core is `agentkit`; other packs are `agentkit-<pack>` and depend on core.
-export const MARKETPLACE='agentkit';
-export const pluginName=pack=>pack==='core'?'agentkit':`agentkit-${pack}`;
+// canonical source. Core is `fridaynight`; other packs are `fridaynight-<pack>` and depend on core.
+export const MARKETPLACE='fridaynight';
+export const pluginName=pack=>pack==='core'?'fridaynight':`fridaynight-${pack}`;
 const descriptions={
-  core:'AgentKit workflows (plan, implement, debug, fix, test, review), focused subagents and safety hooks.',
-  web:'AgentKit frontend, design, accessibility, browser testing, Three.js and React/Next.js guidance.',
-  'backend-data':'AgentKit backend, databases, Better Auth, payments and Postgres guidance.',
-  platform:'AgentKit DevOps, mobile and Shopify guidance.',
-  documents:'AgentKit DOCX, PDF, PPTX and XLSX tools, and editorial HTML/SVG diagrams.',
-  'ai-media':'AgentKit Gemini/ADK, image, audio and video tools.',
-  motion:'AgentKit programmatic video: Remotion, Manim, explainer and data videos, motion principles.',
-  quality:'AgentKit opt-in test-driven development.',
-  orchestration:'AgentKit plan autopilot: Codex implements each phase, Claude tests, fixes and gates it.',
+  core:'FridayNight workflows (plan, implement, debug, fix, test, review), focused subagents and safety hooks.',
+  web:'FridayNight frontend, design, accessibility, browser testing, Three.js and React/Next.js guidance.',
+  'backend-data':'FridayNight backend, databases, Better Auth, payments and Postgres guidance.',
+  platform:'FridayNight DevOps, mobile and Shopify guidance.',
+  documents:'FridayNight DOCX, PDF, PPTX and XLSX tools, and editorial HTML/SVG diagrams.',
+  'ai-media':'FridayNight Gemini/ADK, image, audio and video tools.',
+  motion:'FridayNight programmatic video: Remotion, Manim, explainer and data videos, motion principles.',
+  quality:'FridayNight opt-in test-driven development.',
+  orchestration:'FridayNight plan autopilot: Codex implements each phase, Claude tests, fixes and gates it.',
 };
 const posix=p=>p.split(path.sep).join('/');
 // skills/common holds the Gemini key helper (ai-media) and the Office renderer (documents).
@@ -24,8 +24,8 @@ const commonPacks=new Set(['ai-media','documents']);
 export function pluginInstructions() {
   const text=fs.readFileSync(path.join(ROOT,'kit/project.md'),'utf8');
   const out=text
-    .replace(/\(Codex `\$kit-plan`, Claude `\/kit-plan` or the installed aliases\)/,'(`/agentkit:kit-plan`, or aliases such as `/agentkit:plan-fast` and `/agentkit:fix-ci`)')
-    .replace('Workflow details are in `.agentkit/workflows/`.','Workflow details are in `{{PLUGIN_ROOT}}/workflows/`.');
+    .replace(/\(Codex `\$fnkit-plan`, Claude `\/fnkit-plan` or the installed aliases\)/,'(`/fridaynight:fnkit-plan`, or aliases such as `/fridaynight:plan-fast` and `/fridaynight:fix-ci`)')
+    .replace('Workflow details are in `.fridaynight/workflows/`.','Workflow details are in `{{PLUGIN_ROOT}}/workflows/`.');
   if(out===text||!out.includes('{{PLUGIN_ROOT}}'))throw new Error('kit/project.md no longer matches the plugin instruction rewrite');
   return out;
 }
@@ -55,10 +55,10 @@ function evalCases(skills,trigger) {
   }
   return files;
 }
-// A CLI install puts kit files in <project>/.agentkit/; the core plugin ships them at its own root.
+// A CLI install puts kit files in <project>/.fridaynight/; the core plugin ships them at its own root.
 // Claude substitutes ${CLAUDE_PLUGIN_ROOT} in skill Markdown, so rewrite those paths for the plugin copy.
-// A quoted adapter path (kit-prismantis runs the flag command) points at the plugin's own hook adapter.
-const pluginPaths=data=>Buffer.from(data.toString().replace(/`\.agentkit\/(templates|workflows)\//g,'`${CLAUDE_PLUGIN_ROOT}/$1/').replaceAll('".agentkit/hooks/adapter.cjs"','"${CLAUDE_PLUGIN_ROOT}/hooks/adapter.cjs"'));
+// A quoted adapter path (fnkit-prismantis runs the flag command) points at the plugin's own hook adapter.
+const pluginPaths=data=>Buffer.from(data.toString().replace(/`\.fridaynight\/(templates|workflows)\//g,'`${CLAUDE_PLUGIN_ROOT}/$1/').replaceAll('".fridaynight/hooks/adapter.cjs"','"${CLAUDE_PLUGIN_ROOT}/hooks/adapter.cjs"'));
 export function renderPlugins() {
   const out=new Map(),add=(rel,data)=>out.set(rel,Buffer.isBuffer(data)?data:Buffer.from(data));
   const packs=readJSON(path.join(ROOT,'kit/packs.json')),agents=readJSON(path.join(ROOT,'kit/agents.json'));
@@ -69,9 +69,9 @@ export function renderPlugins() {
     for(const skill of [...skills,...(commonPacks.has(pack)?['common']:[])])for(const [rel,data] of skillFiles(skill))add(`${base}/skills/${skill}/${rel}`,pack==='core'&&rel.endsWith('.md')?pluginPaths(data):data);
     for(const agent of agents.filter(a=>a.pack===pack))add(`${base}/agents/${agent.name}.md`,claudeAgent(agent));
     const map={};
-    // Plugin commands are flat: /agentkit:plan-fast instead of the project alias /plan:fast.
-    for(const c of commands.filter(c=>c.pack===pack))map[c.alias.replaceAll('/','-')]={content:commandBody(c),description:`AgentKit ${c.workflow}${c.arguments?' '+c.arguments:''}`,...(c.argumentHint?{argumentHint:c.argumentHint}:{})};
-    const manifest={name,version,description:descriptions[pack],author:{name:'AgentKit Engineer'},license:'MIT',keywords:['agentkit',pack],
+    // Plugin commands are flat: /fridaynight:plan-fast instead of the project alias /plan:fast.
+    for(const c of commands.filter(c=>c.pack===pack))map[c.alias.replaceAll('/','-')]={content:commandBody(c),description:`FridayNight ${c.workflow}${c.arguments?' '+c.arguments:''}`,...(c.argumentHint?{argumentHint:c.argumentHint}:{})};
+    const manifest={name,version,description:descriptions[pack],author:{name:'FridayNight'},license:'MIT',keywords:['fridaynight',pack],
       ...(pack==='core'?{}:{dependencies:[pluginName('core')]}),...(Object.keys(map).length?{commands:map}:{})};
     add(`${base}/.claude-plugin/plugin.json`,JSON.stringify(manifest,null,2)+'\n');
     if(pack==='core') {
@@ -80,7 +80,7 @@ export function renderPlugins() {
       add(`${base}/hooks/adapter.cjs`,fs.readFileSync(path.join(ROOT,'hooks/adapter.cjs')));
       for(const f of walk(path.join(ROOT,'workflows')))add(`${base}/workflows/${path.basename(f)}`,fs.readFileSync(f));
       // Ship the MCP examples and shared Git templates. The statusline launcher looks for a CLI install
-      // (.agentkit/templates/statusline) and plugins cannot set statusLine, so it stays CLI-only.
+      // (.fridaynight/templates/statusline) and plugins cannot set statusLine, so it stays CLI-only.
       for(const f of walk(path.join(ROOT,'templates')).filter(f=>/-mcp\.[a-z]+\.example$/.test(f)))add(`${base}/templates/${path.basename(f)}`,fs.readFileSync(f));
       for(const f of walk(path.join(ROOT,'templates/git')))add(`${base}/templates/git/${path.basename(f)}`,fs.readFileSync(f));
       add(`${base}/instructions.md`,pluginInstructions());
@@ -88,6 +88,6 @@ export function renderPlugins() {
     for(const [rel,data] of evalCases(skills,trigger))add(`${base}/${rel}`,data);
     entries.push({name,source:`./${base}`,description:descriptions[pack],category:'development'});
   }
-  add('.claude-plugin/marketplace.json',JSON.stringify({name:MARKETPLACE,owner:{name:'AgentKit Engineer'},description:'AgentKit Engineer skills, subagents and hooks for Claude Code, one plugin per pack.',plugins:entries},null,2)+'\n');
+  add('.claude-plugin/marketplace.json',JSON.stringify({name:MARKETPLACE,owner:{name:'FridayNight'},description:'FridayNight skills, subagents and hooks for Claude Code, one plugin per pack.',plugins:entries},null,2)+'\n');
   return out;
 }

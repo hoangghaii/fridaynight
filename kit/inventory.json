@@ -1,37 +1,37 @@
 [
   {
     "old": ".claude/skills/aesthetic/SKILL.md",
-    "new": "skills/aesthetic",
+    "new": "skills/fn-aesthetic",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/ai-multimodal/SKILL.md",
-    "new": "skills/ai-multimodal",
+    "new": "skills/fn-ai-multimodal",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/backend-development/SKILL.md",
-    "new": "skills/backend-development",
+    "new": "skills/fn-backend-development",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/better-auth/SKILL.md",
-    "new": "skills/better-auth",
+    "new": "skills/fn-better-auth",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/chrome-devtools/SKILL.md",
-    "new": "skills/chrome-devtools",
+    "new": "skills/fn-chrome-devtools",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/claude-code/skill.md",
-    "new": "skills/claude-code",
+    "new": "skills/fn-claude-code",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
@@ -43,7 +43,7 @@
   },
   {
     "old": ".claude/skills/databases/SKILL.md",
-    "new": "skills/databases",
+    "new": "skills/fn-databases",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
@@ -55,61 +55,61 @@
   },
   {
     "old": ".claude/skills/devops/SKILL.md",
-    "new": "skills/devops",
+    "new": "skills/fn-devops",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/docs-seeker/SKILL.md",
-    "new": "skills/docs-seeker",
+    "new": "skills/fn-docs-seeker",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/document-skills/docx/SKILL.md",
-    "new": "skills/docx",
+    "new": "skills/fn-docx",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/document-skills/pdf/SKILL.md",
-    "new": "skills/pdf",
+    "new": "skills/fn-pdf",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/document-skills/pptx/SKILL.md",
-    "new": "skills/pptx",
+    "new": "skills/fn-pptx",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/document-skills/xlsx/SKILL.md",
-    "new": "skills/xlsx",
+    "new": "skills/fn-xlsx",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/frontend-design/SKILL.md",
-    "new": "skills/frontend-design",
+    "new": "skills/fn-frontend-design",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/frontend-development/SKILL.md",
-    "new": "skills/frontend-development",
+    "new": "skills/fn-frontend-development",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/google-adk-python/SKILL.md",
-    "new": "skills/google-adk-python",
+    "new": "skills/fn-google-adk-python",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/mcp-builder/SKILL.md",
-    "new": "skills/mcp-builder",
+    "new": "skills/fn-mcp-builder",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
@@ -121,19 +121,19 @@
   },
   {
     "old": ".claude/skills/media-processing/SKILL.md",
-    "new": "skills/media-processing",
+    "new": "skills/fn-media-processing",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/mobile-development/SKILL.md",
-    "new": "skills/mobile-development",
+    "new": "skills/fn-mobile-development",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/payment-integration/SKILL.md",
-    "new": "skills/payment-integration",
+    "new": "skills/fn-payment-integration",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
@@ -145,37 +145,37 @@
   },
   {
     "old": ".claude/skills/problem-solving/SKILL.md",
-    "new": "skills/problem-solving",
+    "new": "skills/fn-problem-solving",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/repomix/SKILL.md",
-    "new": "skills/repomix",
+    "new": "skills/fn-repomix",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/research/SKILL.md",
-    "new": "skills/research",
+    "new": "skills/fn-research",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/sequential-thinking/SKILL.md",
-    "new": "skills/sequential-thinking",
+    "new": "skills/fn-sequential-thinking",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/shopify/SKILL.md",
-    "new": "skills/shopify",
+    "new": "skills/fn-shopify",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/skill-creator/SKILL.md",
-    "new": "skills/kit-skill-authoring",
+    "new": "skills/fnkit-skill-authoring",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
@@ -187,19 +187,19 @@
   },
   {
     "old": ".claude/skills/threejs/SKILL.md",
-    "new": "skills/threejs",
+    "new": "skills/fn-threejs",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/ui-styling/SKILL.md",
-    "new": "skills/ui-styling",
+    "new": "skills/fn-ui-styling",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   },
   {
     "old": ".claude/skills/web-frameworks/SKILL.md",
-    "new": "skills/web-frameworks",
+    "new": "skills/fn-web-frameworks",
     "decision": "revise",
     "reason": "Shared portable skill; preserve bundled resources"
   }

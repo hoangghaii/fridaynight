@@ -16,7 +16,7 @@ test('marketplace lists one valid plugin per pack and non-core plugins depend on
   for(const entry of market.plugins) {
     const manifest=JSON.parse(text(`${entry.source.slice(2)}/.claude-plugin/plugin.json`));
     assert.equal(manifest.name,entry.name);
-    assert.deepEqual(manifest.dependencies,entry.name==='agentkit'?undefined:['agentkit']);
+    assert.deepEqual(manifest.dependencies,entry.name==='fridaynight'?undefined:['fridaynight']);
     for(const name of Object.keys(manifest.commands||{}))assert.match(name,/^[a-z0-9-]+$/);
   }
 });
@@ -28,35 +28,35 @@ test('every pack skill and role is in its plugin, with read-only tools preserved
     const meta=yaml(md.match(/^---\n([\s\S]*?)\n---\n/)[1]);
     if(role.readOnly)assert.ok(!/\b(Write|Edit)\b/.test(meta.tools),role.name);
   }
-  assert.ok(files.has('plugins/agentkit-ai-media/skills/common/api_key_helper.py'));
-  assert.ok(files.has('plugins/agentkit-documents/skills/common/render_office.py'));
-  assert.equal(files.has('plugins/agentkit-web/skills/common/api_key_helper.py'),false);
-  assert.ok(files.has('plugins/agentkit-motion/skills/remotion-video/scripts/probe-mp4.sh'));
-  assert.ok(files.has('plugins/agentkit-motion/skills/manim/scripts/contact-sheet.sh'));
+  assert.ok(files.has('plugins/fridaynight-ai-media/skills/common/api_key_helper.py'));
+  assert.ok(files.has('plugins/fridaynight-documents/skills/common/render_office.py'));
+  assert.equal(files.has('plugins/fridaynight-web/skills/common/api_key_helper.py'),false);
+  assert.ok(files.has('plugins/fridaynight-motion/skills/fn-remotion-video/scripts/probe-mp4.sh'));
+  assert.ok(files.has('plugins/fridaynight-motion/skills/fn-manim/scripts/contact-sheet.sh'));
 });
 test('core plugin hooks use the plugin root and instructions are rewritten for plugin names',()=>{
-  const hooks=JSON.parse(text('plugins/agentkit/hooks/hooks.json')).hooks;
+  const hooks=JSON.parse(text('plugins/fridaynight/hooks/hooks.json')).hooks;
   for(const event of ['SessionStart','PreToolUse','PostToolUse'])assert.match(hooks[event][0].hooks[0].command,/^node "\$\{CLAUDE_PLUGIN_ROOT\}\/hooks\/adapter\.cjs" claude (session|pre|post)$/);
-  const instructions=text('plugins/agentkit/instructions.md');
-  assert.match(instructions,/\/agentkit:kit-plan/);assert.match(instructions,/\{\{PLUGIN_ROOT\}\}\/workflows\//);
-  assert.doesNotMatch(instructions,/\.agentkit\/workflows/);
+  const instructions=text('plugins/fridaynight/instructions.md');
+  assert.match(instructions,/\/fridaynight:fnkit-plan/);assert.match(instructions,/\{\{PLUGIN_ROOT\}\}\/workflows\//);
+  assert.doesNotMatch(instructions,/\.fridaynight\/workflows/);
 });
 test('plugin skills point at shipped plugin files, not CLI install paths',()=>{
-  for(const [rel,data] of files)if(rel.startsWith('plugins/')&&rel.endsWith('.md'))assert.doesNotMatch(data.toString(),/`\.agentkit\/(templates|workflows)\//,rel);
-  const prismantis=text('plugins/agentkit/skills/kit-prismantis/SKILL.md');
+  for(const [rel,data] of files)if(rel.startsWith('plugins/')&&rel.endsWith('.md'))assert.doesNotMatch(data.toString(),/`\.fridaynight\/(templates|workflows)\//,rel);
+  const prismantis=text('plugins/fridaynight/skills/fnkit-prismantis/SKILL.md');
   assert.match(prismantis,/"\$\{CLAUDE_PLUGIN_ROOT\}\/hooks\/adapter\.cjs" claude flag prismantis/);
-  assert.doesNotMatch(prismantis,/\.agentkit\/hooks/);
-  assert.ok(files.has('plugins/agentkit/hooks/adapter.cjs'));
-  const mcp=text('plugins/agentkit/skills/kit-mcp/SKILL.md');
+  assert.doesNotMatch(prismantis,/\.fridaynight\/hooks/);
+  assert.ok(files.has('plugins/fridaynight/hooks/adapter.cjs'));
+  const mcp=text('plugins/fridaynight/skills/fnkit-mcp/SKILL.md');
   assert.match(mcp,/`\$\{CLAUDE_PLUGIN_ROOT\}\/templates\/`/);
-  assert.ok(files.has('plugins/agentkit/templates/claude-mcp.json.example'));
+  assert.ok(files.has('plugins/fridaynight/templates/claude-mcp.json.example'));
   // The CLI install keeps the project-relative path, where render() places the templates.
-  assert.match(fs.readFileSync(path.join(ROOT,'skills/kit-mcp/SKILL.md'),'utf8'),/`\.agentkit\/templates\/`/);
+  assert.match(fs.readFileSync(path.join(ROOT,'skills/fnkit-mcp/SKILL.md'),'utf8'),/`\.fridaynight\/templates\/`/);
 });
 test('core plugin ships shared Git templates with their directory preserved',()=>{
   for(const name of ['pull_request_template.md','gitmessage']) {
-    assert.equal(text(`plugins/agentkit/templates/git/${name}`),fs.readFileSync(path.join(ROOT,'templates/git',name),'utf8'));
-    assert.equal(files.has(`plugins/agentkit/templates/${name}`),false);
+    assert.equal(text(`plugins/fridaynight/templates/git/${name}`),fs.readFileSync(path.join(ROOT,'templates/git',name),'utf8'));
+    assert.equal(files.has(`plugins/fridaynight/templates/${name}`),false);
   }
 });
 test('routing evals cover every skill with positive and near-miss negative cases',()=>{
@@ -80,22 +80,22 @@ test('routing evals cover every skill with positive and near-miss negative cases
   }
 });
 test('plugin hook injects instructions and reads project config only in plugin mode',t=>{
-  const root=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit plugin '));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
-  const plugin=path.join(root,'cache','agentkit'),project=path.join(root,'project');
-  for(const [rel,data] of files)if(rel.startsWith('plugins/agentkit/hooks/')||rel==='plugins/agentkit/instructions.md')write(path.join(plugin,rel.slice('plugins/agentkit/'.length)),data);
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight plugin '));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const plugin=path.join(root,'cache','fridaynight'),project=path.join(root,'project');
+  for(const [rel,data] of files)if(rel.startsWith('plugins/fridaynight/hooks/')||rel==='plugins/fridaynight/instructions.md')write(path.join(plugin,rel.slice('plugins/fridaynight/'.length)),data);
   fs.mkdirSync(project,{recursive:true});
   const run=(mode,input,env={})=>spawnSync(process.execPath,[path.join(plugin,'hooks/adapter.cjs'),'claude',mode],{input:JSON.stringify(input),encoding:'utf8',cwd:project,env:{...process.env,CLAUDE_PLUGIN_ROOT:plugin,CLAUDE_PROJECT_DIR:project,...env}});
   const context=JSON.parse(run('session',{}).stdout).hookSpecificOutput.additionalContext;
-  assert.match(context,/# AgentKit Engineer/);assert.ok(context.includes(plugin.split(path.sep).join('/')+'/workflows/'));
+  assert.match(context,/# FridayNight/);assert.ok(context.includes(plugin.split(path.sep).join('/')+'/workflows/'));
   write(path.join(project,'plans/20261105-1000-x/plan.md'),'- [ ] todo\n');
   // A finished plan archived by autopilot is never reported as the active plan.
   write(path.join(project,'plans/archived/20261106-1000-done/plan.md'),'- [ ] todo\n');
   write(path.join(project,'plans/archived/20261106-1000-done/phase-01-x.md'),'- [ ] todo\n');
-  assert.match(JSON.parse(run('session',{}).stdout).hookSpecificOutput.additionalContext,/AgentKit Engineer[\s\S]*Active AgentKit plan: plans\/20261105-1000-x\/plan\.md/);
-  write(path.join(project,'.agentkit/manifest.json'),'{}');
-  assert.doesNotMatch(JSON.parse(run('session',{}).stdout).hookSpecificOutput.additionalContext,/# AgentKit Engineer/);
+  assert.match(JSON.parse(run('session',{}).stdout).hookSpecificOutput.additionalContext,/FridayNight[\s\S]*Active FridayNight plan: plans\/20261105-1000-x\/plan\.md/);
+  write(path.join(project,'.fridaynight/manifest.json'),'{}');
+  assert.doesNotMatch(JSON.parse(run('session',{}).stdout).hookSpecificOutput.additionalContext,/# FridayNight/);
   assert.equal(run('pre',{tool_input:{command:'git reset --hard'}}).status,2);
-  write(path.join(project,'.agentkit/config.json'),JSON.stringify({guard:{allow:['reset-hard']}}));
+  write(path.join(project,'.fridaynight/config.json'),JSON.stringify({guard:{allow:['reset-hard']}}));
   assert.equal(run('pre',{tool_input:{command:'git reset --hard'}}).status,0);
   // Without the matching plugin root the copy behaves as an installed adapter and injects nothing.
   assert.equal(run('session',{},{CLAUDE_PLUGIN_ROOT:''}).stdout,'');

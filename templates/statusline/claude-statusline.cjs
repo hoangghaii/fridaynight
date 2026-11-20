@@ -57,7 +57,7 @@ function rateLimit(label, window) {
 
 // Optional local integration only: never fetch/install a package from a statusline.
 function ccusageCost() {
-    if (!['1', 'true'].includes(env.AGENTKIT_CCUSAGE || '')) return '';
+    if (!['1', 'true'].includes(env.FRIDAYNIGHT_CCUSAGE || '')) return '';
     try {
         const blocks = JSON.parse(exec('ccusage blocks --json') || '{}');
         const active = blocks.blocks?.find((b) => b.isActive === true);
@@ -123,7 +123,7 @@ function sessionCwd(file) {
 }
 
 // Codex usage from local session logs: limits from the newest log of any project; tokens and
-// context from the newest session that ran inside the current project (e.g. a kit-autopilot handoff).
+// context from the newest session that ran inside the current project (e.g. a fnkit-autopilot handoff).
 function codexUsage(projectDir) {
     try {
         const home = env.CODEX_HOME || path.join(os.homedir(), '.codex');

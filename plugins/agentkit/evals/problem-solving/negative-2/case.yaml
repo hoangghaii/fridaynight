@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: problem-solving-negative-2
-context:
-  scaffold_script: fixture.sh

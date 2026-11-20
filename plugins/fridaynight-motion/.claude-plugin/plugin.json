@@ -1,0 +1,16 @@
+{
+  "name": "fridaynight-motion",
+  "version": "3.0.0",
+  "description": "FridayNight programmatic video: Remotion, Manim, explainer and data videos, motion principles.",
+  "author": {
+    "name": "FridayNight"
+  },
+  "license": "MIT",
+  "keywords": [
+    "fridaynight",
+    "motion"
+  ],
+  "dependencies": [
+    "fridaynight"
+  ]
+}

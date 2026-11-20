@@ -20,7 +20,7 @@ with sync_playwright() as tool:
         expect(page.get_by_role('status')).to_have_text('Saved')
         expect(page.get_by_role('status')).to_be_visible()
         assert not errors, errors
-        output = Path(os.environ.get('BROWSER_OUTPUT', '/tmp/agentkit-browser-smoke.png'))
+        output = Path(os.environ.get('BROWSER_OUTPUT', '/tmp/fridaynight-browser-smoke.png'))
         page.screenshot(path=str(output))
         print(json.dumps({'ok': True, 'state': 'Saved', 'consoleErrors': errors, 'screenshot': str(output)}))
     finally:

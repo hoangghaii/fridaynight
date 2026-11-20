@@ -6,7 +6,7 @@ export async function checkUpstreams({offline=false}={}) {
   const repos=[...new Set(pins.map(p=>p.repository))],heads=new Map();
   await Promise.allSettled(repos.map(async repo=>{
     try {
-      const response=await fetch(`https://api.github.com/repos/${repo.replace('https://github.com/','')}/commits/HEAD`,{headers:{Accept:'application/vnd.github+json','User-Agent':'AgentKit-Engineer'},signal:AbortSignal.timeout(5000)});
+      const response=await fetch(`https://api.github.com/repos/${repo.replace('https://github.com/','')}/commits/HEAD`,{headers:{Accept:'application/vnd.github+json','User-Agent':'FridayNight-Engineer'},signal:AbortSignal.timeout(5000)});
       if(!response.ok)throw new Error(`HTTP ${response.status}`);
       heads.set(repo,(await response.json()).sha);
     }catch(error){heads.set(repo,{error:error.message});}

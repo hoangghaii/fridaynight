@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {parsePhaseTable,countTodos,buildMermaid,loadPlan,renderHtml,ensureGitignore} from '../skills/kit-plan/scripts/render-plan.mjs';
+import {parsePhaseTable,countTodos,buildMermaid,loadPlan,renderHtml,ensureGitignore} from '../skills/fnkit-plan/scripts/render-plan.mjs';
 import {ROOT} from '../scripts/lib/source.mjs';
 
-const SCRIPT=path.join(ROOT,'skills/kit-plan/scripts/render-plan.mjs');
+const SCRIPT=path.join(ROOT,'skills/fnkit-plan/scripts/render-plan.mjs');
 const tmpPlan=files=>{
-  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit-plan-'));
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight-plan-'));
   for(const [name,text] of Object.entries(files))fs.writeFileSync(path.join(dir,name),text);
   return dir;
 };
@@ -94,7 +94,7 @@ test('CLI writes plan.html, prints its path and fails without plan.md',()=>{
   assert.equal(ok.stdout.trim(),path.join(dir,'plan.html'));
   assert.match(ok.stderr,/phase file not found: phase-03-missing\.md/);
   assert.match(fs.readFileSync(path.join(dir,'plan.html'),'utf8'),/<title>Plan: demo<\/title>/);
-  const empty=fs.mkdtempSync(path.join(os.tmpdir(),'agentkit-plan-'));
+  const empty=fs.mkdtempSync(path.join(os.tmpdir(),'fridaynight-plan-'));
   assert.equal(spawnSync(process.execPath,[SCRIPT,empty],{encoding:'utf8'}).status,1);
   assert.equal(spawnSync(process.execPath,[SCRIPT],{encoding:'utf8'}).status,2);
 });

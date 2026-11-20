@@ -1,4 +1,4 @@
-# AgentKit Engineer
+# FridayNight
 
 ## How to work
 
@@ -9,9 +9,9 @@
 
 ## Workflows
 
-Invoke `kit-plan`, `kit-implement`, `kit-debug`, `kit-fix`, `kit-test` and `kit-review` (Codex `$kit-plan`, Claude `/kit-plan` or the installed aliases). Use `kit-tdd` only when TDD is selected and the quality pack is installed.
+Invoke `fnkit-plan`, `fnkit-implement`, `fnkit-debug`, `fnkit-fix`, `fnkit-test` and `fnkit-review` (Codex `$fnkit-plan`, Claude `/fnkit-plan` or the installed aliases). Use `fnkit-tdd` only when TDD is selected and the quality pack is installed.
 
-Plans live in `plans/YYYYMMDD-HHmm-<topic>/`: a `plan.md` overview plus one `phase-NN-<name>.md` per phase, unless the user wants the plan inline. When executing a plan, read the overview and the current phase only. Tick todos and update statuses only after their acceptance checks pass. Workflow details are in `.agentkit/workflows/`.
+Plans live in `plans/YYYYMMDD-HHmm-<topic>/`: a `plan.md` overview plus one `phase-NN-<name>.md` per phase, unless the user wants the plan inline. When executing a plan, read the overview and the current phase only. Tick todos and update statuses only after their acceptance checks pass. Workflow details are in `.fridaynight/workflows/`.
 
 ## Before saying "done"
 

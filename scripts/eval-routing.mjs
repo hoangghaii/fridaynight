@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Live routing eval: does each skill load for its positive prompts and stay out of near-miss prompts?
 // Wraps `claude plugin eval` (real model calls on your account) and summarizes per skill.
-// Usage: node scripts/eval-routing.mjs [--plugin agentkit] [--skill kit-plan,kit-fix] [--runs 1]
+// Usage: node scripts/eval-routing.mjs [--plugin fridaynight] [--skill fnkit-plan,fnkit-fix] [--runs 1]
 //        [--max-cost-usd 5] [--model <id>] [--concurrency 4]
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {ROOT} from './lib/source.mjs';
 const args=process.argv.slice(2),opt=(name,fallback)=>{const i=args.indexOf(`--${name}`);return i>=0?args[i+1]:fallback;};
-const plugin=opt('plugin','agentkit'),dir=path.join(ROOT,'plugins',plugin);
+const plugin=opt('plugin','fridaynight'),dir=path.join(ROOT,'plugins',plugin);
 if(!fs.existsSync(path.join(dir,'.claude-plugin/plugin.json'))){console.error(`Unknown plugin ${plugin}; run node scripts/generate.mjs`);process.exit(1);}
 const skills=opt('skill','')?.split(',').filter(Boolean);
 const out=path.join(dir,'evals/results',`routing-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);

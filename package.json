@@ -1,16 +1,16 @@
 {
-  "name": "agentkit-engineer",
-  "version": "2.1.0",
+  "name": "fridaynight",
+  "version": "3.0.0",
   "description": "Shared engineering skills, agents and project installer for Codex and Claude.",
   "type": "module",
   "bin": {
-    "agentkit-engineer": "bin/agentkit.mjs"
+    "fridaynight": "bin/fridaynight.mjs"
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "lint": "node scripts/lint.mjs",
-    "validate": "node bin/agentkit.mjs validate",
-    "build": "node bin/agentkit.mjs build",
+    "validate": "node bin/fridaynight.mjs validate",
+    "build": "node bin/fridaynight.mjs build",
     "check:sync": "node scripts/generate.mjs --check",
     "test:documents": "python3 scripts/document-smoke.py",
     "test:archive": "python3 scripts/archive-smoke.py",
