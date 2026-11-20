@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {parsePhaseTable,countTodos,buildMermaid,loadPlan,renderHtml,ensureGitignore} from '../skills/fnkit-plan/scripts/render-plan.mjs';
+import {parsePhaseTable,countTodos,buildPhaseDiagram,wrapLabel,loadPlan,renderHtml,ensureGitignore} from '../skills/fnkit-plan/scripts/render-plan.mjs';
 import {ROOT} from '../scripts/lib/source.mjs';
 
 const SCRIPT=path.join(ROOT,'skills/fnkit-plan/scripts/render-plan.mjs');
@@ -44,23 +44,30 @@ test('ignores tables inside fenced code and tables without a Phase column',()=>{
   assert.deepEqual(parsePhaseTable(md),{hasStatus:false,rows:[]});
 });
 
-test('reviewing is a known status with its own colour and class',()=>{
+test('reviewing is a known status and becomes the focal step',()=>{
   const {rows}=parsePhaseTable('| # | Phase | Status |\n|---|---|---|\n| 1 | [A](a.md) | reviewing |\n');
   assert.equal(rows[0].status,'reviewing');
-  const graph=buildMermaid(rows);
-  assert.match(graph,/:::reviewing/);assert.match(graph,/classDef reviewing fill:#ec489933/);
+  assert.match(buildPhaseDiagram(rows),/<g class="step focal">/);
 });
 
 test('counts task-list items outside code fences',()=>{
   assert.deepEqual(countTodos('- [x] a\n- [ ] b\n  * [X] c\n```\n- [ ] fenced\n```\n- not a todo\n'),{done:2,total:3});
 });
 
-test('mermaid chain follows table order with escaped labels and status classes',()=>{
-  const graph=buildMermaid(parsePhaseTable(PLAN).rows);
-  assert.match(graph,/^flowchart LR/);
-  assert.match(graph,/p1 --> p2\["2 · API #quot;v2#quot;/);assert.doesNotMatch(graph,/\["\d+\./);
-  assert.match(graph,/:::done/);assert.match(graph,/:::implementing/);
-  assert.equal(buildMermaid([]),'');
+test('phase diagram follows table order, escapes labels and has one focal step',()=>{
+  const svg=buildPhaseDiagram(parsePhaseTable(PLAN).rows);
+  assert.match(svg,/^<svg class="dd"/);
+  const names=[...svg.matchAll(/<text class="name"[^>]*>([^<]*)</g)].map(m=>m[1]);
+  assert.deepEqual(names.slice(0,2),['Data model','API &quot;v2&quot;']);
+  assert.equal(svg.match(/class="step focal/g).length,1);
+  assert.match(svg,/<g class="step done">[\s\S]*?<text class="num"[^>]*>01</);
+  assert.doesNotMatch(svg,/<script|"v2"/);
+  assert.equal(buildPhaseDiagram([]),'');
+});
+
+test('wrapLabel keeps two lines and ends a cut label with an ellipsis',()=>{
+  assert.deepEqual(wrapLabel('Short'),['Short']);
+  assert.deepEqual(wrapLabel('Webhook cổng thanh toán và đối soát giao dịch hằng ngày'),['Webhook cổng thanh','toán và đối soát giao…']);
 });
 
 test('loads phases, flags missing files and computes progress from Status',()=>{
@@ -103,7 +110,7 @@ test('a single Markdown file renders beside itself without phases or progress',(
   const dir=tmpPlan({'brainstorm.md':'# Brainstorm: X\n\n| Phase | Status |\n|---|---|\n| [A](a.md) | done |\n\n```mermaid\nflowchart LR\n a-->b\n```\n','notes.txt':'x'});
   const plan=loadPlan(path.join(dir,'brainstorm.md'));
   assert.equal(plan.output,'brainstorm.html');assert.equal(plan.title,'Brainstorm: X');
-  assert.deepEqual([plan.phases,plan.progress,plan.mermaid],[[],null,'']);
+  assert.deepEqual([plan.phases,plan.progress,plan.diagram],[[],null,'']);
   const run=spawnSync(process.execPath,[SCRIPT,path.join(dir,'brainstorm.md')],{encoding:'utf8'});
   assert.equal(run.status,0,run.stderr);assert.equal(run.stdout.trim(),path.join(dir,'brainstorm.html'));
   assert.equal(fs.readFileSync(path.join(dir,'.gitignore'),'utf8'),'brainstorm.html\n');
