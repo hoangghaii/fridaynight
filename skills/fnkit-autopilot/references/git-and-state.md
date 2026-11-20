@@ -15,7 +15,7 @@ Branch: plan/<YYYYMMDD-topic> · Base: <default branch>
 
 Status values: `pending`, `implementing`, `testing`, `fixing`, `reviewing`, `awaiting-review`, `done`, `blocked`. Update the row whenever the status changes, so another session can resume.
 
-Keep the table contiguous: write notes such as a blocked reason, `Baseline: <failing command and summary>; blocks: yes | no`, `Workers: main session` ([phase worker](phase-worker.md)), `Deferred: phase NN: <finding>` or `Final review: pending | clean | fixed | residual` ([phase review](phase-review.md)) on their own lines above or below the table, never between rows.
+Keep the table contiguous: write notes such as a blocked reason, `Baseline: <failing command and summary>; blocks: yes | no`, `Workers: main session` ([phase worker](phase-worker.md)), `Deferred: phase NN: <finding>` or `Final review: pending | clean | fixed | residual` (`residual` is followed by `Open findings:` and `Accepted unverified:` lines; [phase review](phase-review.md#gate-3)) on their own lines above or below the table, never between rows.
 
 `Approved` is written only after the user approves the plan at Gate 1. It is what lets a resumed session skip Gate 1. If the user edits the plan's phases after approval, remove `Approved` and ask again.
 
