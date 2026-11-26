@@ -115,15 +115,45 @@ verdict: clean | blocking
 cannot_verify: <items, or "none">
 ```
 
-- `clean` with `cannot_verify: none`: record `Final review: clean` and archive.
+- `clean` with `cannot_verify: none`: record `Final review: clean` and archive, unless the [converge check](#converge) sends the run to Gate 3.
 - `clean` with `cannot_verify` items: keep `Final review: pending` and run Gate 3 with no fixes to commit.
-- `blocking`: one `revise` [phase worker](phase-worker.md) receives every critical and high finding at once as its `Review findings`, with `Fix rounds already used: 2 of 3` so that it applies them in one round and then only tests, then one `verify` worker, then one re-review using the template above with `<Base>...HEAD` in place of the phase change. There is no second fix wave and no fix budget here. Then run Gate 3 with the re-review's result.
+- `blocking`: one `revise` [phase worker](phase-worker.md) receives every critical and high finding at once as its `Review findings`, with `Fix rounds already used: 2 of 3` so that it applies them in one round and then only tests, then one `verify` worker, then one re-review using the template above with `<Base>...HEAD` in place of the phase change and, when the plan has `## Requirements`, one [converge re-run](#converge). There is no second fix wave and no fix budget here. Then run Gate 3 with the re-review's result and the converge re-run's result.
+
+## Converge
+
+Run at Finish together with the final review, only when `plan.md` has `## Requirements`. The final review looks at the diff; converge checks that every requirement, and so the idea the plan was written from, is met by the branch. Start a fresh `code-reviewer` with:
+
+```text
+Check a finished branch against its whole plan with `fnkit-review --converge`. Read-only: do not change the working tree, the index, HEAD, any branch or the plan files.
+
+Plan overview: <path to plan.md>
+Brainstorm: <the Brainstorm path from plan.md, or "none">
+Project root: <path>
+Base: <Base from plan.md>
+
+Rules:
+- Follow `fnkit-review --converge`: one row per requirement, `met` with evidence or a gap with its severity and `file:line` or the check you ran.
+- Ticked todos and `done` phases are claims to check, not evidence.
+- When a brainstorm is given, read it only to understand the intent of each requirement; judge against the plan's requirements.
+
+Return the converge report, then end with exactly these lines:
+verdict: clean | blocking
+cannot_verify: <items, or "none">
+```
+
+Record `Converge: clean | blocking` in `plan.md` from its verdict.
+
+- `critical` and `high` gaps are blocking findings: they go to the same `revise` worker, `verify` worker and re-review as the final review's blocking findings, in the same single pass, then to Gate 3.
+- Converge re-run: whenever that fix pass ran, whether its findings came from the final review or from converge, start another fresh `code-reviewer` with the same template alongside the re-review, and replace the `Converge` line with its verdict. Its gaps and `cannot_verify` items replace the earlier ones and are never fixed in this pass. Gate 3 reports this result, not the one from before the fixes.
+- `medium` and `low` gaps also send the run to Gate 3, where they are listed; they are never fixed in this pass.
+- `cannot_verify` items go to Gate 3, like the final review's.
+- With no gap and no `cannot_verify` item, converge adds nothing to Gate 3.
 
 ## Gate 3
 
-Report the changed files (if any), each check and its result, the latest review result, every finding still open and every `cannot_verify` item with the reviewer's reason. Say that `stop` keeps `Final review: pending` and that a resumed session runs the final review again (with uncommitted fixes in place: a `verify` worker and a re-review) before asking here again. Ask: accept or stop.
+Report the changed files (if any), each check and its result, the latest review result, the latest converge result (after a fix pass, the converge re-run's; one line per requirement that is not `met`, with its severity), every finding or gap still open and every `cannot_verify` item from either report with the reviewer's reason. Say that `stop` keeps `Final review: pending` and that a resumed session runs the final review again (with uncommitted fixes in place: a `verify` worker, a re-review and, with `## Requirements`, a converge re-run) before asking here again. Ask: accept or stop.
 
-- Accept: when the final review produced fixes that passed `verify`, commit them ([git and state](git-and-state.md#commit)) as `fix(<topic>): final review fixes`; with no fixes, commit nothing. Then record the result and archive:
+- Accept: when the final review produced fixes that passed `verify`, commit them ([git and state](git-and-state.md#commit)) as `fix(<topic>): final review fixes`; with no fixes, commit nothing. Leave the latest `Converge` line as it is: no code changes after it, so it is the final state. Then record the result and archive:
   - nothing open: `Final review: fixed`;
-  - findings or `cannot_verify` items open: `Final review: residual`, followed on the next two lines by `Open findings: <findings, or none>` and `Accepted unverified: <cannot_verify items, or none>`.
+  - findings, converge gaps or `cannot_verify` items open: `Final review: residual`, followed on the next two lines by `Open findings: <findings and gaps, or none>` and `Accepted unverified: <cannot_verify items, or none>`.
 - Stop: keep `Final review: pending` and the working tree as it is, commit nothing, do not archive, and report the next action. The user directs what happens next.

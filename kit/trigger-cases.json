@@ -850,7 +850,8 @@
   "fnkit-autopilot": {
     "positive": [
       "Run the whole search plan for me: have Codex build each phase, verify it, and commit after I approve.",
-      "Execute every phase of the search plan automatically, with tests and a commit per phase."
+      "Execute every phase of the search plan automatically, with tests and a commit per phase.",
+      "Take this idea through brainstorm to a finished branch with /autopilot"
     ],
     "negative": [
       {
