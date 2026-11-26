@@ -1,5 +1,11 @@
 [
   {
+    "old": ".claude/commands/brainstorm.md",
+    "new": "skills/fnkit-brainstorm",
+    "decision": "revise",
+    "reason": "Brainstorm command and brainstormer agent restored as a dedicated workflow skill"
+  },
+  {
     "old": ".claude/skills/aesthetic/SKILL.md",
     "new": "skills/fn-aesthetic",
     "decision": "revise",

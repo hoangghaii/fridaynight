@@ -29,7 +29,7 @@ Các alias giữ nhiệm vụ riêng:
 
 | Claude | Codex | Nhiệm vụ |
 | --- | --- | --- |
-| `/brainstorm` | `$fnkit-plan --brainstorm` | So sánh phương án, chưa tạo các phase triển khai |
+| `/brainstorm` | `$fnkit-brainstorm` | Hỏi lại, so sánh 2–3 phương án, phản biện rồi chốt; lưu `brainstorm.md` khi bạn đồng ý; không viết code hay phase |
 | `/fnkit-plan` | `$fnkit-plan` | Lưu tổng quan và từng phase riêng |
 | `/code` | `$fnkit-implement --from-plan` | Thực thi plan được cung cấp |
 | `/cook` | `$fnkit-implement` | Triển khai tính năng được yêu cầu |

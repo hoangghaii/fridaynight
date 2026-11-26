@@ -46,8 +46,8 @@
   },
   {
     "alias": "brainstorm",
-    "workflow": "fnkit-plan",
-    "arguments": "--brainstorm",
+    "workflow": "fnkit-brainstorm",
+    "arguments": "",
     "pack": "core",
     "decision": "merge",
     "reason": "Variants become arguments to shared workflow",

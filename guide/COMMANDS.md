@@ -9,7 +9,7 @@ Generated from [kit/commands.json](../kit/commands.json). Mode arguments preserv
 | /bootstrap:auto:fast | $fnkit-implement | --bootstrap --auto --fast | [user-requirements] | core |
 | /bootstrap:auto | $fnkit-implement | --bootstrap --auto | [user-requirements] | core |
 | /bootstrap | $fnkit-implement | --bootstrap | [user-requirements] | core |
-| /brainstorm | $fnkit-plan | --brainstorm | [question] | core |
+| /brainstorm | $fnkit-brainstorm | default | [question] | core |
 | /code | $fnkit-implement | --from-plan | [plan] | core |
 | /content:cro | $fnkit-content | --cro | [issues] | web |
 | /content:enhance | $fnkit-content | --enhance | [issues] | web |

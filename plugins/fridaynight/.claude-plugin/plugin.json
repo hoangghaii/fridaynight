@@ -32,8 +32,8 @@
       "argumentHint": "[user-requirements]"
     },
     "brainstorm": {
-      "content": "Use the fnkit-plan skill. Mode arguments: --brainstorm.\nUser request: $ARGUMENTS\n",
-      "description": "FridayNight fnkit-plan --brainstorm",
+      "content": "Use the fnkit-brainstorm skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
+      "description": "FridayNight fnkit-brainstorm",
       "argumentHint": "[question]"
     },
     "code": {

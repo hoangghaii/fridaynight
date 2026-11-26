@@ -223,6 +223,22 @@
       }
     ]
   },
+  "fnkit-brainstorm": {
+    "positive": [
+      "Compare three ways to add full-text search here and recommend one; don't implement anything yet.",
+      "Is it worth adding real-time notifications to our app, or would polling be enough? Talk it through with me first."
+    ],
+    "negative": [
+      {
+        "prompt": "We agreed on Postgres full-text search; write the plan and phase files for it.",
+        "expect": "fnkit-plan"
+      },
+      {
+        "prompt": "Add the WebSocket notifications we decided on to the dashboard.",
+        "expect": "fnkit-implement"
+      }
+    ]
+  },
   "fnkit-content": {
     "positive": [
       "Rewrite the landing page hero copy for clarity.",
@@ -370,7 +386,7 @@
   "fnkit-plan": {
     "positive": [
       "Plan how we migrate this monolith into two services before anyone writes code.",
-      "Compare three ways to add full-text search here and recommend one; don't implement anything yet."
+      "Break the CSV import feature into phases with acceptance checks; don't write any code yet."
     ],
     "negative": [
       {

@@ -7,4 +7,4 @@ timeout_seconds: 300
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Compare three ways to add full-text search here and recommend one; don't implement anything yet.
+Break the CSV import feature into phases with acceptance checks; don't write any code yet.

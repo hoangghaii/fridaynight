@@ -2,7 +2,7 @@
 
 ## core
 
-`fn-research`, `fn-problem-solving`, `fn-docs-seeker`, `fnkit-skill-authoring`, `fn-sequential-thinking`, `fn-repomix`, `fn-mcp-builder`, `fn-claude-code`, `fnkit-plan`, `fnkit-implement`, `fnkit-debug`, `fnkit-fix`, `fnkit-test`, `fnkit-review`, `fnkit-docs`, `fnkit-git`, `fnkit-status`, `fnkit-scout`, `fnkit-mcp`, `fnkit-prismantis` (Claude only)
+`fn-research`, `fn-problem-solving`, `fn-docs-seeker`, `fnkit-skill-authoring`, `fn-sequential-thinking`, `fn-repomix`, `fn-mcp-builder`, `fn-claude-code`, `fnkit-brainstorm`, `fnkit-plan`, `fnkit-implement`, `fnkit-debug`, `fnkit-fix`, `fnkit-test`, `fnkit-review`, `fnkit-docs`, `fnkit-git`, `fnkit-status`, `fnkit-scout`, `fnkit-mcp`, `fnkit-prismantis` (Claude only)
 
 ## web
 
