@@ -1,5 +1,9 @@
 name: Verify
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -23,6 +27,7 @@ jobs:
         with:
           name: fridaynight-${{ matrix.os }}
           path: dist/fridaynight.zip*
+          retention-days: 7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
@@ -43,6 +48,7 @@ jobs:
         with:
           name: document-verification
           path: /tmp/fridaynight-document-checks/render-*
+          retention-days: 7
   browser:
     runs-on: ubuntu-latest
     steps:

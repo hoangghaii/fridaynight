@@ -22,3 +22,4 @@ jobs:
         with:
           name: fridaynight
           path: dist/fridaynight.zip*
+          retention-days: 30
