@@ -1,6 +1,6 @@
 ---
 name: fnkit-implement
-description: "Load before writing code for a feature, endpoint, UI change, refactor or plan phase the user asks you to build, add or wire up (/cook), to execute an existing plan phase by phase (--from-plan), or to bootstrap a new project (--bootstrap). Provides scoping, plan-progress and verification steps. Not for planning only (use fnkit-plan) or fixing a bug (use fnkit-fix)."
+description: "Load before writing code whenever the user asks to build, add, create or wire up a feature, endpoint, UI change or refactor, for example \"add a GET /orders/:id endpoint\", \"build the settings page\" or \"implement X\" (/cook), to execute an existing plan phase by phase (--from-plan), or to bootstrap a new project (--bootstrap). Runs a clarify, plan, implement, test and review pipeline for anything beyond a small change. Not for planning only (use fnkit-plan) or fixing a bug (use fnkit-fix)."
 ---
 
 # fnkit-implement

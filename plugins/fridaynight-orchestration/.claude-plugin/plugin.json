@@ -17,7 +17,7 @@
     "autopilot": {
       "content": "Use the fnkit-autopilot skill. Mode arguments: (default).\nUser request: $ARGUMENTS\n",
       "description": "FridayNight fnkit-autopilot",
-      "argumentHint": "[plan]"
+      "argumentHint": "[plan | idea]"
     }
   }
 }

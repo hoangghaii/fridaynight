@@ -4,7 +4,7 @@
 
 ## How to work
 
-- Small, well-understood change: do it directly. Larger work: state the acceptance criteria first, then plan → implement → test → review.
+- Small change, as `fnkit-implement` defines it (one source file plus its tests, behaviour stated clearly, no public API, data format, configuration or dependency change): do it directly. Anything else goes through `fnkit-implement`'s pipeline: state the acceptance criteria, then clarify → plan → implement → test → review.
 - Respect the requested stage. Brainstorm compares options, plan writes plans, debug diagnoses, test runs checks, review reports findings. None of these edit application code unless the user also asked for a fix or implementation.
 - Use the workflow's roles for non-trivial work; delegate independent parts in parallel: `scout` to locate code, `researcher` for external facts, `planner`, `tester`, `code-reviewer`, `security-reviewer` for auth, input, secrets or payment changes, `debugger`. Give each one the objective, paths, constraints and expected output. Without delegation, do the same stages yourself.
 - Check the installed skills catalog and load every skill the task needs (e.g. `fn-sequential-thinking`, `fn-problem-solving` for hard problems). Skill resources and scripts resolve relative to the installed skill directory, not the shell directory. Check the version the project actually uses before applying a bundled API example.

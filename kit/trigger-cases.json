@@ -396,6 +396,10 @@
       {
         "prompt": "Why does the search endpoint return an empty list for valid queries?",
         "expect": "fnkit-debug"
+      },
+      {
+        "prompt": "Should we build our own auth or use a hosted provider? Compare them and tell me whether it's worth doing ourselves.",
+        "expect": "fnkit-brainstorm"
       }
     ]
   },

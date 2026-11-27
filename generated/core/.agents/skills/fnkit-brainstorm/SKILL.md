@@ -13,7 +13,7 @@ This skill advises only. It never edits application code, never creates `plan.md
 ## Modes
 
 - Default: interactive. Save `brainstorm.md` only when the user agrees.
-- `--save`: always save `plans/<dir>/brainstorm.md` once the direction is agreed (used by autopilot). The other steps, questions included, still run.
+- `--save`: always save `plans/<dir>/brainstorm.md` when the brainstorm ends, whatever its verdict (used by autopilot, where the user's confirmation at step 5 is Gate 0). The other steps, questions included, still run.
 - `--fast`: skip external research; use local code, project docs and supplied reports, and say which facts are unverified.
 
 ## Steps
@@ -22,8 +22,8 @@ This skill advises only. It never edits application code, never creates `plan.md
 2. **Research.** Proportionate to the uncertainty. Delegate codebase lookups to `scout` and external facts to `researcher` when the host has subagents; otherwise do them yourself. Use `fn-docs-seeker` for current library documentation and `fn-sequential-thinking` for a problem with many interacting parts, when those skills are installed. Skip external research with `--fast`. Cite what you found; do not present a guess as a fact.
 3. **Options.** Present 2-3 feasible approaches and a comparison table with pros, cons, effort and risk for each. Include the simplest option that meets the requirements and state its concrete limit. If only one approach is feasible, say so and explain why instead of inventing alternatives.
 4. **Debate.** Challenge the user's preferred option and the assumptions behind it, including the user's original framing: the best solution often differs from the first idea. Weigh the impact on end users, developers, operations and the business. Name what would make you change the recommendation.
-5. **Consensus.** Recommend one option with the trade-off that decides it. Treat the direction as agreed only when the user confirms it; until then keep debating or asking. When the question is whether the idea is worth doing at all, the verdict is `go`, `needs-clarification` or `stop` with its grounds.
-6. **Report.** Summarize the decision in the reply. Offer to save it as `plans/YYYYMMDD-HHmm-<topic>/brainstorm.md` (current local time; reuse the directory when one already exists for this topic) using the [report template](references/report-template.md). Save when the user agrees, or always with `--save`. Render it with `fnkit-plan`'s `scripts/render-plan.mjs <file> --open` (relative to the fnkit-plan skill directory); if rendering fails, note it and continue. Read the saved file back before reporting its path.
+5. **Consensus.** Recommend one option with the trade-off that decides it. Treat the direction as agreed only when the user confirms it; until then keep debating or asking. Always end with a verdict and its grounds: `go` (for a "how" question, go with the recommended option), `needs-clarification` (open questions still block the choice) or `stop` (no option is worth doing).
+6. **Report.** Summarize the decision in the reply. Offer to save it as `plans/YYYYMMDD-HHmm-<topic>/brainstorm.md` (current local time; reuse the directory when one already exists for this topic) using the [report template](references/report-template.md). Save when the user agrees; with `--save`, always save, including a `needs-clarification` or `stop` verdict. Render it with `fnkit-plan`'s `scripts/render-plan.mjs <file> --open` (relative to the fnkit-plan skill directory); if rendering fails, note it and continue. Read the saved file back before reporting its path.
 
 ## Handoff
 

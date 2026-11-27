@@ -5,7 +5,7 @@ Generated from [kit/commands.json](../kit/commands.json). Mode arguments preserv
 | Claude alias | Shared skill | Mode arguments | Input hint | Pack |
 | --- | --- | --- | --- | --- |
 | /ask | $fn-research | default | [technical-question] | core |
-| /autopilot | $fnkit-autopilot | default | [plan] | orchestration |
+| /autopilot | $fnkit-autopilot | default | [plan | idea] | orchestration |
 | /bootstrap:auto:fast | $fnkit-implement | --bootstrap --auto --fast | [user-requirements] | core |
 | /bootstrap:auto | $fnkit-implement | --bootstrap --auto | [user-requirements] | core |
 | /bootstrap | $fnkit-implement | --bootstrap | [user-requirements] | core |

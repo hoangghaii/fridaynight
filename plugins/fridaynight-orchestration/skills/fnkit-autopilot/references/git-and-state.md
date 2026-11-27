@@ -33,7 +33,7 @@ Do not fetch, pull, push or rebase. The base for a later pull request is the rec
 
 ## Resume
 
-A resumed session, such as a new one or one the user chose to `/clear`, knows only `plan.md` and the files on disk. A plan directory with `brainstorm.md` but no `plan.md` stopped before Gate 0 was answered: ask at Gate 0 again before writing the plan. Otherwise read the overview, then:
+A resumed session, such as a new one or one the user chose to `/clear`, knows only `plan.md` and the files on disk. A plan directory with `brainstorm.md` but no `plan.md` stopped before a plan was written: show its decision and verdict and ask whether to continue the brainstorm or plan from it. Otherwise read the overview, then:
 
 1. When `plan.md` records a branch, `git switch <branch>` before any work.
 2. Pick the first phase that is not `done`.
