@@ -8,6 +8,7 @@
 /.agents/skills/fn-repomix/
 /.agents/skills/fn-research/
 /.agents/skills/fn-sequential-thinking/
+/.agents/skills/fnkit-brainstorm/
 /.agents/skills/fnkit-debug/
 /.agents/skills/fnkit-docs/
 /.agents/skills/fnkit-fix/
@@ -75,6 +76,7 @@
 /.claude/skills/fn-repomix/
 /.claude/skills/fn-research/
 /.claude/skills/fn-sequential-thinking/
+/.claude/skills/fnkit-brainstorm/
 /.claude/skills/fnkit-debug/
 /.claude/skills/fnkit-docs/
 /.claude/skills/fnkit-fix/

@@ -8,7 +8,7 @@ import {validate} from '../scripts/validate.mjs';
 import {ROOT,readJSON} from '../scripts/lib/source.mjs';
 import {render} from '../scripts/lib/render.mjs';
 test('all canonical metadata, cleanup policy and local links validate',()=>{
-  const result=validate();assert.equal(result.ok,true,JSON.stringify(result.errors));assert.equal(result.commands,52);assert.equal(result.skills,60);
+  const result=validate();assert.equal(result.ok,true,JSON.stringify(result.errors));assert.equal(result.commands,52);assert.equal(result.skills,61);
 });
 test('every selected skill and all roles render into both native formats',()=>{
   const {files}=render(Object.keys(readJSON(path.join(ROOT,'kit/packs.json'))));
@@ -52,7 +52,8 @@ test('cleanup classifier rejects excluded identifiers and preserves technical la
 test('public aliases preserve distinct task modes in installed commands',()=>{
   const {files}=render(['core']);
   const mode=alias=>files.get(`.claude/commands/${alias}.md`).data.toString().match(/Mode arguments: ([^\n]+)/)[1];
-  assert.equal(mode('brainstorm'),'--brainstorm.');
+  assert.equal(mode('brainstorm'),'(default).');
+  assert.match(files.get('.claude/commands/brainstorm.md').data.toString(),/Use the fnkit-brainstorm skill\./);
   // Bare /plan and /debug are Claude Code built-ins; the fnkit-plan and fnkit-debug skills are invoked directly.
   assert.equal(files.has('.claude/commands/plan.md'),false);
   assert.equal(files.has('.claude/commands/debug.md'),false);

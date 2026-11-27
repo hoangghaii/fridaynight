@@ -5,11 +5,11 @@ Generated from [kit/commands.json](../kit/commands.json). Mode arguments preserv
 | Claude alias | Shared skill | Mode arguments | Input hint | Pack |
 | --- | --- | --- | --- | --- |
 | /ask | $fn-research | default | [technical-question] | core |
-| /autopilot | $fnkit-autopilot | default | [plan] | orchestration |
+| /autopilot | $fnkit-autopilot | default | [plan | idea] | orchestration |
 | /bootstrap:auto:fast | $fnkit-implement | --bootstrap --auto --fast | [user-requirements] | core |
 | /bootstrap:auto | $fnkit-implement | --bootstrap --auto | [user-requirements] | core |
 | /bootstrap | $fnkit-implement | --bootstrap | [user-requirements] | core |
-| /brainstorm | $fnkit-plan | --brainstorm | [question] | core |
+| /brainstorm | $fnkit-brainstorm | default | [question] | core |
 | /code | $fnkit-implement | --from-plan | [plan] | core |
 | /content:cro | $fnkit-content | --cro | [issues] | web |
 | /content:enhance | $fnkit-content | --enhance | [issues] | web |

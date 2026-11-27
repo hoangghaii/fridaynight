@@ -15,7 +15,7 @@
     "pack": "orchestration",
     "decision": "new",
     "reason": "Claude coordinator runs an approved plan with Codex implementation and per-phase gates",
-    "argumentHint": "[plan]"
+    "argumentHint": "[plan | idea]"
   },
   {
     "alias": "bootstrap/auto/fast",
@@ -46,8 +46,8 @@
   },
   {
     "alias": "brainstorm",
-    "workflow": "fnkit-plan",
-    "arguments": "--brainstorm",
+    "workflow": "fnkit-brainstorm",
+    "arguments": "",
     "pack": "core",
     "decision": "merge",
     "reason": "Variants become arguments to shared workflow",

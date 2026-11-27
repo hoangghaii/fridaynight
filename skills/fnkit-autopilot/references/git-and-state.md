@@ -15,7 +15,7 @@ Branch: plan/<YYYYMMDD-topic> · Base: <default branch>
 
 Status values: `pending`, `implementing`, `testing`, `fixing`, `reviewing`, `awaiting-review`, `done`, `blocked`. Update the row whenever the status changes, so another session can resume.
 
-Keep the table contiguous: write notes such as a blocked reason, `Baseline: <failing command and summary>; blocks: yes | no`, `Workers: main session` ([phase worker](phase-worker.md)), `Deferred: phase NN: <finding>` or `Final review: pending | clean | fixed | residual` (`residual` is followed by `Open findings:` and `Accepted unverified:` lines; [phase review](phase-review.md#gate-3)) on their own lines above or below the table, never between rows.
+Keep the table contiguous: write notes such as a blocked reason, `Baseline: <failing command and summary>; blocks: yes | no`, `Workers: main session` ([phase worker](phase-worker.md)), `Deferred: phase NN: <finding>`, `Brainstorm: plans/<dir>/brainstorm.md` (the plan was written from that brainstorm after Gate 0), `Converge: clean | blocking` (the latest [converge check](phase-review.md#converge) verdict at Finish, replaced by the converge re-run after a fix pass) or `Final review: pending | clean | fixed | residual` (`residual` is followed by `Open findings:` and `Accepted unverified:` lines; [phase review](phase-review.md#gate-3)) on their own lines above or below the table, never between rows.
 
 `Approved` is written only after the user approves the plan at Gate 1. It is what lets a resumed session skip Gate 1. If the user edits the plan's phases after approval, remove `Approved` and ask again.
 
@@ -32,13 +32,13 @@ Do not fetch, pull, push or rebase. The base for a later pull request is the rec
 
 ## Resume
 
-A resumed session, such as a new one or one the user chose to `/clear`, knows only `plan.md` and the files on disk. Read the overview, then:
+A resumed session, such as a new one or one the user chose to `/clear`, knows only `plan.md` and the files on disk. A plan directory with `brainstorm.md` but no `plan.md` stopped before a plan was written: show its decision and verdict and ask whether to continue the brainstorm or plan from it. Otherwise read the overview, then:
 
 1. When `plan.md` records a branch, `git switch <branch>` before any work.
 2. Pick the first phase that is not `done`.
 3. A clean working tree with that phase `pending` is the normal state after a commit: start the phase.
 4. If the working tree holds changes from an interrupted phase, show `git status --short` and ask whether to keep them and continue testing that phase, or to set them aside. Never discard them without approval. A phase left in `reviewing` or `awaiting-review` with changes in place needs no question: the earlier session's reports are gone, so start a new `verify` [phase worker](phase-worker.md) to rebuild them, then the [review](phase-review.md#review), then Gate 2. Do not run the checks yourself.
-5. When every phase is `done` and `Final review` is `pending`, run the [final review](phase-review.md#final-review) again from the start. With uncommitted fixes from it in place, start a `verify` worker and a re-review, then ask at Gate 3.
+5. When every phase is `done` and `Final review` is `pending`, run the [final review](phase-review.md#final-review) again from the start, with the [converge check](phase-review.md#converge) when the plan has `## Requirements`; replace any recorded `Converge` line with the new verdict. With uncommitted fixes from it in place, start a `verify` worker, a re-review and, with `## Requirements`, a [converge re-run](phase-review.md#converge) that replaces the `Converge` line, then ask at Gate 3.
 
 ## Commit
 
@@ -54,7 +54,7 @@ Never push and never open a pull request inside autopilot.
 
 ## Archive
 
-At Finish, once every phase row is `done`, none is `blocked` and the [final review](phase-review.md#final-review) is settled (`clean`, or `fixed` or `residual` after Gate 3):
+At Finish, once every phase row is `done`, none is `blocked`, the [final review](phase-review.md#final-review) is settled (`clean`, or `fixed` or `residual` after Gate 3) and, for a plan with `## Requirements`, `Converge` is recorded:
 
 1. Add `Archived: <YYYY-MM-DD>` under the `Approved` line of `plan.md`.
 2. Move the whole plan directory, including `reports/`, to `plans/archived/<dir>/`, keeping the directory name. If that path already exists, stop and ask. Never overwrite or merge into it.
