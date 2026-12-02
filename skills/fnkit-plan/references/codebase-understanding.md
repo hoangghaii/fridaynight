@@ -8,7 +8,7 @@
 Search the relevant source directly for a small task. For a large unfamiliar codebase, delegate independent discovery scopes to scouts when useful and available; otherwise inspect sequentially. Do not require platform-specific slash commands.
 
 ### Documentation Review
-Read the project instructions and README when present. Inspect existing development rules, codebase summary, code standards and design guidelines that are relevant to the task. Follow the paths actually used by the project; common locations include `workflows/development-rules.md` and `docs/`.
+Read the project instructions and README when present. Read `docs/project-overview-pdr.md`, `docs/codebase-summary.md`, `docs/code-standards.md` and `docs/system-architecture.md` when present, plus `docs/design-guidelines.md` for interface work and `docs/deployment-guide.md` for deploy work, and any development rules the project keeps. Read only the sections relevant to the task. Follow the paths actually used by the project when they differ. When a doc and the code disagree, trust the code and record the stale doc as an open question.
 
 Missing documentation is not a blocker by itself. Infer conventions from the source, record material assumptions, and do not create unrelated documentation just to satisfy a checklist.
 

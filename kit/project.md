@@ -13,6 +13,21 @@ Invoke `fnkit-brainstorm`, `fnkit-plan`, `fnkit-implement`, `fnkit-debug`, `fnki
 
 Plans live in `plans/YYYYMMDD-HHmm-<topic>/`: a `plan.md` overview plus one `phase-NN-<name>.md` per phase, unless the user wants the plan inline. When executing a plan, read the overview and the current phase only. Tick todos and update statuses only after their acceptance checks pass. Workflow details are in `.fridaynight/workflows/`.
 
+## Docs
+
+```text
+docs/
+├── project-overview-pdr.md
+├── codebase-summary.md
+├── code-standards.md
+├── system-architecture.md
+├── design-guidelines.md
+├── deployment-guide.md
+└── project-roadmap.md
+```
+
+Before planning or changing code, read the files relevant to the task when they exist. When a doc and the code disagree, the code wins: say which doc is stale. After delivery, update what the change made stale. `/docs:init` creates them and `/docs:update` reconciles them (`fnkit-docs`).
+
 ## Before saying "done"
 
 1. Run the project's real test, type-check and build commands for what you changed, and read the output.

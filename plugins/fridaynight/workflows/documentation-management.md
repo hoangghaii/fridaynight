@@ -1,6 +1,6 @@
 # Documentation management
 
-Keep existing documentation consistent with delivered implementation and verified behavior. Use the project's established docs directory and split/combined conventions; avoid duplicate or unrelated documentation.
+Keep existing documentation consistent with delivered implementation and verified behavior. Project docs follow the `docs/` layout in the project instructions (`## Docs`); `fnkit-docs` holds the full contract in `references/docs-layout.md`: purpose, contents, when each file is created and updated, and which roles read it. When the project already uses other paths or combined documents, keep them and avoid duplicate or unrelated documentation.
 
 Documentation commands have concrete outputs: initialize needed overview/summary/architecture/standards, summarize from the existing codebase summary into a report without rewriting it unless requested, and update affected README and technical references. Keep application code unchanged during documentation-only work. Change project instructions (`AGENTS.md` or `CLAUDE.md`) only when requested.
 
