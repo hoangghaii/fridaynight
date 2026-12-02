@@ -54,7 +54,7 @@ Nhóm `documents` giữ công cụ cũ cho DOCX/PDF/PPTX/XLSX. Các thư viện 
 
 Xem [mapping command](COMMANDS.md), [danh mục skill](SKILLS.md), [báo cáo kiểm kê](../docs/inventory.md) và [báo cáo kiểm thử](../docs/verification.md).
 
-Đã đối chiếu lại với bản source gốc: xem [báo cáo so sánh backup](../docs/backup-comparison-2026-10-28.md). `/skill:add` thêm reference/script vào skill hiện có; `/skill:optimize` mặc định chỉ tạo plan. `/docs:summarize` chỉ báo cáo từ tài liệu hiện có, chỉ quét source khi yêu cầu. `/plan:fast` dùng thông tin cục bộ; `/plan:two` lưu hai phương án chi tiết. Statusline Claude là tùy chọn: xem [hướng dẫn](../templates/statusline/README.md).
+Đã đối chiếu lại với bản source gốc: xem [báo cáo so sánh backup](../docs/backup-comparison-2026-10-28.md). `/skill:add` thêm reference/script vào skill hiện có; `/skill:optimize` mặc định chỉ tạo plan. Project đã cài giữ tài liệu trong `docs/` (tổng quan và yêu cầu, tóm tắt codebase, chuẩn code, kiến trúc hệ thống, hướng dẫn thiết kế, hướng dẫn deploy, roadmap); block instructions liệt kê các file, `/docs:init` tạo chúng và `/docs:update` giữ chúng cập nhật. `/docs:summarize` chỉ báo cáo từ tài liệu hiện có, chỉ quét source khi yêu cầu. `/plan:fast` dùng thông tin cục bộ; `/plan:two` lưu hai phương án chi tiết. Statusline Claude là tùy chọn: xem [hướng dẫn](../templates/statusline/README.md).
 
 ## Plugin Claude Code và eval
 

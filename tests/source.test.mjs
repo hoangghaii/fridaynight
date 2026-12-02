@@ -85,3 +85,12 @@ test('metadata.hosts limits a skill to the listed hosts',()=>{
   // Unscoped skills still install for both hosts.
   assert.ok(files.has('.agents/skills/fnkit-plan/SKILL.md')&&files.has('.claude/skills/fnkit-plan/SKILL.md'));
 });
+test('project instructions and the fnkit-docs contract list the same seven docs',()=>{
+  const instructions=fs.readFileSync(path.join(ROOT,'kit/project.md'),'utf8');
+  const tree=instructions.match(/## Docs\n\n```text\ndocs\/\n([\s\S]*?)```/);assert.ok(tree,'kit/project.md has a ## Docs tree');
+  const fromTree=new Set(tree[1].match(/[a-z-]+\.md/g).map(name=>`docs/${name}`));
+  const contract=new Set([...fs.readFileSync(path.join(ROOT,'skills/fnkit-docs/references/docs-layout.md'),'utf8').matchAll(/^\| `(docs\/[a-z-]+\.md)` \|/gm)].map(m=>m[1]));
+  assert.equal(fromTree.size,7);assert.deepEqual([...contract].sort(),[...fromTree].sort());
+  const {files}=render(['core'],['codex','claude']);
+  for(const rel of ['CLAUDE.md','AGENTS.md']){const text=files.get(rel).data.toString();assert.match(text,/## Docs/);for(const p of fromTree)assert.ok(text.includes(p.slice(5)),`${rel} lists ${p}`);}
+});
