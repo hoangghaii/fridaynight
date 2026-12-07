@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {parsePhaseTable,countTodos,buildPhaseDiagram,wrapLabel,loadPlan,renderHtml,ensureGitignore} from '../skills/fnkit-plan/scripts/render-plan.mjs';
+import {parsePhaseTable,countTodos,buildStepper,splitTitle,loadPlan,renderHtml,ensureGitignore} from '../skills/fnkit-plan/scripts/render-plan.mjs';
 import {ROOT} from '../scripts/lib/source.mjs';
 
 const SCRIPT=path.join(ROOT,'skills/fnkit-plan/scripts/render-plan.mjs');
@@ -47,27 +47,32 @@ test('ignores tables inside fenced code and tables without a Phase column',()=>{
 test('reviewing is a known status and becomes the focal step',()=>{
   const {rows}=parsePhaseTable('| # | Phase | Status |\n|---|---|---|\n| 1 | [A](a.md) | reviewing |\n');
   assert.equal(rows[0].status,'reviewing');
-  assert.match(buildPhaseDiagram(rows),/<g class="step focal">/);
+  assert.match(buildStepper(rows),/<li class="step current" aria-current="step">/);
 });
 
 test('counts task-list items outside code fences',()=>{
   assert.deepEqual(countTodos('- [x] a\n- [ ] b\n  * [X] c\n```\n- [ ] fenced\n```\n- not a todo\n'),{done:2,total:3});
 });
 
-test('phase diagram follows table order, escapes labels and has one focal step',()=>{
-  const svg=buildPhaseDiagram(parsePhaseTable(PLAN).rows);
-  assert.match(svg,/^<svg class="dd"/);
-  const names=[...svg.matchAll(/<text class="name"[^>]*>([^<]*)</g)].map(m=>m[1]);
-  assert.deepEqual(names.slice(0,2),['Data model','API &quot;v2&quot;']);
-  assert.equal(svg.match(/class="step focal/g).length,1);
-  assert.match(svg,/<g class="step done">[\s\S]*?<text class="num"[^>]*>01</);
-  assert.doesNotMatch(svg,/<script|"v2"/);
-  assert.equal(buildPhaseDiagram([]),'');
+test('stepper follows table order, escapes labels, links phases and has one current step',()=>{
+  const rows=parsePhaseTable(PLAN).rows.map(r=>({...r,todos:{done:0,total:0},missing:r.file==='phase-03-missing.md'}));
+  const html=buildStepper(rows);
+  assert.match(html,/^<ol class="stepper horizontal"/);
+  const names=[...html.matchAll(/<span class="name">([^<]*)</g)].map(m=>m[1]);
+  assert.deepEqual(names,['Data model','API &quot;v2&quot;','Ghost']);
+  assert.equal(html.match(/class="step current"/g).length,1);
+  assert.match(html,/<li class="step done"><a href="#phase-phase-01-data-md">/);
+  assert.match(html,/<li class="step todo"><span class="link">/);
+  assert.doesNotMatch(html,/<script|"v2"/);
+  assert.equal(buildStepper([]),'');
+  const many=Array.from({length:6},(_,i)=>({number:String(i+1),name:'P'+i,file:null,status:'pending',todos:{done:0,total:0}}));
+  assert.match(buildStepper(many),/^<ol class="stepper vertical"/);
 });
 
-test('wrapLabel keeps two lines and ends a cut label with an ellipsis',()=>{
-  assert.deepEqual(wrapLabel('Short'),['Short']);
-  assert.deepEqual(wrapLabel('Webhook cổng thanh toán và đối soát giao dịch hằng ngày'),['Webhook cổng thanh','toán và đối soát giao…']);
+test('splitTitle turns a Plan or Brainstorm prefix into the eyebrow',()=>{
+  assert.deepEqual(splitTitle('Plan: quy ước docs'),{kind:'Plan',heading:'quy ước docs'});
+  assert.deepEqual(splitTitle('Brainstorm: X','brainstorm.html'),{kind:'Brainstorm',heading:'X'});
+  assert.deepEqual(splitTitle('Notes','notes.html'),{kind:'Notes',heading:'Notes'});
 });
 
 test('loads phases, flags missing files and computes progress from Status',()=>{
@@ -110,9 +115,11 @@ test('a single Markdown file renders beside itself without phases or progress',(
   const dir=tmpPlan({'brainstorm.md':'# Brainstorm: X\n\n| Phase | Status |\n|---|---|\n| [A](a.md) | done |\n\n```mermaid\nflowchart LR\n a-->b\n```\n','notes.txt':'x'});
   const plan=loadPlan(path.join(dir,'brainstorm.md'));
   assert.equal(plan.output,'brainstorm.html');assert.equal(plan.title,'Brainstorm: X');
-  assert.deepEqual([plan.phases,plan.progress,plan.diagram],[[],null,'']);
+  assert.deepEqual([plan.phases,plan.progress,plan.stepper],[[],null,'']);
   const run=spawnSync(process.execPath,[SCRIPT,path.join(dir,'brainstorm.md')],{encoding:'utf8'});
   assert.equal(run.status,0,run.stderr);assert.equal(run.stdout.trim(),path.join(dir,'brainstorm.html'));
   assert.equal(fs.readFileSync(path.join(dir,'.gitignore'),'utf8'),'brainstorm.html\n');
+  const page=fs.readFileSync(path.join(dir,'brainstorm.html'),'utf8');
+  assert.doesNotMatch(page,/<section class="summary"|<ol class="stepper/);assert.match(page,/<div class="eyebrow">Brainstorm<\/div><h1 id="title">X<\/h1>/);
   assert.equal(spawnSync(process.execPath,[SCRIPT,path.join(dir,'notes.txt')],{encoding:'utf8'}).status,1);
 });

@@ -54,55 +54,31 @@ export function countTodos(md) {
 }
 
 const xml = text => String(text).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+// The anchor of a phase's section on the page; the page script uses the same rule for links.
+export const phaseAnchor = file => 'phase-' + String(file).replace(/[^a-z0-9-]/gi, '-');
 
-// Greedy word wrap into at most `max` lines of about `width` characters; the last line ends in "…" when cut.
-export function wrapLabel(text, width = 22, max = 2) {
-  const lines = [];
-  let line = '';
-  for (const word of String(text).split(/\s+/).filter(Boolean)) {
-    if (line && (line + ' ' + word).length > width) { lines.push(line); line = word; } else line = line ? line + ' ' + word : word;
-  }
-  if (line) lines.push(line);
-  if (lines.length <= max) return lines;
-  const kept = lines.slice(0, max);
-  kept[max - 1] = kept[max - 1].slice(0, width - 1).replace(/\s+$/, '') + '…';
-  return kept;
-}
+const ICON = {
+  done: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>',
+  blocked: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7"/></svg>',
+};
 
-// The phase chain as a "Steps" diagram in the fn-diagram-design grammar: one segmented rail, a numbered
-// medallion per phase, title and status below. The first phase that is not done is the single focal
-// step (accent); done phases get a filled medallion with a check, blocked ones a cross. Colours come
-// from CSS classes so the page theme applies. Long plans wrap into rows of five.
-export function buildPhaseDiagram(phases) {
+// The phase chain as an HTML stepper: a numbered marker per phase joined by a rail that fills after
+// done phases. The first phase that is not done is the single current step; done phases show a check,
+// blocked ones a cross. Up to five phases run horizontally, longer plans (and narrow screens) vertically.
+// Each step links to its phase section when the phase file exists.
+export function buildStepper(phases) {
   if (!phases.length) return '';
-  const W = 184, ROW = 212, PER = Math.min(5, phases.length), pad = 8;
-  const focal = phases.findIndex(p => p.status && p.status !== 'done');
-  const rows = Math.ceil(phases.length / PER);
-  const width = PER * W + pad * 2, height = rows * ROW;
-  const out = [`<svg class="dd" viewBox="0 0 ${width} ${height}" style="max-width:${width}px" role="img" aria-labelledby="dd-title">`,
-    `<title id="dd-title">Phases: ${xml(phases.map(p => `${p.number}. ${p.name}${p.status ? ` (${p.status})` : ''}`).join(', '))}</title>`];
-  phases.forEach((p, i) => {
-    const row = Math.floor(i / PER), col = i % PER;
-    const x = pad + col * W, cx = x + W / 2, y = row * ROW;
-    const isFocal = i === focal, done = p.status === 'done', blocked = p.status === 'blocked';
-    const tone = isFocal ? ' focal' : '';
-    const num = String(p.number).padStart(2, '0');
-    out.push(`<g class="step${tone}${done ? ' done' : ''}">`);
-    out.push(`<rect class="seg ${col % 2 ? 'b' : 'a'}" x="${x}" y="${y + 60}" width="${W}" height="48"/>`);
-    if (isFocal) out.push(`<path class="edge" d="M${x} ${y + 60.5}H${x + W}M${x} ${y + 107.5}H${x + W}"/>`);
-    out.push(`<text class="num" x="${cx}" y="${y + 22}">${xml(num)}</text>`);
-    out.push(`<path class="guide" d="M${cx} ${y + 32}V${y + 56}"/>`);
-    out.push(`<circle class="medal" cx="${cx}" cy="${y + 84}" r="22"/>`);
-    if (done) out.push(`<path class="mark" d="M${cx - 8} ${y + 84}l5.5 5.5 10.5-11"/>`);
-    else if (blocked) out.push(`<path class="mark" d="M${cx - 6} ${y + 78}l12 12m0-12l-12 12"/>`);
-    else if (isFocal) out.push(`<circle class="dot" cx="${cx}" cy="${y + 84}" r="5"/>`);
-    wrapLabel(p.name).forEach((line, k) => out.push(`<text class="name" x="${cx}" y="${y + 138 + k * 17}">${xml(line)}</text>`));
+  const current = phases.findIndex(p => p.status && p.status !== 'done');
+  const items = phases.map((p, i) => {
+    const state = p.status === 'done' ? 'done' : p.status === 'blocked' ? 'blocked' : i === current ? 'current' : 'todo';
+    const marker = ICON[state] || xml(p.number);
     const sub = [p.status, p.todos && p.todos.total ? `${p.todos.done}/${p.todos.total} todos` : ''].filter(Boolean).join(' · ');
-    if (sub) out.push(`<text class="sub" x="${cx}" y="${y + 186}">${xml(sub)}</text>`);
-    out.push('</g>');
+    const inner = `<span class="marker">${marker}</span><span class="text"><span class="num">Phase ${xml(String(p.number).padStart(2, '0'))}</span>` +
+      `<span class="name">${xml(p.name)}</span>${sub ? `<span class="sub">${xml(sub)}</span>` : ''}</span>`;
+    const body = p.file && !p.missing ? `<a href="#${phaseAnchor(p.file)}">${inner}</a>` : `<span class="link">${inner}</span>`;
+    return `<li class="step ${state}"${state === 'current' ? ' aria-current="step"' : ''}>${body}</li>`;
   });
-  out.push('</svg>');
-  return out.join('');
+  return `<ol class="stepper ${phases.length > 5 ? 'vertical' : 'horizontal'}" aria-label="Phases">${items.join('')}</ol>`;
 }
 
 // Read plan.md and its linked phase files (or a single Markdown file) into the data the page renders.
@@ -126,103 +102,171 @@ export function loadPlan(input) {
   // The page header shows the title, so drop that heading from the rendered overview.
   const overview = heading ? md.slice(0, heading.index) + md.slice(heading.index + heading[0].length).replace(/^\n+/, '') : md;
   const output = path.basename(planFile).replace(/\.md$/, '.html');
-  return {dir, output, title, md: overview, phases, progress, diagram: buildPhaseDiagram(phases)};
+  return {dir, output, title, md: overview, phases, progress, stepper: buildStepper(phases)};
 }
 
-const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+// "Plan: X" shows as the eyebrow "Plan" over the heading "X"; other titles keep the file name as eyebrow.
+export function splitTitle(title, output = 'plan.html') {
+  const m = String(title).match(/^(plan|brainstorm)\s*:\s*(.+)$/i);
+  if (m) return {kind: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), heading: m[2]};
+  const base = String(output).replace(/\.html$/, '');
+  return {kind: base[0].toUpperCase() + base.slice(1), heading: title};
+}
+
 // JSON inside <script> must not contain "<" so "</script>" or "<!--" cannot end the element early.
 const scriptJson = value => JSON.stringify(value).replace(/</g, '\\u003c');
 
 export function renderHtml(plan, now = new Date()) {
   const data = {title: plan.title, md: plan.md, phases: plan.phases, progress: plan.progress, rendered: now.toISOString()};
   const scripts = CDN.map(s => `<script src="${s.src}" integrity="${s.integrity}" crossorigin="anonymous"></script>`).join('\n');
+  const {kind, heading} = splitTitle(plan.title, plan.output);
+  const pct = plan.progress ? Math.round(plan.progress.done / plan.progress.total * 100) : 0;
+  const summary = plan.progress
+    ? `<div class="progress"><div class="progress-head"><span class="progress-label">Progress</span><span class="progress-count"><strong>${plan.progress.done}</strong> / ${plan.progress.total} phases · ${pct}%</span></div>` +
+      `<div class="bar${pct === 100 ? ' complete' : ''}" role="progressbar" aria-label="Phases done" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div></div>`
+    : plan.phases.length ? '<p class="callout warn">The phase table has no Status column, so progress is not shown.</p>' : '';
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(plan.title)}</title>
-<script>try{if(localStorage.getItem('plan-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<title>${xml(plan.title)}</title>
+<script>try{const t=localStorage.getItem('plan-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch{}</script>
 <style>
-:root{color-scheme:light;--bg:#f5f5f5;--panel:#fff;--text:#2d3142;--heading:#2d3142;--muted:#4f5d75;--soft-text:#5a6580;--border:rgba(45,49,66,.12);--rule:#bfc0c0;--soft:#ececec;--accent:#2e5aa8;--accent-soft:rgba(46,90,168,.07);--focal:#bf4520;--focal-tint:rgba(191,69,32,.08);--ink-a:rgba(45,49,66,.05);--ink-b:rgba(45,49,66,.09);--code:#f0f0f0;--shadow:0 1px 2px rgba(45,49,66,.05);
---pending:#5a6580;--implementing:#2e5aa8;--testing:#6e6479;--fixing:#9c6b50;--reviewing:#b8915a;--awaiting-review:#5e7a9b;--done:#4d7a52;--blocked:#bf4520;--other:#5a6580}
-:root[data-theme=dark]{color-scheme:dark;--bg:#2d3142;--panel:#353a4d;--text:#f5f5f5;--heading:#f5f5f5;--muted:#bfc0c0;--soft-text:#949eb2;--border:rgba(245,245,245,.12);--rule:rgba(191,192,192,.25);--soft:#393e53;--accent:#739fdf;--accent-soft:rgba(115,159,223,.10);--focal:#f08a59;--focal-tint:rgba(240,138,89,.10);--ink-a:rgba(245,245,245,.05);--ink-b:rgba(245,245,245,.09);--code:#3d4258;--shadow:none;
---pending:#949eb2;--implementing:#739fdf;--testing:#8d8298;--fixing:#b88670;--reviewing:#d3ad7a;--awaiting-review:#82a0c0;--done:#8fc095;--blocked:#f08a59;--other:#949eb2}
+:root{color-scheme:light;--bg:#fff;--surface:#f6f7f9;--raised:#fff;--text:#1f2328;--heading:#0d1117;--muted:#59636e;--faint:#8b949e;--border:#e3e6ea;--border-strong:#d0d7de;--accent:#3451b2;--accent-soft:#eef2ff;--code:#f3f4f6;--shadow:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);
+--pending:#6e7781;--implementing:#3451b2;--testing:#8250df;--fixing:#bc4c00;--reviewing:#9a6700;--awaiting-review:#0a7ea4;--done:#1a7f37;--blocked:#cf222e;--other:#6e7781;--done-soft:#dafbe1;--blocked-soft:#ffebe9;--warn-soft:#fff8c5}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1216;--surface:#161a20;--raised:#1b2028;--text:#d6dbe1;--heading:#f0f3f6;--muted:#9aa4af;--faint:#6e7681;--border:#262c36;--border-strong:#323a46;--accent:#8ca5ff;--accent-soft:rgba(140,165,255,.12);--code:#1e242d;--shadow:none;
+--pending:#8b949e;--implementing:#8ca5ff;--testing:#bc8cff;--fixing:#f0883e;--reviewing:#d29922;--awaiting-review:#56d4dd;--done:#3fb950;--blocked:#f85149;--other:#8b949e;--done-soft:rgba(63,185,80,.15);--blocked-soft:rgba(248,81,73,.15);--warn-soft:rgba(210,153,34,.15)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:920px;margin:0 auto;padding:40px 16px 80px}
-header{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
-header h1{font-size:1.75rem;line-height:1.25;letter-spacing:-.01em;margin:0 0 6px;color:var(--heading)}
-.meta{color:var(--muted);font-size:.82rem}
-#theme{flex:none;font:inherit;font-size:.82rem;color:var(--muted);background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:5px 12px;cursor:pointer;box-shadow:var(--shadow)}
-#theme:hover{color:var(--text)}
-section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 28px;margin-top:20px;overflow-x:auto;box-shadow:var(--shadow)}
-#progress{display:flex;align-items:center;gap:16px;padding:16px 24px;flex-wrap:wrap}
-#progress .label{font-weight:600;color:var(--heading)}
-#progress .count{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
-.bar{flex:1;min-width:160px;height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
-.bar>span{display:block;height:100%;border-radius:999px;background:var(--text)}
-.warn{border-color:var(--fixing);border-left-width:4px}
-h1,h2,h3,h4{color:var(--heading);line-height:1.3;letter-spacing:-.005em}
-section h1:first-child,.body>h1:first-child{display:none}
-h2{font-size:1.2rem;margin:1.8em 0 .6em;padding-bottom:.35em;border-bottom:1px solid var(--border)}
-h3{font-size:1.02rem;margin:1.5em 0 .5em}
-section>:first-child,.body>:first-child,section>h1:first-child+*,.body>h1:first-child+*{margin-top:0}
-p,ul,ol{margin:.6em 0}
-li{margin:.2em 0}
-blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;color:var(--text)}
-hr{border:0;border-top:1px solid var(--border);margin:1.6em 0}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap;background:var(--soft)}
-.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.shell{max-width:1160px;margin:0 auto;padding:48px 16px 96px;display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+@media (min-width:1100px){.shell{grid-template-columns:minmax(0,780px) 240px;justify-content:center;padding-left:32px;padding-right:32px}}
+main{min-width:0}
+.hero{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid var(--border);margin-bottom:32px}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero h1{font-size:2rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;color:var(--heading);font-weight:700}
+.meta{color:var(--muted);font-size:.85rem;line-height:1.5}
+#theme{flex:none;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.8rem;color:var(--muted);background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer}
+#theme:hover{color:var(--heading);border-color:var(--border-strong)}
+#theme svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.summary{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 24px;margin-bottom:40px}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.progress-label{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.progress-count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress-count strong{color:var(--heading);font-size:1rem}
+.bar{height:6px;border-radius:999px;background:var(--border);overflow:hidden}
+.bar>span{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .4s}
+.bar.complete>span{background:var(--done)}
+.progress+.stepper{margin-top:24px;padding-top:24px;border-top:1px solid var(--border)}
+.stepper{list-style:none;margin:0;padding:0;display:flex;counter-reset:step}
+.step{position:relative;flex:1 1 0;min-width:0}
+.step>a,.step>.link{display:flex;color:inherit;text-decoration:none;border-radius:10px}
+.step>a:hover .name{color:var(--accent)}
+.step>a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.marker{position:relative;z-index:1;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;background:var(--raised);color:var(--muted);border:1.5px solid var(--border-strong)}
+.marker svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.step.done .marker{background:var(--done);border-color:var(--done);color:#fff}
+.step.blocked .marker{background:var(--blocked-soft);border-color:var(--blocked);color:var(--blocked)}
+.step.current .marker{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 4px var(--accent-soft)}
+.text{display:flex;flex-direction:column;min-width:0}
+.num{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.name{font-size:.9rem;font-weight:600;line-height:1.35;color:var(--heading);overflow-wrap:anywhere}
+.sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+.step.current .num{color:var(--accent)}
+.step.blocked .num,.step.blocked .sub{color:var(--blocked)}
+.step::after{content:"";position:absolute;background:var(--border-strong)}
+.step:last-child::after{display:none}
+.step.done::after{background:var(--done)}
+.stepper.horizontal .step>a,.stepper.horizontal .step>.link{flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 8px}
+.stepper.horizontal .step::after{top:15px;height:2px;left:calc(50% + 22px);right:calc(-50% + 22px)}
+.stepper.vertical{flex-direction:column;gap:0}
+.stepper.vertical .step>a,.stepper.vertical .step>.link{gap:14px;padding:0 0 20px}
+.stepper.vertical .step:last-child>a,.stepper.vertical .step:last-child>.link{padding-bottom:0}
+.stepper.vertical .text{padding-top:4px}
+.stepper.vertical .step::after{left:15px;width:2px;top:38px;bottom:4px}
+@media (max-width:640px){
+.stepper.horizontal{flex-direction:column}
+.stepper.horizontal .step>a,.stepper.horizontal .step>.link{flex-direction:row;align-items:flex-start;text-align:left;gap:14px;padding:0 0 20px}
+.stepper.horizontal .step:last-child>a{padding-bottom:0}
+.stepper.horizontal .text{padding-top:4px}
+.stepper.horizontal .step::after{left:15px;right:auto;width:2px;height:auto;top:38px;bottom:4px}
+.hero h1{font-size:1.6rem}.summary{padding:16px 18px}}
+.prose{min-width:0}
+.prose>:first-child{margin-top:0}
+.prose h2{font-size:1.4rem;line-height:1.3;letter-spacing:-.01em;margin:2.4em 0 .7em;color:var(--heading);font-weight:650}
+.prose h3{font-size:1.1rem;line-height:1.35;margin:1.9em 0 .5em;color:var(--heading);font-weight:600}
+.prose h4{font-size:1rem;margin:1.6em 0 .4em;color:var(--heading)}
+.prose h2,.prose h3,.prose h4{position:relative;scroll-margin-top:24px}
+.anchor{position:absolute;left:-1.1em;padding-right:.3em;color:var(--faint);text-decoration:none;opacity:0;font-weight:400}
+h2:hover>.anchor,h3:hover>.anchor,h4:hover>.anchor,.anchor:focus{opacity:1}
+.prose p,.prose ul,.prose ol{margin:.85em 0}
+.prose ul,.prose ol{padding-left:1.4em}
+.prose li{margin:.35em 0}
+.prose li::marker{color:var(--faint)}
+.prose strong{color:var(--heading);font-weight:600}
+.prose blockquote,.callout{margin:1.4em 0;padding:12px 16px;border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:8px;color:var(--text)}
+.prose blockquote>:first-child{margin-top:0}.prose blockquote>:last-child{margin-bottom:0}
+.callout.warn{border-left-color:var(--reviewing);background:var(--warn-soft);font-size:.9rem;margin:0 0 24px}
+.prose hr{border:0;border-top:1px solid var(--border);margin:2.4em 0}
+.table-wrap{margin:1.4em 0;overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+.prose table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.55}
+.prose th,.prose td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+.prose tr:last-child>td{border-bottom:0}
+.prose th{background:var(--surface);font-weight:600;color:var(--muted);font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.prose tbody tr:hover{background:var(--surface)}
+code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-size:.84em;background:var(--code);border:1px solid var(--border);padding:.1em .4em;border-radius:5px;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--border);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.6;margin:1.3em 0}
+pre code{padding:0;background:none;border:0;font-size:inherit;overflow-wrap:normal}
+a{color:var(--accent);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:2px;transition:text-decoration-color .15s}
+a:hover{text-decoration-color:currentColor}
+pre.mermaid{background:var(--surface);text-align:center;padding:20px}
+.prose li:has(>input[type=checkbox]){list-style:none;margin-left:-1.3em}
+input[type=checkbox]{accent-color:var(--done);margin:0 8px 0 0;vertical-align:-1px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap;border:1px solid currentColor;background:var(--raised)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 ${[...STATUSES, 'other'].map(s => `.s-${s}{color:var(--${s})}`).join('')}
-#phases{margin-top:28px}
-#phases:not(:empty)::before{content:"Phases";display:block;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px 4px}
-details{border:1px solid var(--border);border-left:4px solid var(--status,var(--border));border-radius:12px;margin:10px 0;background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
-summary{cursor:pointer;padding:14px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none}
-details[open]>summary::before{transform:rotate(45deg)}
-summary:hover{background:var(--soft)}
-summary .name{font-weight:600;color:var(--heading);flex:1;min-width:12rem}
-summary .todos{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
-details>.body{padding:4px 28px 16px;border-top:1px solid var(--border);overflow-x:auto}
-table{border-collapse:separate;border-spacing:0;width:100%;margin:14px 0;font-size:.9rem;border:1px solid var(--border);border-radius:10px;overflow:hidden}
-th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
-tr:last-child>td{border-bottom:0}
-th{background:var(--soft);font-weight:600;color:var(--heading);font-size:.85rem}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:5px;font-size:.85em;overflow-wrap:anywhere}
-pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:.88rem;line-height:1.55}
-pre code{padding:0;background:none}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-pre.mermaid{background:none;text-align:center;overflow-x:auto;padding:4px 0}
-#diagram{padding:20px 12px 8px}
-svg.dd{display:block;margin:0 auto;width:100%;height:auto;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.dd .seg.a{fill:var(--ink-a)}.dd .seg.b{fill:var(--ink-b)}.dd .focal .seg{fill:var(--focal-tint)}
-.dd .edge{stroke:var(--focal);stroke-width:1;fill:none}
-.dd .num{font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;fill:var(--muted);text-anchor:middle}
-.dd .guide{stroke:var(--rule);stroke-width:1}
-.dd .medal{fill:var(--panel);stroke:var(--text);stroke-width:1}
-.dd .done .medal{fill:var(--text)}
-.dd .mark{fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.dd .done .mark{stroke:var(--panel)}
-.dd .dot{fill:var(--focal)}
-.dd .name{font-size:13px;font-weight:600;fill:var(--text);text-anchor:middle}
-.dd .sub{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;fill:var(--muted);text-anchor:middle;letter-spacing:.04em}
-.dd .focal .num,.dd .focal .name{fill:var(--focal)}.dd .focal .guide{stroke:var(--focal)}.dd .focal .medal{stroke:var(--focal);fill:var(--focal-tint)}
-li:has(>input[type=checkbox]){list-style:none;margin-left:-1.4em}
-input[type=checkbox]{accent-color:var(--done);margin-right:6px}
-@media (max-width:600px){section{padding:16px 18px}details>.body{padding:4px 18px 14px}header h1{font-size:1.4rem}}
+#phases{margin-top:56px}
+#phases>h2{margin-top:0}
+.phase{border:1px solid var(--border);border-radius:12px;margin:12px 0;background:var(--raised);box-shadow:var(--shadow);scroll-margin-top:24px}
+.phase>summary{cursor:pointer;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;list-style:none;border-radius:12px}
+.phase>summary::-webkit-details-marker{display:none}
+.phase>summary:hover{background:var(--surface)}
+.phase>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.phase .pnum{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:600;color:var(--status,var(--muted));border:1.5px solid var(--status,var(--border-strong));font-variant-numeric:tabular-nums}
+.phase .pname{font-weight:600;color:var(--heading);flex:1;min-width:12rem;line-height:1.4}
+.phase .pmeta{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.phase .chev{flex:none;width:8px;height:8px;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);transform:rotate(-45deg);transition:transform .15s;margin-right:4px}
+.phase[open]>summary .chev{transform:rotate(45deg)}
+.phase[open]>summary{border-bottom:1px solid var(--border);border-radius:12px 12px 0 0}
+.phase>.prose{padding:8px 24px 20px}
+.phase>.prose h1:first-child{display:none}
+.phase>.prose h2{font-size:1.15rem;margin-top:1.8em}
+.phase>.prose h3{font-size:1rem}
+.toc{display:none}
+@media (min-width:1100px){.toc{display:block}.toc nav{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow-y:auto;padding-left:16px;border-left:1px solid var(--border)}}
+.toc-title{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.toc ul{list-style:none;margin:0;padding:0;font-size:.84rem;line-height:1.4}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 0 5px 10px;margin-left:-17px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--heading)}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);font-weight:500}
+.toc .l3>a{padding-left:22px;font-size:.8rem}
+@media print{.toc,#theme,.anchor{display:none!important}.shell{display:block;padding:0}.phase{box-shadow:none;break-inside:avoid-page}body{font-size:12pt}}
 </style>
 </head>
 <body>
+<div class="shell">
 <main>
-<header><div><h1 id="title">${escapeHtml(plan.title)}</h1><div class="meta" id="meta"></div></div><button id="theme" type="button"></button></header>
-<section id="progress" hidden></section>
-${plan.diagram ? `<section id="diagram">${plan.diagram}</section>` : ''}
-<section id="overview"></section>
-<div id="phases"></div>
+<header class="hero"><div><div class="eyebrow">${xml(kind)}</div><h1 id="title">${xml(heading)}</h1><div class="meta" id="meta"></div></div><button id="theme" type="button"></button></header>
+${summary || plan.stepper ? `<section class="summary" aria-label="Progress">${summary}${plan.stepper}</section>` : ''}
+<p class="callout warn" id="cdn-warning" hidden>Could not load the Markdown renderer from the CDN. Showing raw Markdown; check your connection and refresh.</p>
+<article id="overview" class="prose"></article>
+<section id="phases" hidden><h2 id="phases-heading">Phase details</h2><div id="phase-list"></div></section>
 </main>
+<aside class="toc" aria-label="On this page"><nav><p class="toc-title">On this page</p><ul id="toc"></ul></nav></aside>
+</div>
 <script type="application/json" id="plan-data">${scriptJson(data)}</script>
 ${scripts}
 <script>
@@ -233,15 +277,29 @@ ${scripts}
   const known = ${JSON.stringify(STATUSES)};
   const cls = s => 's-' + (known.includes(s) ? s : 'other');
   const anchor = file => 'phase-' + String(file).replace(/[^a-z0-9-]/gi, '-');
-  $('meta').textContent = 'Rendered ' + new Date(data.rendered).toLocaleString() + ' from Markdown; edit the .md files, not this page.';
+  $('meta').textContent = 'Rendered ' + new Date(data.rendered).toLocaleString() + ' from Markdown · edit the .md files, not this page';
   const ready = typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined';
-  const md = text => {
+  const used = new Set(['title', 'phases-heading', 'overview', 'phases', 'toc']);
+  const slug = text => {
+    const base = String(text).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
+    let id = base, n = 2;
+    while (used.has(id) || document.getElementById(id)) id = base + '-' + n++;
+    used.add(id); return id;
+  };
+  const md = (text, prefix) => {
     if (!ready) return '<pre>' + esc(text) + '</pre>';
-    const html = DOMPurify.sanitize(marked.parse(text, {gfm: true}));
-    const box = document.createElement('div'); box.innerHTML = html;
+    const box = document.createElement('div');
+    box.innerHTML = DOMPurify.sanitize(marked.parse(text, {gfm: true}));
     box.querySelectorAll('code.language-mermaid').forEach(code => {
       const div = document.createElement('pre'); div.className = 'mermaid'; div.textContent = code.textContent;
       code.parentElement.replaceWith(div);
+    });
+    box.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'table-wrap'; t.replaceWith(w); w.append(t); });
+    box.querySelectorAll('h2,h3,h4').forEach(h => {
+      h.id = slug((prefix ? prefix + '-' : '') + h.textContent);
+      const a = document.createElement('a'); a.className = 'anchor'; a.href = '#' + h.id; a.textContent = '#'; a.setAttribute('aria-label', 'Link to this section');
+      h.prepend(a);
     });
     box.querySelectorAll('a[href]').forEach(a => {
       const href = a.getAttribute('href');
@@ -250,52 +308,65 @@ ${scripts}
     });
     return box.innerHTML;
   };
-  if (!ready) {
-    const note = document.createElement('section'); note.className = 'warn';
-    note.textContent = 'Could not load the Markdown renderer from the CDN. Showing raw Markdown; check your connection and refresh.';
-    $('overview').before(note);
-  }
-  if (data.progress) {
-    const pct = Math.round(data.progress.done / data.progress.total * 100);
-    $('progress').hidden = false;
-    $('progress').innerHTML = '<span class="label">Progress</span>' +
-      '<div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></div>' +
-      '<span class="count">' + data.progress.done + ' / ' + data.progress.total + ' phases · ' + pct + '%</span>';
-  } else if (data.phases.length) {
-    $('progress').hidden = false; $('progress').className = 'warn';
-    $('progress').textContent = 'The phase table has no Status column, so progress is not shown.';
-  }
+  if (!ready) $('cdn-warning').hidden = false;
   $('overview').innerHTML = md(data.md);
-  const list = $('phases');
+  const active = ['implementing','testing','fixing','reviewing','awaiting-review','blocked'];
   for (const p of data.phases) {
-    const d = document.createElement('details');
+    const d = document.createElement('details'); d.className = 'phase';
     if (p.file) d.id = anchor(p.file);
     if (p.status) d.style.setProperty('--status', 'var(--' + (known.includes(p.status) ? p.status : 'other') + ')');
-    if (p.status && p.status !== 'done') d.open = ['implementing','testing','fixing','reviewing','awaiting-review','blocked'].includes(p.status);
-    const todos = p.todos.total ? p.todos.done + '/' + p.todos.total + ' todos' : '';
-    d.innerHTML = '<summary><span class="name">' + esc(p.number + '. ' + p.name) + '</span>' +
-      (p.executor ? '<span class="todos">' + esc(p.executor) + '</span>' : '') +
-      (todos ? '<span class="todos">' + todos + '</span>' : '') +
+    d.open = active.includes(p.status);
+    const meta = [p.executor, p.todos.total ? p.todos.done + '/' + p.todos.total + ' todos' : ''].filter(Boolean).join(' · ');
+    d.innerHTML = '<summary><span class="chev"></span><span class="pnum">' + esc(p.number) + '</span><span class="pname">' + esc(p.name) + '</span>' +
+      (meta ? '<span class="pmeta">' + esc(meta) + '</span>' : '') +
       (p.status ? '<span class="badge ' + cls(p.status) + '">' + esc(p.status) + '</span>' : '') + '</summary>' +
-      '<div class="body">' + (p.missing ? '<p class="warn">Phase file not found: <code>' + esc(p.file) + '</code></p>' : p.md ? md(p.md) : '<p>No phase file linked.</p>') + '</div>';
-    list.append(d);
+      '<div class="prose">' + (p.missing ? '<p class="callout warn">Phase file not found: <code>' + esc(p.file) + '</code></p>' : p.md ? md(p.md, d.id || 'phase-' + p.number) : '<p>No phase file linked.</p>') + '</div>';
+    $('phase-list').append(d);
   }
-  addEventListener('hashchange', () => { const t = document.querySelector(location.hash); if (t && t.tagName === 'DETAILS') t.open = true; });
+  $('phases').hidden = !data.phases.length;
+  const openTarget = () => {
+    if (!location.hash) return;
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const d = t && t.closest('details'); if (d) d.open = true;
+  };
+  addEventListener('hashchange', openTarget); openTarget();
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => { d.open = true; }));
+  // Table of contents: the overview's h2/h3, then each phase; the section in view is highlighted.
+  const toc = $('toc'), links = [];
+  const entry = (target, text, level) => {
+    const li = document.createElement('li'); li.className = 'l' + level;
+    const a = document.createElement('a'); a.href = '#' + target.id; a.textContent = text;
+    li.append(a); toc.append(li); links.push([target, a]);
+  };
+  $('overview').querySelectorAll('h2,h3').forEach(h => entry(h, h.textContent.replace(/^#/, ''), h.tagName === 'H2' ? 2 : 3));
+  if (data.phases.length) {
+    entry($('phases-heading'), 'Phase details', 2);
+    document.querySelectorAll('.phase[id]').forEach(d => entry(d, d.querySelector('.pnum').textContent + '. ' + d.querySelector('.pname').textContent, 3));
+  }
+  if (!links.length) document.querySelector('.toc').hidden = true;
+  const spy = () => {
+    let current = links[0];
+    for (const pair of links) if (pair[0].getBoundingClientRect().top < 120) current = pair;
+    links.forEach(([, a]) => a.classList.toggle('active', current && a === current[1]));
+  };
+  addEventListener('scroll', spy, {passive: true}); spy();
   const graphs = [...document.querySelectorAll('.mermaid')].map(el => [el, el.textContent]);
   const isDark = () => document.documentElement.dataset.theme === 'dark';
   const draw = () => {
     if (typeof mermaid === 'undefined') return;
     for (const [el, src] of graphs) { el.removeAttribute('data-processed'); el.textContent = src; }
-    // Skin from fn-diagram-design: paper, ink, muted lines; read from the page tokens so both themes match.
+    // Read the page tokens so diagrams match both themes.
     const css = getComputedStyle(document.documentElement), v = name => css.getPropertyValue(name).trim();
     mermaid.initialize({startOnLoad: false, securityLevel: 'strict', theme: 'base', themeVariables: {
-      darkMode: isDark(), background: v('--panel'), fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif', fontSize: '14px',
-      primaryColor: v('--panel'), primaryTextColor: v('--text'), primaryBorderColor: v('--text'), lineColor: v('--muted'),
-      secondaryColor: v('--soft'), tertiaryColor: v('--soft'), clusterBkg: v('--soft'), clusterBorder: v('--rule'),
-      edgeLabelBackground: v('--panel'), noteBkgColor: v('--focal-tint'), noteBorderColor: v('--focal'), noteTextColor: v('--text')}});
+      darkMode: isDark(), background: v('--surface'), fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif', fontSize: '14px',
+      primaryColor: v('--raised'), primaryTextColor: v('--heading'), primaryBorderColor: v('--border-strong'), lineColor: v('--muted'),
+      secondaryColor: v('--accent-soft'), tertiaryColor: v('--surface'), clusterBkg: v('--surface'), clusterBorder: v('--border-strong'),
+      edgeLabelBackground: v('--surface'), noteBkgColor: v('--accent-soft'), noteBorderColor: v('--accent'), noteTextColor: v('--text')}});
     mermaid.run({querySelector: '.mermaid'}).catch(err => console.warn('mermaid:', err));
   };
-  const label = () => { $('theme').textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+  const sun = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>';
+  const moon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>';
+  const label = () => { $('theme').innerHTML = isDark() ? sun + 'Light' : moon + 'Dark'; $('theme').setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme'); };
   $('theme').addEventListener('click', () => {
     const dark = !isDark();
     if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
